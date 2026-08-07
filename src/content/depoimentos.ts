@@ -63,10 +63,39 @@ export const DEPOIMENTOS: Depoimento[] = [
     foto: null,
     provisorio: true,
   },
+  {
+    nome: "Patrícia",
+    idade: 41,
+    contexto: "usa Mounjaro há 5 meses",
+    resultado: "−8 kg",
+    citacao:
+      "Eu estava comendo quase nada e mesmo assim tinha parado de perder. Não era falta de esforço, era o que eu comia nas poucas vezes que comia.",
+    foto: null,
+    provisorio: true,
+  },
 ];
 
-/** O depoimento da tela 19, no meio do quiz — a pausa emocional. */
+/* ==========================================================================
+   Quem aparece onde — cada depoimento é usado UMA vez só dentro do quiz.
+   --------------------------------------------------------------------------
+   Tela  7 · prova social       → Juliana, Sandra, Patrícia
+   Tela 20 · pausa emocional    → Renata
+   Tela 32 · resultado          → Camila
+
+   Repetir a mesma pessoa em duas telas do mesmo funil é o tipo de detalhe que
+   ninguém nota conscientemente, mas que faz a prova social inteira parecer
+   menor do que é. Ao trocar pelos depoimentos reais, manter a separação.
+   ========================================================================== */
+
+/** Os três da tela 7 — o bloco de prova social depois da captura do nome. */
+export const DEPOIMENTOS_PROVA_SOCIAL = [
+  DEPOIMENTOS[2],
+  DEPOIMENTOS[3],
+  DEPOIMENTOS[4],
+];
+
+/** O depoimento da tela 20, no meio do quiz — a pausa emocional. */
 export const DEPOIMENTO_MEIO = DEPOIMENTOS[1];
 
-/** O depoimento da tela 31, logo antes do botão. */
+/** O depoimento da tela 32, logo antes do botão. */
 export const DEPOIMENTO_FINAL = DEPOIMENTOS[0];

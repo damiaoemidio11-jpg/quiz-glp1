@@ -56,6 +56,13 @@ export type Tela =
       texto: string;
       botao: string;
     })
+  | (Base & {
+      tipo: "prova-depoimentos";
+      titulo: string;
+      /** Caixa de transição, logo acima do botão. */
+      nota: string;
+      botao: string;
+    })
   | (Base & { tipo: "nome" })
   | (Base & { tipo: "quebra-crenca" })
   | (Base & { tipo: "depoimento"; titulo: string; subtitulo: string; botao: string })
@@ -159,9 +166,22 @@ export const TELAS: Tela[] = [
   /* --- ETAPA 4 · Captura de nome ---------------------------------------- */
   { id: "nome", tipo: "nome" },
 
+  {
+    // Tela 7. Prova social com gente, logo depois de ela dar o nome — o ponto
+    // em que ela já investiu alguma coisa e ainda não recebeu nada de volta.
+    // Os três depoimentos daqui não se repetem no resto do quiz: ver o mapa em
+    // content/depoimentos.ts.
+    id: "prova_depoimentos",
+    tipo: "prova-depoimentos",
+    titulo:
+      "Mais de **{pessoas} pessoas** tiraram o máximo de proveito das canetinhas com o nosso protocolo...",
+    nota: "Na próxima etapa iremos identificar as melhores estratégias para o seu caso.",
+    botao: "Continuar",
+  },
+
   /* --- ETAPA 5 · Segmentação pela canetinha ------------------------------ */
   {
-    // Tela 7. Agora vem depois do nome, então pode chamar ela pelo nome.
+    // Tela 8. Vem depois do nome, então pode chamar ela pelo nome.
     id: "qual_caneta",
     tipo: "escolha-unica",
     pergunta: "{nome}, qual você usa ou usou?",

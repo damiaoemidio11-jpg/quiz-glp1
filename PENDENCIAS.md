@@ -69,6 +69,40 @@ Sem isso o checkout não libera a venda de produto de emagrecimento.
 
 ---
 
+### 12. O número de pessoas que já usaram o protocolo
+**Onde entra:** tela 7 do quiz — *"Mais de **{pessoas} pessoas** tiraram o máximo de proveito das
+canetinhas com o nosso protocolo..."*
+
+**Está preenchido com 12.000, e esse número é emprestado da outra afirmação do funil.** A tela 1 diz
+"mais de 12.000 mulheres já fizeram esta análise" — que fala do **quiz**. A tela 7 fala do
+**protocolo**, que é uma coisa completamente diferente e muito mais forte.
+
+**O problema:** a primeira turma ainda não rodou. Hoje o número real de pessoas que usaram o protocolo
+é **zero**. Qualquer número aqui é uma afirmação que você não consegue comprovar se for cobrado.
+
+**Você me mandou uma referência com 50.000. Eu não coloquei, e o motivo é este:**
+
+| Risco | Por quê |
+| --- | --- |
+| Conta de anúncio | Alegação de resultado sem comprovação é o item nº 1 de reprovação do Meta em emagrecimento |
+| Chargeback | Cliente que se sente enganada abre disputa, e a plataforma pede a prova |
+| Credibilidade interna | 12.000 análises na tela 1 e 50.000 clientes na tela 7 não fecham. Mais gente comprou do que respondeu o quiz? |
+
+**Três saídas, da mais segura para a mais arriscada:**
+
+1. **Trocar a alegação, não o número.** Falar do que é verdade hoje: *"Mais de 12.000 mulheres já
+   fizeram esta análise"*. Perde força, não perde a conta.
+2. **Esperar a primeira turma** e usar o número real, por menor que seja. "As primeiras 30 alunas" com
+   3 prints de resultado converte mais que 50.000 sem prova nenhuma.
+3. **Manter um número grande** — sua decisão, e você é quem responde por ela. Se for por aqui, guarde
+   desde já tudo o que puder servir de comprovação.
+
+**Onde eu troco:** `src/lib/config.ts` → `PROVA_SOCIAL.alunas`. É uma linha.
+
+**Status:** ⏳ aguardando sua decisão — estou seguindo com 12.000
+
+---
+
 ## 🟡 Decisões suas
 
 ### 6. Confirmar os nomes

@@ -44,6 +44,22 @@ export const VALOR_PARCELA = PRECO.valor / PRECO.parcelas;
 export const CHECKOUT_URL = process.env.NEXT_PUBLIC_CHECKOUT_URL ?? "#";
 
 /* ------------------------------------------------------------------ */
+/* Prova social — ⚠️ PENDENTE, ver PENDENCIAS.md item 12              */
+/* ------------------------------------------------------------------ */
+
+export const PROVA_SOCIAL = {
+  /** Quantas mulheres já responderam o quiz. Aparece na tela 1 e na tela 21. */
+  analises: "12.000",
+  /**
+   * ⚠️ Quantas pessoas já usaram o PROTOCOLO. É outra afirmação, muito mais
+   * forte — e hoje não temos como sustentar nenhum número aqui, porque a
+   * primeira turma ainda não rodou. Está igualado ao número de análises só
+   * para a tela não ficar vazia. Trocar pelo número real antes de anunciar.
+   */
+  alunas: "12.000",
+} as const;
+
+/* ------------------------------------------------------------------ */
 /* Promessa de resultado                                              */
 /* ------------------------------------------------------------------ */
 
