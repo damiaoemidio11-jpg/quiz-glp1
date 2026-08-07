@@ -1,0 +1,687 @@
+---
+titulo: Design System — engenharia reversa do funil "Segredo da Insulina"
+fonte: https://segredo-insulina-quiz.vercel.app/
+data_analise: 2026-08-07
+metodo: leitura do CSS e do JS compilados (bundle de produção)
+---
+
+# Como esta documentação foi levantada
+
+**Não foi por screenshot.** Não tenho ferramenta de navegador nesta sessão, então não consegui rolar a
+página em incrementos capturando telas. Em vez de estimar cores a olho, fui na origem: o site é um SPA
+em Vite, ou seja, todo o CSS e todo o JS estão em dois arquivos públicos. Baixei os dois e li.
+
+| Arquivo | Tamanho |
+| --- | --- |
+| `/assets/index-BvuoaYKC.css` | 65.862 bytes (1 linha, minificado) |
+| `/assets/index-9ggM1cVZ.js` | 372.973 bytes |
+
+**O que isso me dá com precisão total:** os valores exatos de cada token de cor, a escala tipográfica,
+todos os `@keyframes`, as durações, os breakpoints, os raios e as sombras. Nada estimado.
+
+**O que isso NÃO me dá:** a ligação visual entre um estilo e a tela onde ele aparece. Eu sei que existe
+um botão flutuante laranja de 40×40 com bounce horizontal — não sei em qual das 30 telas ele aparece.
+Tudo que for dedução minha está marcado com **[INFERIDO]**. O resto é medido.
+
+**Stack identificada:** React + Vite · Tailwind CSS v3 · shadcn/ui (Radix) · `tailwindcss-animate` ·
+`sonner` (toasts) · Meta Pixel + UTMify · estado em `localStorage`/`sessionStorage`.
+
+---
+
+# 1. Design System
+
+A paleta é **quente**: fundo off-white amarelado, texto marrom escuro, laranja vibrante como cor de
+marca — e um **verde separado só para os botões de conversão**. Essa separação é a decisão mais
+importante do sistema: laranja conduz, verde converte.
+
+## Paleta completa
+
+Os tokens são declarados em HSL sem a função `hsl()` (padrão shadcn), para permitir
+`hsl(var(--primary) / 0.5)`. Converti todos para hex.
+
+### Cores de marca
+
+| Token | HSL | Hex | RGB | Papel |
+| --- | --- | --- | --- | --- |
+| `--primary` / `--coral` | `25 100% 50%` | `#FF6A00` | `255, 106, 0` | Laranja de marca. Destaques, ícones, badges |
+| `--secondary` / `--pessego` | `37 100% 85%` | `#FFE2B3` | `255, 226, 179` | Pêssego. Fundo de cartão e de destaque suave |
+| `--accent` | `45 100% 65%` | `#FFD24D` | `255, 210, 77` | Amarelo-dourado. Estrelas, selos, fim do gradiente |
+| `--marrom` / `--foreground` | `25 40% 18%` | `#402B1C` | `64, 43, 28` | Marrom escuro — **é o texto, não preto** |
+| `--offwhite` / `--background` | `30 60% 97%` | `#FCF7F3` | `252, 247, 243` | Fundo geral, levemente quente |
+| `--bege` / `--border` | `30 40% 88%` | `#EDE0D4` | `237, 224, 212` | Bordas e divisores |
+
+### Cores de conversão (só para botões de compra)
+
+| Token | HSL | Hex | Papel |
+| --- | --- | --- | --- |
+| `--btn-green` | `145 63% 42%` | `#28AF60` | Fundo do botão de CTA |
+| `--btn-green-hover` | `145 63% 36%` | `#229652` | Estado hover (6% mais escuro) |
+| `--btn-green-foreground` | `0 0% 100%` | `#FFFFFF` | Texto do botão |
+
+### Cores funcionais
+
+| Token | HSL | Hex | Papel |
+| --- | --- | --- | --- |
+| `--card` / `--popover` | `0 0% 100%` | `#FFFFFF` | Cartão branco puro sobre fundo quente |
+| `--muted` | `35 50% 93%` | `#F6EFE4` | Fundo de área secundária |
+| `--muted-foreground` | `25 25% 45%` | `#8F6E56` | Texto de apoio — marrom dessaturado, nunca cinza |
+| `--destructive` | `0 84.2% 60.2%` | `#EF4444` | Erro e sinais de alerta |
+| `--input` | `30 40% 88%` | `#EDE0D4` | Borda de campo |
+| `--ring` | `25 100% 50%` | `#FF6A00` | Anel de foco — igual ao primary |
+
+### Hex literais fora do sistema de tokens
+
+Aparecem escritos direto nas classes, sem token:
+
+| Hex | Onde | Observação |
+| --- | --- | --- |
+| `#FFF5EB` | `ring-4 ring-[#FFF5EB]` | Anel claro que "recorta" badges do fundo. Quase igual a `--background`, mas não é o mesmo valor |
+| `#FFE0C0` | `bg-[#FFE0C0]` | Pêssego de cartão. Quase igual a `--secondary`, mas não é o mesmo valor |
+| `#5A3E2B` | — | Marrom médio |
+| `#DC2626` | — | Vermelho mais escuro que `--destructive` |
+| `#9CA3AF`, `#E5E7EB`, `#CCC` | — | Cinzas neutros do Tailwind |
+
+> **Inconsistência real do original.** `#FFF5EB` × `--background` e `#FFE0C0` × `--secondary` são pares
+> quase idênticos com valores diferentes. É dívida técnica, não intenção. **Ao recriar, use os tokens
+> nos dois casos** — o resultado visual é o mesmo e o sistema fica coerente.
+
+## Gradientes
+
+Existe **um único gradiente customizado** no bundle inteiro:
+
+```css
+background-image: linear-gradient(90deg, hsl(var(--coral)), hsl(var(--accent)));
+/* #FF6A00 → #FFD24D, da esquerda para a direita */
+```
+
+Laranja → dourado, horizontal. **[INFERIDO]** pela combinação de cores e direção: é o preenchimento da
+barra de progresso do quiz.
+
+Além dele, um uso pontual de utilitário Tailwind: `bg-gradient-to-r from-primary to-primary/70`
+(laranja sólido → laranja a 70% de opacidade).
+
+## Opacidade
+
+O padrão shadcn com barra permite variar qualquer token: `bg-primary/70`, `text-foreground/60`.
+Opacidades encontradas no bundle: **`/70`** (gradiente), **`/50`**, **`/80`** (`fade-in-80`).
+Sombras usam `rgb(0 0 0 / .05)`, `/.1` — preto puro só em sombra, nunca em texto.
+
+---
+
+# 2. Tipografia
+
+## Fonte
+
+**Poppins** — única fonte da interface, carregada do Google Fonts:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+```
+
+```css
+body { font-family: Poppins, sans-serif; }
+```
+
+Seis pesos carregados (400 a 900). Poppins é geométrica e de x-height alto — fica legível em corpo
+pequeno no celular, que é exatamente o uso aqui.
+
+## Escala de tamanhos
+
+Escala padrão do Tailwind. A coluna de frequência é a contagem real de uso no JS — mostra o que o
+design realmente usa:
+
+| Classe | font-size | line-height | Usos | Papel [INFERIDO] |
+| --- | --- | --- | --- | --- |
+| `text-5xl` | 3rem / 48px | 1 | 5 | Número grande de resultado (kg, índice) |
+| `text-4xl` | 2.25rem / 36px | 2.5rem | 3 | Destaque numérico secundário |
+| `text-3xl` | 1.875rem / 30px | 2.25rem | 6 | Headline de tela de impacto |
+| **`text-2xl`** | **1.5rem / 24px** | **2rem** | **33** | **É o H1 real de cada tela do quiz** |
+| `text-xl` | 1.25rem / 20px | 1.75rem | 13 | Subtítulo, ícone em texto |
+| `text-lg` | 1.125rem / 18px | 1.75rem | 14 | Texto de opção de resposta |
+| `text-base` | 1rem / 16px | 1.5rem | 13 | Corpo |
+| **`text-sm`** | **0.875rem / 14px** | **1.25rem** | **49** | **Tamanho mais usado do site** — apoio, microcopy |
+| `text-xs` | 0.75rem / 12px | 1rem | 19 | Legenda, aviso, rodapé |
+| `text-[11px]`, `text-[10px]` | 11px / 10px | — | pontual | Texto dentro de badge |
+
+**A conclusão que mais importa:** o título de tela é **24px**, não 40px. É um design de coluna estreita
+de celular, onde a hierarquia vem do **peso** da fonte, não do tamanho.
+
+## Pesos
+
+| Classe | Peso | Usos |
+| --- | --- | --- |
+| `font-bold` | 700 | 69 |
+| `font-black` | 900 | 20 |
+| `font-semibold` | 600 | 12 |
+| `font-extrabold` | 800 | 6 |
+| `font-medium` | 500 | 4 |
+
+Praticamente **nada em 400**. O texto de interface é quase todo 700+; 900 fica reservado para badges e
+números de destaque. É o que dá o aspecto "denso e gritado" típico do nicho.
+
+## Line-height e letter-spacing
+
+| Classe | Valor | Uso |
+| --- | --- | --- |
+| `leading-none` | 1 | Números grandes |
+| `leading-tight` | 1.25 | Títulos |
+| `leading-snug` | 1.375 | Subtítulos |
+| `leading-relaxed` | 1.625 | Parágrafos longos |
+| `tracking-tight` | −0.025em | Títulos grandes |
+| `tracking-wide` | 0.025em | — |
+| `tracking-wider` | 0.05em | Texto de badge em caixa alta |
+| `tracking-widest` | 0.1em | Rótulos pequenos |
+
+Regra do sistema: **quanto maior o texto, mais apertado o tracking; quanto menor, mais aberto.**
+
+---
+
+# 3. Layout
+
+## Largura máxima
+
+**Não existe classe `.container` no CSS compilado.** A maior largura disponível no bundle é:
+
+| Classe | max-width |
+| --- | --- |
+| `max-w-lg` | 32rem / **512px** |
+| `max-w-sm` | 24rem / 384px |
+| `max-w-xs` | 20rem / 320px |
+
+**A coluna do funil nunca passa de 512px.** No desktop ela fica centralizada com fundo dos dois lados.
+
+## Breakpoints — a descoberta mais importante desta seção
+
+O CSS tem apenas **três** media queries:
+
+```css
+@media (min-width: 640px)  /* sm  */
+@media (min-width: 768px)  /* md  */
+@media (hover: hover)      /* dispositivos com mouse */
+```
+
+E ao inspecionar o conteúdo delas, **as classes `sm:` e `md:` pertencem exclusivamente a componentes do
+shadcn** (o `Toast` e o `NavigationMenu`). **Nenhuma classe responsiva do layout do funil.**
+
+> **Este funil não é responsivo — ele é exclusivamente mobile.** Uma coluna só, largura fixa, mesmo
+> layout em qualquer tela. Isso não é descuido: 100% do tráfego vem de anúncio no Instagram e Facebook,
+> ou seja, celular. Construir breakpoints seria trabalho jogado fora.
+>
+> `@media (hover: hover)` isola os estados de hover para não disparar no toque — é a única concessão ao
+> desktop, e é a correta.
+
+## Espaçamento
+
+Frequência real de uso, que revela o ritmo do design:
+
+| Classe | Valor | Usos |
+| --- | --- | --- |
+| `gap-3` | 0.75rem / 12px | 37 |
+| `px-5` | 1.25rem / 20px | 26 |
+| `py-8` | 2rem / 32px | 21 |
+| `gap-4` | 1rem / 16px | 17 |
+| `gap-2` | 0.5rem / 8px | 17 |
+| `gap-1` | 0.25rem / 4px | 16 |
+| `p-4` | 1rem / 16px | 14 |
+| `gap-6` | 1.5rem / 24px | 8 |
+| `px-4` / `p-5` / `py-6` | 16 / 20 / 24px | 7 / 5 / 6 |
+
+**O padrão:** `px-5` (20px) de respiro lateral da tela, `py-8` (32px) vertical entre blocos, `gap-3`
+(12px) entre as opções de resposta empilhadas.
+
+## Raio de borda
+
+Base do sistema: `--radius: 0.75rem` (12px).
+
+| Classe | Valor | Usos |
+| --- | --- | --- |
+| `rounded-full` | 9999px | 22 |
+| `rounded-2xl` | 1rem / 16px | 16 |
+| `rounded-xl` | 0.75rem / 12px | 9 |
+| `rounded-lg` | `var(--radius)` = 12px | 5 |
+| `rounded-md` | `calc(var(--radius) - 2px)` = 10px | — |
+| `rounded-sm` | `calc(var(--radius) - 4px)` = 8px | — |
+
+`rounded-full` e `rounded-2xl` dominam: **pílulas e cartões bem arredondados**. Nada de canto reto.
+
+## Sombras
+
+Escala padrão do Tailwind, sem customização:
+
+```css
+shadow-sm: 0 1px 2px 0 rgb(0 0 0 / .05);
+shadow-md: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+shadow-lg: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+shadow-xl: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);
+```
+
+---
+
+# 4. Componentes
+
+Aqui separo com rigor o que li do bundle e o que deduzi.
+
+## Botão de CTA (conversão)
+
+**Medido:** existe um conjunto de tokens exclusivo (`--btn-green`, `--btn-green-hover`,
+`--btn-green-foreground`) e as classes `bg-btn-green`, `border-btn-green`, `text-white`.
+
+```html
+<button class="w-full bg-btn-green hover:bg-btn-green-hover text-btn-green-foreground
+               font-black text-lg py-4 px-5 rounded-2xl shadow-lg
+               transition-colors duration-200">
+  CONTINUAR
+</button>
+```
+
+- Verde `#28AF60`, hover `#229652` — variação **só de luminosidade** (42% → 36%), matiz e saturação
+  intactos. É o jeito certo de gerar hover.
+- Largura total, peso 900, canto `rounded-2xl`.
+
+## Botão de opção de resposta [INFERIDO]
+
+Deduzido a partir de `gap-3` (37 usos, empilhamento vertical) + `rounded-2xl` + `text-lg`:
+
+```html
+<button class="w-full flex items-center gap-3 text-left
+               bg-card border-2 border-border hover:border-primary
+               text-foreground text-lg font-bold p-4 rounded-2xl
+               transition-all duration-200">
+  <span class="text-2xl">🔥</span>
+  <span>Ainda estou usando</span>
+</button>
+```
+
+Estado selecionado **[INFERIDO]**: borda passa a `--primary` e o fundo a `--secondary` (pêssego).
+
+## Badge / pílula
+
+**Medido — string real do bundle:**
+
+```html
+<span class="bg-btn-green text-white text-[10px] font-black tracking-wider
+             px-3 py-0.5 rounded-full shadow shrink-0">
+```
+
+E a variante laranja, também real:
+
+```html
+<span class="absolute right-2 top-[52%] bg-primary text-primary-foreground
+             text-[11px] font-black px-2.5 py-1 rounded-full shadow-lg
+             ring-2 ring-[#FFF5EB] z-10 whitespace-nowrap">
+```
+
+O `ring-2 ring-[#FFF5EB]` é o detalhe caprichado: um anel da cor do fundo separa a pílula da imagem
+atrás, para ela não "grudar" visualmente.
+
+## Botão circular flutuante
+
+**Medido — string real:**
+
+```html
+<div class="w-10 h-10 rounded-full bg-primary text-primary-foreground
+            flex items-center justify-center text-xl shadow-xl
+            ring-4 ring-[#FFF5EB] animate-bounce-horizontal">
+```
+
+40×40px, laranja, ícone 20px, anel de 4px, **animação de balanço horizontal infinita**. É um indicador
+de "arraste/continue" que nunca para de se mexer.
+
+## Comparativo antes/depois
+
+**Medido:** o asset `antes-depois-CsLdWDkt.jpg` existe, e há um contêiner:
+
+```html
+<div class="relative w-full flex-1 min-h-0 rounded-2xl overflow-hidden
+            border-2 border-btn-green shadow-sm bg-[#FFE0C0]">
+```
+
+Somando às pílulas posicionadas em `absolute right-2 top-[52%]`: é uma imagem com moldura verde e
+rótulos flutuantes sobre ela. **[INFERIDO]** que os rótulos sejam "ANTES" e "DEPOIS".
+
+## Cartão de destaque
+
+**Medido:** `bg-primary text-primary-foreground rounded-2xl p-6 w-full` — bloco laranja sólido, texto
+branco, 24px de padding interno.
+
+## Campo de formulário
+
+Componente `Input` do shadcn presente no bundle. Padrão do sistema:
+
+```html
+<input class="flex h-10 w-full rounded-md border border-input bg-background
+              px-3 py-2 text-base
+              ring-offset-background placeholder:text-muted-foreground
+              focus-visible:outline-none focus-visible:ring-2
+              focus-visible:ring-ring focus-visible:ring-offset-2
+              disabled:cursor-not-allowed disabled:opacity-50" />
+```
+
+Foco: anel de 2px na cor `--ring` (**#FF6A00**) com 2px de deslocamento. Acessível de fábrica.
+
+## Barra de progresso
+
+**Medido:** o gradiente `linear-gradient(90deg, coral, accent)` existe, e há 5 chamadas a
+`requestAnimationFrame` no JS — animação de largura quadro a quadro.
+
+```html
+<div class="w-full h-2 bg-muted rounded-full overflow-hidden">
+  <div class="h-full rounded-full transition-all duration-500 ease-out"
+       style="width: 42%; background-image: linear-gradient(90deg, #FF6A00, #FFD24D)"></div>
+</div>
+```
+
+## Toast
+
+`sonner` — 115 ocorrências no bundle. É o único componente com posicionamento responsivo de verdade
+(`sm:bottom-0 sm:right-0 sm:max-w-sm`): empilha em cima no celular, canto inferior direito no desktop.
+
+## Accordion (FAQ)
+
+Radix Accordion, com os keyframes `accordion-down` / `accordion-up` animando de `0` até
+`var(--radix-accordion-content-height)`.
+
+---
+
+# 5. Animações e efeitos
+
+## O achado principal: não há animação de scroll
+
+Procurei no JS por biblioteca de animação e por gatilho de rolagem. Resultado:
+
+| Procurado | Ocorrências |
+| --- | --- |
+| `framer-motion` | **0** |
+| `scrollIntoView` | **0** |
+| `IntersectionObserver` | 3 |
+| `scrollTo` | **12** |
+| `requestAnimationFrame` | 5 |
+
+**Não existe fade-in ao rolar, nem parallax, nem contador que dispara ao entrar na viewport, nem
+elemento sticky animado.** As 12 chamadas de `scrollTo` fazem o oposto do que se imagina: **levam a
+página de volta ao topo a cada troca de tela do quiz**, para a pergunta nova começar sempre no início.
+
+Isso é coerente com a arquitetura: cada tela do quiz **cabe inteira na altura do celular**. Não há o que
+revelar na rolagem porque quase não há rolagem. A rolagem longa só existe na página de vendas, no fim.
+
+As 3 chamadas a `IntersectionObserver` são pontuais — **[INFERIDO]** que sejam lazy-load de imagem ou
+disparo do pixel, não animação.
+
+## Keyframes customizados (fora do Tailwind)
+
+```css
+@keyframes pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+@keyframes bounce-horizontal {
+  0%, 100% { transform: translate(0); }
+  50%      { transform: translate(6px); }
+}
+@keyframes bounce-vertical {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+```
+
+Aplicação:
+
+```css
+.animate-pulse-scale       { animation: pulse-scale 1s ease-in-out infinite; }
+.animate-bounce-horizontal { animation: bounce-horizontal 1s ease-in-out infinite; }
+.animate-bounce-vertical   { animation: bounce-vertical 1s ease-in-out infinite; }
+```
+
+Todos: **1s, `ease-in-out`, infinito**. Deslocamento de apenas **6px** e escala de apenas **1.04** —
+movimento discreto, do tipo que chama atenção sem parecer defeito. É a escolha certa e vale copiar.
+
+## Keyframes do Tailwind em uso
+
+```css
+@keyframes bounce { 0%,100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(.8,0,1,1) }
+                    50%     { transform: none;              animation-timing-function: cubic-bezier(0,0,.2,1) } }
+@keyframes pulse  { 50% { opacity: .5 } }
+```
+
+`.animate-bounce` → `1s infinite` · `.animate-pulse` → `2s cubic-bezier(.4,0,.6,1) infinite`
+
+## Entrada e saída (`tailwindcss-animate`)
+
+`@keyframes enter` / `exit` controlados por variáveis, com **duração base de 0,15s**:
+
+```css
+.animate-in { animation-name: enter; animation-duration: .15s; }
+```
+
+Modificadores presentes: `fade-in-0`, `fade-in-80`, `zoom-in-95`, `slide-in-from-top-2`,
+`slide-in-from-bottom-2`, `slide-in-from-left-2`, `slide-in-from-right-2`.
+
+> **Bug encontrado no original.** A classe `animate-fade-in` é usada 2 vezes no JS, mas **não existe
+> nenhum `@keyframes fade-in` no CSS compilado**. O que existe é `fade-in-0`/`fade-in-80`, que são
+> modificadores de `animate-in` e não funcionam sozinhos. **Essas duas animações simplesmente não
+> acontecem no site em produção.** Ao recriar, ou defina o keyframe, ou use `animate-in fade-in-0`.
+
+## Transições
+
+| Propriedade | Valor |
+| --- | --- |
+| Easing padrão | `cubic-bezier(.4, 0, .2, 1)` (ease-in-out) — 14 usos |
+| Easing de saída | `cubic-bezier(0, 0, .2, 1)` (ease-out) — 2 usos |
+| Durações | 100ms · 200ms · 300ms · 500ms · 1000ms |
+
+Classes mais usadas no JS: `transition-all` (6), `transition-colors` (5), `duration-300` (3),
+`ease-out` (8), `transition-transform` (2).
+
+**Resumo prático:** 200ms para cor de botão, 300ms para transformação, 500ms para barra de progresso.
+
+## Tabela de referência rápida
+
+| Efeito | Gatilho | Duração | Easing | Repete |
+| --- | --- | --- | --- | --- |
+| Seta "continue" | ao montar | 1s | ease-in-out | infinito |
+| Pulsar botão | ao montar | 1s | ease-in-out | infinito |
+| Pulsar opacidade | ao montar | 2s | cubic-bezier(.4,0,.6,1) | infinito |
+| Entrada de modal/toast | ao montar | 0,15s | — | não |
+| Abrir/fechar FAQ | clique | ~0,2s | ease-out | não |
+| Barra de progresso | resposta | 0,5s | ease-out | não |
+| Cor de botão | hover | 0,2s | ease-in-out | não |
+| **Voltar ao topo** | **troca de tela** | instantâneo | — | a cada tela |
+
+---
+
+# 6. CSS / Tailwind equivalente
+
+## `tailwind.config.ts` para reproduzir o sistema
+
+```ts
+import type { Config } from "tailwindcss";
+
+export default {
+  darkMode: ["class"],
+  content: ["./src/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ["Poppins", "sans-serif"],
+      },
+      colors: {
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        card:    { DEFAULT: "hsl(var(--card))",    foreground: "hsl(var(--card-foreground))" },
+        primary: { DEFAULT: "hsl(var(--primary))", foreground: "hsl(var(--primary-foreground))" },
+        secondary: { DEFAULT: "hsl(var(--secondary))", foreground: "hsl(var(--secondary-foreground))" },
+        muted:   { DEFAULT: "hsl(var(--muted))",   foreground: "hsl(var(--muted-foreground))" },
+        accent:  { DEFAULT: "hsl(var(--accent))",  foreground: "hsl(var(--accent-foreground))" },
+        destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },
+        border: "hsl(var(--border))",
+        input:  "hsl(var(--input))",
+        ring:   "hsl(var(--ring))",
+
+        // tokens de marca
+        coral:    "hsl(var(--coral))",
+        pessego:  "hsl(var(--pessego))",
+        marrom:   "hsl(var(--marrom))",
+        offwhite: "hsl(var(--offwhite))",
+        bege:     "hsl(var(--bege))",
+
+        // tokens de conversão
+        "btn-green":            "hsl(var(--btn-green))",
+        "btn-green-hover":      "hsl(var(--btn-green-hover))",
+        "btn-green-foreground": "hsl(var(--btn-green-foreground))",
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+      keyframes: {
+        "pulse-scale":       { "0%, 100%": { transform: "scale(1)" },     "50%": { transform: "scale(1.04)" } },
+        "bounce-horizontal": { "0%, 100%": { transform: "translate(0)" }, "50%": { transform: "translate(6px)" } },
+        "bounce-vertical":   { "0%, 100%": { transform: "translateY(0)" },"50%": { transform: "translateY(6px)" } },
+        "accordion-down":    { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
+        "accordion-up":      { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
+      },
+      animation: {
+        "pulse-scale":       "pulse-scale 1s ease-in-out infinite",
+        "bounce-horizontal": "bounce-horizontal 1s ease-in-out infinite",
+        "bounce-vertical":   "bounce-vertical 1s ease-in-out infinite",
+        "accordion-down":    "accordion-down 0.2s ease-out",
+        "accordion-up":      "accordion-up 0.2s ease-out",
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+} satisfies Config;
+```
+
+## Casca de tela do quiz
+
+```html
+<main class="min-h-dvh bg-background text-foreground font-sans">
+  <div class="mx-auto w-full max-w-lg px-5 py-8 flex flex-col gap-6">
+
+    <div class="w-full h-2 bg-muted rounded-full overflow-hidden">
+      <div class="h-full rounded-full bg-gradient-to-r from-coral to-accent
+                  transition-all duration-500 ease-out" style="width:42%"></div>
+    </div>
+
+    <h1 class="text-2xl font-black leading-tight tracking-tight text-center">
+      O que você mais sente hoje?
+    </h1>
+    <p class="text-sm text-muted-foreground text-center leading-relaxed">
+      Escolha a opção que mais parece com você.
+    </p>
+
+    <div class="flex flex-col gap-3">
+      <!-- opções -->
+    </div>
+
+  </div>
+</main>
+```
+
+## Botão de conversão com hover isolado do toque
+
+```css
+.cta {
+  @apply w-full rounded-2xl bg-btn-green py-4 px-5
+         text-lg font-black text-btn-green-foreground shadow-lg
+         transition-colors duration-200;
+}
+
+/* só dispara em dispositivo com mouse — evita o hover "grudado" no celular */
+@media (hover: hover) {
+  .cta:hover { @apply bg-btn-green-hover; }
+}
+```
+
+## Respeitar `prefers-reduced-motion`
+
+O original **não faz isso**. Como as três animações customizadas são infinitas, quem tem sensibilidade a
+movimento fica com elementos se mexendo na tela o tempo todo. Correção de 4 linhas:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+```
+
+---
+
+# 7. Tokens de Design
+
+Bloco pronto para colar em `globals.css`. Valores medidos no bundle, com o hex ao lado em comentário.
+
+```css
+:root {
+  /* ---------- base ---------- */
+  --background: 30 60% 97%;          /* #FCF7F3 */
+  --foreground: 25 40% 18%;          /* #402B1C */
+
+  --card: 0 0% 100%;                 /* #FFFFFF */
+  --card-foreground: 25 40% 18%;     /* #402B1C */
+  --popover: 0 0% 100%;              /* #FFFFFF */
+  --popover-foreground: 25 40% 18%;  /* #402B1C */
+
+  /* ---------- marca ---------- */
+  --primary: 25 100% 50%;            /* #FF6A00 */
+  --primary-foreground: 0 0% 100%;   /* #FFFFFF */
+  --secondary: 37 100% 85%;          /* #FFE2B3 */
+  --secondary-foreground: 25 40% 18%;/* #402B1C */
+  --accent: 45 100% 65%;             /* #FFD24D */
+  --accent-foreground: 25 40% 18%;   /* #402B1C */
+
+  /* ---------- apoio ---------- */
+  --muted: 35 50% 93%;               /* #F6EFE4 */
+  --muted-foreground: 25 25% 45%;    /* #8F6E56 */
+  --border: 30 40% 88%;              /* #EDE0D4 */
+  --input: 30 40% 88%;               /* #EDE0D4 */
+  --ring: 25 100% 50%;               /* #FF6A00 */
+
+  /* ---------- estado ---------- */
+  --destructive: 0 84.2% 60.2%;      /* #EF4444 */
+  --destructive-foreground: 0 0% 100%;
+
+  /* ---------- apelidos de marca ---------- */
+  --coral: 25 100% 50%;              /* #FF6A00 */
+  --pessego: 37 100% 85%;            /* #FFE2B3 */
+  --marrom: 25 40% 18%;              /* #402B1C */
+  --offwhite: 30 60% 97%;            /* #FCF7F3 */
+  --bege: 30 40% 88%;                /* #EDE0D4 */
+
+  /* ---------- conversão ---------- */
+  --btn-green: 145 63% 42%;          /* #28AF60 */
+  --btn-green-hover: 145 63% 36%;    /* #229652 */
+  --btn-green-foreground: 0 0% 100%; /* #FFFFFF */
+
+  /* ---------- forma ---------- */
+  --radius: 0.75rem;                 /* 12px */
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: Poppins, sans-serif;
+}
+```
+
+> **Não há tema escuro.** O bundle declara os tokens `--sidebar-*` do shadcn, mas **nenhum bloco
+> `.dark`**. O funil é só claro. Os `--sidebar-*` são resíduo do template — pode remover.
+
+---
+
+# Resumo para quem vai construir
+
+1. **Uma coluna de 512px, sem breakpoint.** É um site de celular. Não perca tempo com layout de desktop.
+2. **Laranja conduz, verde converte.** Nunca use o laranja num botão de compra.
+3. **Título de tela = 24px em peso 900.** Hierarquia por peso, não por tamanho.
+4. **Texto é marrom `#402B1C`, nunca preto.** Texto de apoio é marrom claro `#8F6E56`, nunca cinza.
+5. **`px-5` / `py-8` / `gap-3`** é o ritmo de espaçamento inteiro do funil.
+6. **Nenhuma animação de scroll.** Cada tela cabe no celular; a rolagem volta ao topo a cada pergunta.
+7. **Movimento é discreto e infinito:** 6px de deslocamento, 1.04 de escala, 1s, ease-in-out.
+8. **Três coisas para corrigir ao recriar:** o `animate-fade-in` quebrado, os hex soltos fora dos tokens
+   e a falta de `prefers-reduced-motion`.
