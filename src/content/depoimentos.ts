@@ -19,6 +19,16 @@ export type Depoimento = {
   citacao: string;
   /** Caminho em /public. Enquanto for null, mostramos a inicial num círculo. */
   foto: string | null;
+  /**
+   * A imagem que comprova o resultado: foto de antes e depois, ou print da
+   * conversa em que ela conta o que aconteceu.
+   *
+   * `formato` só decide a proporção reservada na tela — "antes-depois" é
+   * deitado, "print" é em pé e mais alto. Aparece nas telas que mostram UM
+   * depoimento (20 e 32). Na tela 7, que mostra três, fica de fora: três
+   * imagens grandes empilhadas enterrariam o botão.
+   */
+  prova?: { src: string; formato: "antes-depois" | "print" } | null;
   provisorio: boolean;
 };
 

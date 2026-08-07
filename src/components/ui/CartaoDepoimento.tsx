@@ -1,4 +1,11 @@
+import Image from "next/image";
 import type { Depoimento } from "@/content/depoimentos";
+
+/** Proporção reservada para cada tipo de prova, para a tela não pular. */
+const MEDIDA_PROVA = {
+  "antes-depois": { width: 800, height: 615 },
+  print: { width: 800, height: 1140 },
+} as const;
 
 /**
  * Cartão de depoimento, usado no quiz e na página de vendas.
@@ -69,6 +76,18 @@ export function CartaoDepoimento({
       >
         &ldquo;{depoimento.citacao}&rdquo;
       </blockquote>
+
+      {/* A prova só entra na versão cheia. Na compacta, que é a tela 7 com três
+          cartões, três imagens grandes empilhadas enterrariam o botão. */}
+      {!compacto && depoimento.prova && (
+        <Image
+          src={depoimento.prova.src}
+          alt={`Resultado de ${depoimento.nome}: ${depoimento.resultado}`}
+          width={MEDIDA_PROVA[depoimento.prova.formato].width}
+          height={MEDIDA_PROVA[depoimento.prova.formato].height}
+          className="mt-3 h-auto w-full rounded-xl"
+        />
+      )}
 
       {!compacto && (
         <p className="mt-2 tracking-widest text-destaque" aria-hidden="true">
