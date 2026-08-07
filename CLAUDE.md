@@ -50,6 +50,18 @@ npm run cf-typegen  # gera os tipos dos bindings da Cloudflare
 roda em `workerd`, que é outro runtime. **Todo erro de incompatibilidade aparece só no `preview`** — por
 isso é ele que valida antes de qualquer deploy, não o `dev`.
 
+**Quando rodar cada um.** Enquanto o quiz está mudando, validar com `lint` + `build`, que levam segundos.
+O `preview` é caro: no Windows ele obriga a parar o `npm run dev`, refazer o build para a Cloudflare e
+religar tudo — vários minutos por rodada. **Guardar o `preview` para antes do deploy**, ou quando mexer
+em algo que o runtime possa rejeitar: API de Node, biblioteca nova, `next.config.ts`, imagem, cache,
+middleware. Mudança de copy, de layout ou de componente não precisa dele.
+
+⚠️ **No Windows o `preview` só roda com o `npm run dev` parado.** O vigia de arquivos do Turbopack trava
+a pasta `.open-next`, e o build da Cloudflare começa apagando essa pasta. A sequência é: parar o `dev`,
+apagar `.open-next`, `opennextjs-cloudflare build`, `preview`, e religar o `dev` no fim. Encerrar o
+preview mata só o processo de topo — a árvore do `wrangler` e o `workerd` precisam ser encerrados junto,
+senão a pasta continua travada.
+
 ⚠️ No Windows, o PATH do Node não persiste entre chamadas de shell nesta ferramenta. Se der
 "npm não é reconhecido", rodar antes:
 ```powershell
@@ -109,14 +121,21 @@ QUIZ/
 
 Regras do dono do projeto. Valem em tudo.
 
-1. **Plano antes de construir.** Mostrar o plano e esperar aprovação antes de qualquer implementação.
-2. **Uma mudança por vez.** Não alterar o que não foi pedido.
-3. **Commit a cada mudança relevante já aprovada**, com mensagem clara em português:
+1. **Executar, não pedir permissão.** Atualizado em 07/08/2026, a pedido do dono: *"não precisa me pedir
+   tanta permissão, só faça, eu confio em você. Faça do jeito que fique melhor."* Não apresentar plano
+   nem esperar aprovação para implementar. Decidir e entregar. Explicar as decisões **depois**, junto
+   com o resultado. Perguntar só quando a resposta mudar o que é entregue de verdade — copy que precisa
+   ser aprovada, ou uma escolha que o dono já disse que é dele.
+2. **Rodar os comandos sozinho.** `lint`, `build`, `preview`, parar e religar o `npm run dev`, encerrar
+   processo travado — tudo isso é rotina autorizada. Não perguntar.
+3. **⛔ A única linha vermelha: não publicar.** Nada de `npm run deploy` e nada de `git push` sem o dono
+   pedir com todas as letras. O quiz ainda vai mudar bastante.
+4. **Uma mudança por vez.** Não alterar o que não foi pedido.
+5. **Commit a cada mudança relevante**, com mensagem clara em português:
    `feat:` `fix:` `refactor:` `chore:` `docs:`
-4. **Nunca dar push sem o dono revisar.** Nunca rodar `npm run deploy` sem autorização explícita.
-5. **Explicar tudo em português simples.** Quando der erro, **explicar antes de corrigir**.
-6. **Caprichar no design.** Tem que ficar bom no celular desde o começo.
-7. **Cobrar as pendências.** Conferir `PENDENCIAS.md` a cada sessão e lembrar o dono do que falta.
+6. **Explicar tudo em português simples.** Quando der erro, **explicar antes de corrigir**.
+7. **Caprichar no design.** Tem que ficar bom no celular desde o começo.
+8. **Cobrar as pendências.** Conferir `PENDENCIAS.md` a cada sessão e lembrar o dono do que falta.
 
 ---
 
