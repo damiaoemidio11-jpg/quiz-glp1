@@ -76,6 +76,7 @@ export function Pergunta({
             <OpcaoBotao
               key={opcao.rotulo}
               emoji={opcao.emoji}
+              imagem={opcao.imagem}
               selecionado={
                 multi
                   ? marcadas.includes(opcao.rotulo)

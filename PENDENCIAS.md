@@ -141,6 +141,44 @@ que a foto vai ocupar. Quando você salvar os arquivos, eu ligo em uma linha e a
 
 ---
 
+### 11. As 4 fotos de tipo de corpo da tela 3 do quiz
+**Onde entra:** tela 3 do quiz — a miniatura na direita de cada uma das 4 opções
+
+**As 4 fotos, uma por opção:**
+
+| Opção na tela | Arquivo |
+| --- | --- |
+| Falsa magra — a balança até é boa, o espelho não acompanha | `public/quiz/corpo-falsa-magra.webp` |
+| Estou pouca coisa acima do que eu queria | `public/quiz/corpo-pouco-acima.webp` |
+| Estou bastante acima | `public/quiz/corpo-bastante-acima.webp` |
+| Estou muito acima, e já faz tempo | `public/quiz/corpo-muito-acima.webp` |
+
+**Especificação — as mesmas 4 regras da tela 2, mais uma:**
+
+| Item | Especificação |
+| --- | --- |
+| Enquadramento | Corpo do pescoço até os joelhos, de frente. **Sem rosto** |
+| Proporção | **3:4** (em pé), mínimo 600 × 800 px |
+| Formato | **WebP**, largura máxima 800 px, já otimizada |
+| Fundo | Neutro e **idêntico nas quatro** |
+| ⚠️ Consistência | **Mesma roupa, mesma pose, mesma luz e mesma distância nas quatro.** Só o corpo muda |
+
+**Por que sem rosto e tudo igual:** a pessoa precisa comparar os quatro corpos em dois segundos. Se
+uma foto tiver rosto, outra estiver mais perto e outra com roupa diferente, ela compara as fotos em
+vez de se comparar — e a resposta deixa de ser honesta. Sem rosto também evita a leitura de
+"antes e depois", que é o que mais derruba anúncio de emagrecimento no Meta.
+
+**"Falsa magra" é a foto mais difícil e a mais importante:** corpo de peso normal com gordura
+abdominal e pouca definição. É o perfil que o roteiro trata como obrigatório, e se essa foto ficar
+igual à de "pouca coisa acima", a opção perde a função.
+
+**⚠️ Se for pessoa real, preciso da autorização de uso por escrito.**
+
+**Status:** ⏳ aguardando — você disse que vai mandar
+**Enquanto isso:** a miniatura mostra o emoji, no tamanho exato que a foto vai ocupar.
+
+---
+
 ## ✅ Resolvido
 
 | Item | Decisão |

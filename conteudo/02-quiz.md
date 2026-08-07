@@ -115,14 +115,24 @@ não comporta uma terceira alternativa sem enfraquecer as duas que importam.
 > ⏳ **Fotos pendentes** — ver `PENDENCIAS.md`, item 10. Enquanto não chegam, o cartão mostra o emoji
 > sobre fundo neutro, no mesmo espaço que a foto vai ocupar.
 
-## Tela 3 · Classificação corporal
+## Tela 3 · Classificação corporal · **linhas com miniatura**
 
 > ## Qual dessas frases mais parece com você hoje?
 >
-> - 🪞 **Falsa magra** — o número da balança até é bom, mas o espelho não acompanha
-> - 🙂 Estou pouca coisa acima do que eu queria
-> - 😕 Estou bastante acima
-> - 😣 Estou muito acima, e já faz tempo
+> | | Opção | |
+> | --- | --- | --- |
+> | ○ | **Falsa magra** — o número da balança até é bom, mas o espelho não acompanha | `[foto]` |
+> | ○ | Estou pouca coisa acima do que eu queria | `[foto]` |
+> | ○ | Estou bastante acima | `[foto]` |
+> | ○ | Estou muito acima, e já faz tempo | `[foto]` |
+
+**Layout:** linha larga com círculo de seleção e rótulo à esquerda, e a miniatura do tipo de corpo
+colada na borda direita. Formato diferente da tela 2 de propósito: lá são duas escolhas e a foto é o
+argumento; aqui são quatro frases, e é a frase que decide — a foto só ajuda a pessoa a se reconhecer
+mais rápido.
+
+> ⏳ **Fotos pendentes** — ver `PENDENCIAS.md`, item 11. Enquanto não chegam, a miniatura mostra o
+> emoji no tamanho exato que a foto vai ocupar.
 
 *A opção "falsa magra" é obrigatória — é o perfil que mais sofre com perda de massa magra e o que menos
 se sente representado em conteúdo de emagrecimento. Quem se reconhece nela costuma ler tudo até o fim.*

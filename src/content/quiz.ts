@@ -92,15 +92,30 @@ export const TELAS: Tela[] = [
     id: "corpo",
     tipo: "escolha-unica",
     pergunta: "Qual dessas frases mais parece com você hoje?",
+    // Cada linha ganha uma miniatura do tipo de corpo, colada na direita.
+    // ⏳ Fotos pendentes — ver PENDENCIAS.md, item 11.
     opcoes: [
       {
         emoji: "🪞",
         rotulo:
           "Falsa magra — o número da balança até é bom, mas o espelho não acompanha",
+        imagem: null, // → "/quiz/corpo-falsa-magra.webp"
       },
-      { emoji: "🙂", rotulo: "Estou pouca coisa acima do que eu queria" },
-      { emoji: "😕", rotulo: "Estou bastante acima" },
-      { emoji: "😣", rotulo: "Estou muito acima, e já faz tempo" },
+      {
+        emoji: "🙂",
+        rotulo: "Estou pouca coisa acima do que eu queria",
+        imagem: null, // → "/quiz/corpo-pouco-acima.webp"
+      },
+      {
+        emoji: "😕",
+        rotulo: "Estou bastante acima",
+        imagem: null, // → "/quiz/corpo-bastante-acima.webp"
+      },
+      {
+        emoji: "😣",
+        rotulo: "Estou muito acima, e já faz tempo",
+        imagem: null, // → "/quiz/corpo-muito-acima.webp"
+      },
     ],
   },
   {
