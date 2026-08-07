@@ -124,7 +124,11 @@ Regras do dono do projeto. Valem em tudo.
 
 - ✅ Projeto criado, adaptador da Cloudflare configurado, primeiro commit feito
 - ✅ Os 3 documentos de conteúdo escritos e revisados
-- ⬜ **Próximo:** construir as 31 telas do quiz e a página de vendas, a partir de `conteudo/`
+- ✅ **O quiz inteiro, telas 1 a 31**, rodando de ponta a ponta. Lint, build e `preview`
+  no runtime `workerd` passaram limpos. O texto vive em `src/content/quiz.ts`, a condução
+  em `src/components/quiz/Funil.tsx` e os cálculos em `src/lib/calculos.ts`
+- ⬜ **Próximo:** a página de vendas — os 10 blocos de `conteudo/03-pagina-vendas.md`.
+  Hoje `/oferta` é só um marcador temporário, para o botão do resultado ter destino
 - ⬜ Repositório no GitHub — só depois da revisão do dono
 - ⬜ Deploy na Cloudflare — só depois da revisão do dono
 - ⬜ Supabase — quando precisarmos guardar as respostas. Hoje nada é salvo em servidor
