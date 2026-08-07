@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===========================================================================
+   DESIGN SYSTEM — Funil GLP-1
+   ---------------------------------------------------------------------------
+   Modelado a partir do levantamento em conteudo/04-design-system.mdx.
+   As decisões estruturais que vieram de lá e que NÃO devem mudar:
+
+   1. Paleta quente: fundo creme, texto marrom escuro. Nunca branco puro no
+      fundo, nunca preto no texto — é o que dá o aspecto acolhedor do nicho.
+   2. Laranja conduz, VERDE converte. A cor de marca nunca é o botão de compra.
+   3. Coluna estreita (max 512px). O tráfego é 100% celular.
+   4. Hierarquia por PESO da fonte, não por tamanho. Título de tela = 24px/900.
+
+   Tailwind v4: os tokens abaixo viram classes automaticamente.
+   --color-marca  ->  bg-marca / text-marca / border-marca
+   =========================================================================== */
+
+@theme {
+  /* ---- superfícies ---- */
+  --color-fundo: #fbf6f1; /* creme quente — fundo geral */
+  --color-cartao: #ffffff; /* branco puro — só em cartão sobre o fundo */
+  --color-suave: #f5ede3; /* área secundária, fundo de bloco */
+
+  /* ---- texto ---- */
+  --color-tinta: #3a2718; /* marrom escuro — o texto principal */
+  --color-tinta-suave: #8a6a52; /* marrom claro — apoio. NUNCA cinza */
+
+  /* ---- marca (conduz o olho, nunca converte) ---- */
+  --color-marca: #ff6a00; /* laranja — destaque, ícone, progresso */
+  --color-marca-clara: #ffe3b8; /* pêssego — fundo de opção selecionada */
+  --color-destaque: #ffc94d; /* dourado — estrelas, selo, fim do gradiente */
+
+  /* ---- conversão (só botão de compra) ---- */
+  --color-cta: #1fa75c;
+  --color-cta-escuro: #17864a; /* hover: mesma cor, só mais escura */
+
+  /* ---- estado ---- */
+  --color-borda: #ecdfd3;
+  --color-alerta: #dc2626; /* dívida alta, sinais de alerta */
+
+  /* ---- tipografia ---- */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- forma ---- */
+  --radius-cartao: 1rem; /* 16px — o raio padrão de cartão e botão */
+
+  /* ---- movimento (deslocamento pequeno, repetição infinita) ---- */
+  --animate-balanco-h: balanco-h 1s ease-in-out infinite;
+  --animate-balanco-v: balanco-v 1s ease-in-out infinite;
+  --animate-pulso: pulso 1s ease-in-out infinite;
+  --animate-entrada: entrada 0.35s ease-out both;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes balanco-h {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
   }
 }
 
+@keyframes balanco-v {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pulso {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html {
+  /* Impede o iOS de aumentar a fonte sozinho quando o celular deita. */
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-fundo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  /* Evita o "pulo" horizontal quando um elemento passa da largura da tela. */
+  overflow-x: hidden;
+}
+
+/* O concorrente não faz isso, e tem três animações infinitas rodando na tela.
+   Para quem tem sensibilidade a movimento, isso passa de detalhe a incômodo. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

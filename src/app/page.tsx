@@ -1,69 +1,72 @@
-import Image from "next/image";
+import { SeletorIdade } from "@/components/abertura/SeletorIdade";
+import { Tela } from "@/components/ui/Tela";
+import { INIMIGO, NUTRICIONISTA } from "@/lib/config";
 
-export default function Home() {
+/**
+ * TELA 1 — Abertura.
+ *
+ * Roteiro em conteudo/02-quiz.md, Etapa 1.
+ *
+ * Componente de servidor: é HTML estático, chega pronto e aparece instantâneo.
+ * Só o seletor de idade é interativo, e ele está isolado no seu próprio
+ * componente de cliente. Em funil de tráfego pago isso é dinheiro: cada 100ms
+ * a mais de carregamento é gente que fecha antes de ler a headline.
+ */
+export default function Abertura() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <Tela className="justify-center gap-6">
+      {/* Selo de autoridade */}
+      <div className="flex items-center justify-center gap-2 rounded-full bg-suave px-4 py-2">
+        <span aria-hidden="true">🩺</span>
+        <p className="text-xs font-bold leading-tight text-tinta-suave">
+          {NUTRICIONISTA.nome ? (
+            <>
+              Acompanhamento com {NUTRICIONISTA.nome} — Nutricionista CRN{" "}
+              {NUTRICIONISTA.crn}
+            </>
+          ) : (
+            <>Acompanhamento com nutricionista especializada em GLP-1</>
+          )}
+        </p>
+      </div>
+
+      {/* Headline — o gancho de 2 segundos */}
+      <h1 className="text-center text-3xl font-black leading-tight tracking-tight">
+        Você não emagreceu com a canetinha.
+        <br />
+        <span className="text-marca">Você pegou emprestado.</span>
+      </h1>
+
+      <p className="text-center text-base font-medium leading-relaxed text-tinta-suave">
+        E o seu corpo vai cobrar de volta no dia em que você parar de aplicar.
+      </p>
+
+      <p className="text-center text-base font-bold leading-snug">
+        Descubra em 2 minutos o tamanho da sua{" "}
+        <span className="text-marca">{INIMIGO}</span> — e o que fazer para
+        quitar antes que a caneta acabe.
+      </p>
+
+      {/* Prova social + promessa de tempo */}
+      <div className="flex flex-col items-center gap-1">
+        <p className="text-lg tracking-widest text-destaque" aria-hidden="true">
+          ★★★★★
+        </p>
+        <p className="text-xs font-bold text-tinta-suave">
+          Mais de 12.000 mulheres já fizeram esta análise
+        </p>
+        <p className="text-xs font-medium text-tinta-suave">
+          ⏱️ Leva menos de 2 minutos · 100% gratuito
+        </p>
+      </div>
+
+      {/* Faixa etária — o clique aqui é o botão de começar */}
+      <div className="mt-2">
+        <p className="mb-3 text-center text-base font-black">
+          Selecione a sua idade para começar:
+        </p>
+        <SeletorIdade />
+      </div>
+    </Tela>
   );
 }
