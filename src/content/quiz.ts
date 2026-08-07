@@ -13,6 +13,14 @@ export type Opcao = {
   rotulo: string;
   /** Quantos pontos de Dívida Metabólica esta resposta soma. Ver lib/calculos.ts */
   divida?: number;
+  /**
+   * Caminho da foto em /public, só nas telas com `layout: "imagem"`.
+   *
+   * Enquanto for null, o cartão mostra o emoji sobre fundo neutro, ocupando
+   * exatamente o mesmo espaço — assim a tela não muda de altura quando a foto
+   * entrar. Para publicar a foto, basta trocar o null pelo caminho.
+   */
+  imagem?: string | null;
 };
 
 type Base = { id: string };
@@ -24,6 +32,11 @@ export type Tela =
       opcoes: Opcao[];
       /** Fato educativo mostrado abaixo das opções. Alterna com telas "secas". */
       fato?: string;
+      /**
+       * "imagem" mostra as opções como cartões com foto, em duas colunas.
+       * Ausente ou "lista" mantém os botões empilhados do resto do quiz.
+       */
+      layout?: "lista" | "imagem";
     })
   | (Base & {
       tipo: "multi-escolha";
@@ -64,11 +77,15 @@ export const TELAS: Tela[] = [
   {
     id: "genero",
     tipo: "escolha-unica",
+    // A única tela com foto, e de propósito: é a primeira pergunta, onde a
+    // pessoa decide se continua ou fecha. Imagem faz parecer app, não formulário.
+    layout: "imagem",
     pergunta: "Para personalizar a sua análise, você é:",
     opcoes: [
-      { emoji: "👩", rotulo: "Mulher" },
-      { emoji: "👨", rotulo: "Homem" },
-      { emoji: "🤝", rotulo: "Prefiro não informar" },
+      // ⏳ Fotos pendentes — ver PENDENCIAS.md, item 10.
+      // Quando chegarem: imagem: "/quiz/genero-mulher.webp" e "/quiz/genero-homem.webp"
+      { emoji: "👩", rotulo: "Mulher", imagem: null },
+      { emoji: "👨", rotulo: "Homem", imagem: null },
     ],
   },
   {

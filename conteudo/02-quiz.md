@@ -94,16 +94,26 @@ foi tomada — quem escolhe uma vez tende a continuar escolhendo.*
 
 # ETAPA 2 — Qualificação inicial
 
-## Tela 2 · Gênero
+## Tela 2 · Gênero · **cartões com foto**
 
 > ## Para personalizar a sua análise, você é:
 >
-> - 👩 Mulher
-> - 👨 Homem
-> - 🤝 Prefiro não informar
+> | 👩 **MULHER** | 👨 **HOMEM** |
+> | --- | --- |
+> | `[ foto 3:4 ]` | `[ foto 3:4 ]` |
 
 *A oferta é para o público feminino. Homem segue no quiz normalmente — filtrar aqui joga fora tráfego
 que já foi pago. A segmentação de verdade acontece no anúncio.*
+
+**Layout:** dois cartões lado a lado, cada um com uma faixa no topo (rótulo em maiúsculas) e a foto
+embaixo, em proporção 3:4. É a única tela do quiz com imagem — justamente por ser a primeira pergunta,
+onde a pessoa decide se continua ou fecha. Foto faz a tela parecer um app, e não um formulário.
+
+**A opção "Prefiro não informar" saiu** por decisão do dono, em 07/08/2026: o layout de dois cartões
+não comporta uma terceira alternativa sem enfraquecer as duas que importam.
+
+> ⏳ **Fotos pendentes** — ver `PENDENCIAS.md`, item 10. Enquanto não chegam, o cartão mostra o emoji
+> sobre fundo neutro, no mesmo espaço que a foto vai ocupar.
 
 ## Tela 3 · Classificação corporal
 

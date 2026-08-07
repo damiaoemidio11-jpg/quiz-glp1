@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { OpcaoBotao } from "@/components/ui/OpcaoBotao";
+import { OpcaoImagem } from "@/components/ui/OpcaoImagem";
 import { Botao } from "@/components/ui/Botao";
 import type { Tela } from "@/content/quiz";
 
@@ -25,6 +26,7 @@ export function Pergunta({
   onResponder: (valor: string | string[]) => void;
 }) {
   const multi = tela.tipo === "multi-escolha";
+  const emCartoes = tela.tipo === "escolha-unica" && tela.layout === "imagem";
   // Não precisa zerar quando a tela troca: o funil remonta este componente a
   // cada pergunta (ver a `key` em components/quiz/Funil.tsx), então a seleção
   // já nasce do zero — ou das respostas dela, quando ela volta uma tela.
@@ -55,24 +57,39 @@ export function Pergunta({
         </p>
       )}
 
-      <div className={`flex flex-col gap-3 ${multi ? "" : "mt-4"}`}>
-        {tela.opcoes.map((opcao) => (
-          <OpcaoBotao
-            key={opcao.rotulo}
-            emoji={opcao.emoji}
-            selecionado={
-              multi
-                ? marcadas.includes(opcao.rotulo)
-                : valorInicial === opcao.rotulo
-            }
-            onClick={() =>
-              multi ? alternar(opcao.rotulo) : onResponder(opcao.rotulo)
-            }
-          >
-            {opcao.rotulo}
-          </OpcaoBotao>
-        ))}
-      </div>
+      {emCartoes ? (
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          {tela.opcoes.map((opcao) => (
+            <OpcaoImagem
+              key={opcao.rotulo}
+              emoji={opcao.emoji}
+              rotulo={opcao.rotulo}
+              imagem={opcao.imagem}
+              selecionado={valorInicial === opcao.rotulo}
+              onClick={() => onResponder(opcao.rotulo)}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className={`flex flex-col gap-3 ${multi ? "" : "mt-4"}`}>
+          {tela.opcoes.map((opcao) => (
+            <OpcaoBotao
+              key={opcao.rotulo}
+              emoji={opcao.emoji}
+              selecionado={
+                multi
+                  ? marcadas.includes(opcao.rotulo)
+                  : valorInicial === opcao.rotulo
+              }
+              onClick={() =>
+                multi ? alternar(opcao.rotulo) : onResponder(opcao.rotulo)
+              }
+            >
+              {opcao.rotulo}
+            </OpcaoBotao>
+          ))}
+        </div>
+      )}
 
       {/* Fato educativo — alterna com as telas "secas", como no roteiro */}
       {tela.fato && (

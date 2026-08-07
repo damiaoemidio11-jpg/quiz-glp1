@@ -112,6 +112,35 @@ o que os checkouts exigem para liberar produto do nicho.
 
 ---
 
+### 10. As 2 fotos da tela 2 do quiz
+**Onde entra:** tela 2 do quiz — os cartões "Mulher" e "Homem"
+
+A tela 2 agora é **cartão com foto**, não lista de botão. É a primeira pergunta do quiz, onde a pessoa
+decide se continua ou fecha, e foto ali faz a tela parecer um aplicativo em vez de um formulário.
+
+**O que eu preciso, de cada uma das 2 fotos:**
+
+| Item | Especificação |
+| --- | --- |
+| Enquadramento | Do peito para cima, pessoa olhando para a câmera |
+| Proporção | **3:4** (em pé), mínimo 600 × 800 px |
+| Formato | **WebP**, largura máxima 800 px, já otimizada |
+| Fundo | Neutro e **parecido nas duas** — se um for claro e o outro escuro, os cartões brigam |
+| Onde salvar | `public/quiz/genero-mulher.webp` e `public/quiz/genero-homem.webp` |
+
+**Por que WebP e já otimizada:** na Cloudflare Workers, o Next não redimensiona imagem sozinho —
+otimização lá só existe via Cloudflare Images, que é um produto pago à parte. Não vale contratar isso
+por causa de duas fotos, então elas precisam entrar prontas.
+
+**⚠️ Se forem pessoas reais, preciso da autorização de uso por escrito.** E evite banco de imagem
+genérico ou foto gerada por IA: em anúncio de emagrecimento é o tipo de coisa que o Meta olha.
+
+**Status:** ⏳ aguardando
+**Enquanto isso:** o cartão mostra o emoji (👩 e 👨) sobre fundo neutro, ocupando exatamente o espaço
+que a foto vai ocupar. Quando você salvar os arquivos, eu ligo em uma linha e a tela não muda de altura.
+
+---
+
 ## ✅ Resolvido
 
 | Item | Decisão |
@@ -120,3 +149,4 @@ o que os checkouts exigem para liberar produto do nicho.
 | Escassez | ✅ Entra, ancorada em vagas e data reais |
 | Selo de autoridade | ✅ Entra, falta nome e CRN |
 | Depoimentos | ✅ Os provisórios ficam até você mandar os reais |
+| Tela 2 do quiz | ✅ Vira cartão com foto. "Prefiro não informar" sai — ficam só Mulher e Homem |
