@@ -17,6 +17,7 @@ export type ValorResposta = string | string[] | number;
 export type Respostas = Record<string, ValorResposta>;
 
 const CHAVE = "quiz-glp1";
+const CHAVE_POSICAO = "quiz-glp1-posicao";
 
 /** Lê tudo que já foi respondido. Retorna objeto vazio no servidor. */
 export function lerRespostas(): Respostas {
@@ -47,12 +48,42 @@ export function salvarResposta(id: string, valor: ValorResposta): void {
   }
 }
 
+/**
+ * Em que tela ela parou.
+ *
+ * Guardado separado das respostas porque não é resposta: é posição. Sem isso,
+ * recarregar a página no meio do quiz jogaria ela de volta na tela 2 com todas
+ * as respostas ainda salvas — que é pior do que perder tudo.
+ */
+export function lerPosicao(): number {
+  if (typeof window === "undefined") return 0;
+
+  try {
+    const bruto = window.sessionStorage.getItem(CHAVE_POSICAO);
+    const valor = Number(bruto);
+    return Number.isInteger(valor) && valor >= 0 ? valor : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function salvarPosicao(indice: number): void {
+  if (typeof window === "undefined") return;
+
+  try {
+    window.sessionStorage.setItem(CHAVE_POSICAO, String(indice));
+  } catch {
+    // idem
+  }
+}
+
 /** Apaga tudo. Usado quando alguém recomeça o quiz do zero. */
 export function limparRespostas(): void {
   if (typeof window === "undefined") return;
 
   try {
     window.sessionStorage.removeItem(CHAVE);
+    window.sessionStorage.removeItem(CHAVE_POSICAO);
   } catch {
     // idem
   }

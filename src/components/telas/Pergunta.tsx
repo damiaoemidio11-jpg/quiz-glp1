@@ -1,0 +1,99 @@
+"use client";
+
+import { useState } from "react";
+import { OpcaoBotao } from "@/components/ui/OpcaoBotao";
+import { Botao } from "@/components/ui/Botao";
+import type { Tela } from "@/content/quiz";
+
+type TelaPergunta = Extract<Tela, { tipo: "escolha-unica" | "multi-escolha" }>;
+
+/** Opções que zeram a seleção quando marcadas ("Nenhum desses", "Não notei"). */
+function ehExcludente(rotulo: string): boolean {
+  return rotulo.startsWith("Nenhum") || rotulo.startsWith("Não notei");
+}
+
+export function Pergunta({
+  tela,
+  pergunta,
+  valorInicial,
+  onResponder,
+}: {
+  tela: TelaPergunta;
+  /** A pergunta já com {nome} substituído. */
+  pergunta: string;
+  valorInicial?: string | string[];
+  onResponder: (valor: string | string[]) => void;
+}) {
+  const multi = tela.tipo === "multi-escolha";
+  // Não precisa zerar quando a tela troca: o funil remonta este componente a
+  // cada pergunta (ver a `key` em components/quiz/Funil.tsx), então a seleção
+  // já nasce do zero — ou das respostas dela, quando ela volta uma tela.
+  const [marcadas, setMarcadas] = useState<string[]>(
+    Array.isArray(valorInicial) ? valorInicial : [],
+  );
+
+  function alternar(rotulo: string) {
+    setMarcadas((atual) => {
+      if (ehExcludente(rotulo)) return atual.includes(rotulo) ? [] : [rotulo];
+
+      const semExcludentes = atual.filter((r) => !ehExcludente(r));
+      return semExcludentes.includes(rotulo)
+        ? semExcludentes.filter((r) => r !== rotulo)
+        : [...semExcludentes, rotulo];
+    });
+  }
+
+  return (
+    <>
+      <h1 className="mb-2 text-2xl font-black leading-tight tracking-tight">
+        {pergunta}
+      </h1>
+
+      {multi && (
+        <p className="mb-4 text-sm font-medium text-tinta-suave">
+          Pode marcar mais de uma
+        </p>
+      )}
+
+      <div className={`flex flex-col gap-3 ${multi ? "" : "mt-4"}`}>
+        {tela.opcoes.map((opcao) => (
+          <OpcaoBotao
+            key={opcao.rotulo}
+            emoji={opcao.emoji}
+            selecionado={
+              multi
+                ? marcadas.includes(opcao.rotulo)
+                : valorInicial === opcao.rotulo
+            }
+            onClick={() =>
+              multi ? alternar(opcao.rotulo) : onResponder(opcao.rotulo)
+            }
+          >
+            {opcao.rotulo}
+          </OpcaoBotao>
+        ))}
+      </div>
+
+      {/* Fato educativo — alterna com as telas "secas", como no roteiro */}
+      {tela.fato && (
+        <aside className="mt-5 rounded-cartao border-l-4 border-marca bg-suave p-4">
+          <p className="text-sm font-medium leading-relaxed text-tinta">
+            <span aria-hidden="true">💡 </span>
+            {tela.fato}
+          </p>
+        </aside>
+      )}
+
+      {multi && (
+        <div className="mt-6">
+          <Botao
+            onClick={() => onResponder(marcadas)}
+            disabled={marcadas.length === 0}
+          >
+            Continuar
+          </Botao>
+        </div>
+      )}
+    </>
+  );
+}
