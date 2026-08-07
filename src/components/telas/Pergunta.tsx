@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { OpcaoBotao } from "@/components/ui/OpcaoBotao";
 import { OpcaoImagem } from "@/components/ui/OpcaoImagem";
+import { TextoRico } from "@/components/ui/TextoRico";
 import { Botao } from "@/components/ui/Botao";
 import type { Tela } from "@/content/quiz";
 
@@ -48,8 +49,20 @@ export function Pergunta({
   return (
     <>
       <h1 className="mb-2 text-2xl font-black leading-tight tracking-tight">
-        {pergunta}
+        {/* O trecho entre ** vira âmbar sublinhado. Serve para a palavra que
+            muda o sentido da pergunta — "PRETENDE" eliminar, e não "já
+            eliminou". Sem o destaque, os dois títulos se parecem demais e a
+            pessoa responde um pelo outro. */}
+        <TextoRico classeDestaque="text-marca-escura underline decoration-2 underline-offset-4">
+          {pergunta}
+        </TextoRico>
       </h1>
+
+      {tela.emojiTitulo && (
+        <p className="mb-2 text-center text-4xl" aria-hidden="true">
+          {tela.emojiTitulo}
+        </p>
+      )}
 
       {multi && (
         <p className="mb-4 text-sm font-medium text-tinta-suave">

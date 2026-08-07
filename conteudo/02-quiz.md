@@ -27,10 +27,10 @@ Justificativa completa e as alternativas B e C estão em `01-oferta.md`.
 | Etapa | Telas | O que faz |
 | --- | --- | --- |
 | 1 · Abertura | 1 | Nomeia o público e já captura a faixa etária |
-| 2 · Qualificação | 2–4 | Gênero, corpo, onde mudou |
-| 3 · Prova social | 5 | Primeira quebra de ritmo |
-| 4 · Nome | 6 | Personaliza tudo daqui em diante |
-| 5 · Segmentação da caneta | 7–10 | **O bloco central deste ângulo** |
+| 2 · Qualificação | 2–5 | Gênero, corpo, quanto pretende eliminar, onde mudou |
+| 3 · Prova social | 6 | Primeira quebra de ritmo |
+| 4 · Nome | 7 | Personaliza tudo daqui em diante |
+| 5 · Segmentação da caneta | 8–10 | **O bloco central deste ângulo** |
 | 6 · Quebra de crença | 11 | Tira a culpa e nomeia o mecanismo |
 | 7 · Dor específica | 12–18 | Alterna pergunta seca e pergunta com fato |
 | 8 · Depoimento | 19 | Pausa emocional |
@@ -41,7 +41,7 @@ Justificativa completa e as alternativas B e C estão em `01-oferta.md`.
 | 13 · Loading | 30 | 4 sub-etapas de processamento |
 | 14 · Resultado | 31 | Índice, alertas, ponte e botão |
 
-**Convenções:** `{nome}` = nome digitado na tela 6 · `{caneta}` = princípio ativo da tela 8 ·
+**Convenções:** `{nome}` = nome digitado na tela 7 · `{caneta}` = princípio ativo da tela 9 ·
 `{meta}` = peso calculado na tela 27.
 
 ---
@@ -137,7 +137,31 @@ mais rápido.
 *A opção "falsa magra" é obrigatória — é o perfil que mais sofre com perda de massa magra e o que menos
 se sente representado em conteúdo de emagrecimento. Quem se reconhece nela costuma ler tudo até o fim.*
 
-## Tela 4 · Onde o corpo mudou mais · multi-seleção
+## Tela 4 · Quantos quilos pretende eliminar
+
+> ## Quantos quilos você <ins>**PRETENDE**</ins> eliminar?
+> 😃
+>
+> - 🍃 0 a 5 kg
+> - 🎯 6 a 10 kg
+> - 🔥 11 a 15 kg
+> - 💪 16 a 20 kg
+> - 🚀 21 kg ou mais
+
+*Subiu do bloco da canetinha (era a tela 9) para cá, por decisão do dono em 07/08/2026. Perguntar o
+objetivo cedo transforma o resto do quiz na busca por um número que **ela mesma** escolheu — e é
+exatamente esse número que a tela 27 vai chamar de pequeno demais.*
+
+**"PRETENDE" vai destacado** — âmbar e sublinhado. É a palavra que separa esta pergunta da tela 10
+("quantos você **já** eliminou"). Sem o destaque, os dois títulos se parecem e a pessoa responde um
+pelo outro.
+
+**As faixas não se sobrepõem.** A versão antiga tinha "Até 5 kg" e "De 5 a 10 kg", e quem queria
+perder exatamente 5 não sabia onde clicar.
+
+---
+
+## Tela 5 · Onde o corpo mudou mais · multi-seleção
 
 > ## Onde você mais sente que o seu corpo mudou?
 > *Pode marcar mais de uma*
@@ -158,7 +182,7 @@ qualquer um deles acende o alerta de massa magra na tela 31.*
 
 # ETAPA 3 — Prova social intermediária
 
-## Tela 5 · Estatística de identificação
+## Tela 6 · Estatística de identificação
 
 > ### 8 em cada 10 mulheres que usam canetinha relatam que o resultado desacelerou a partir do
 > ### terceiro mês. **[DADO A VALIDAR]**
@@ -174,7 +198,7 @@ confirmar. Cabe inteira na tela do celular, sem rolagem.*
 
 # ETAPA 4 — Captura de nome
 
-## Tela 6 · Nome
+## Tela 7 · Nome
 
 > ## Antes de continuar — como você prefere que a gente te chame?
 >
@@ -193,7 +217,7 @@ sensação de que a análise é sobre ela, não sobre "mulheres que usam caneta"
 
 > **O bloco central deste ângulo.** É o que separa este funil de qualquer quiz genérico de emagrecimento.
 
-## Tela 7 · Usando ou parou
+## Tela 8 · Usando ou parou
 
 > ## {nome}, onde você está hoje com a canetinha?
 >
@@ -211,7 +235,7 @@ sensação de que a análise é sobre ela, não sobre "mulheres que usam caneta"
 | Parou de vez | **Resgate** — sem culpa, o corpo fez o previsível |
 | Não começou | **Preparo** — começar com a base pronta rende mais |
 
-## Tela 8 · Qual princípio ativo
+## Tela 9 · Qual princípio ativo
 
 > ## Qual você usa ou usou?
 >
@@ -223,18 +247,9 @@ sensação de que a análise é sobre ela, não sobre "mulheres que usam caneta"
 *A opção "não sei o nome" não é enfeite: muita gente conhece o remédio pela caixa, não pela substância.
 Sem ela, a pessoa trava e abandona o quiz. É a alternativa que mais salva conclusão.*
 
-## Tela 9 · Quanto ainda quer eliminar
-
-> ## Quantos quilos você ainda quer eliminar?
->
-> - 🎯 Até 5 kg
-> - 🎯 De 5 a 10 kg
-> - 🎯 De 10 a 20 kg
-> - 🎯 Mais de 20 kg
-
 ## Tela 10 · Quanto já eliminou
 
-> ## E quantos você já eliminou com a canetinha?
+> ## Quantos quilos você já eliminou com a canetinha?
 >
 > - 🚫 Ainda nenhum
 > - ✅ Até 5 kg
@@ -242,7 +257,10 @@ Sem ela, a pessoa trava e abandona o quiz. É a alternativa que mais salva concl
 > - ✅ Mais de 10 kg
 
 *Os dois números que a comunicação inteira usa: o que ela **tem a perder** (tela 10) e o que ela ainda
-**quer** (tela 9). O bloco de escassez e a timeline da página de vendas se apoiam nos dois.*
+**quer** (tela 4). O bloco de escassez e a timeline da página de vendas se apoiam nos dois.*
+
+*A pergunta virou frase inteira. Antes era "**E** quantos você já eliminou...", encostada na pergunta
+do quanto ela quer — que agora é a tela 4. Sem o par ao lado, o "E" abria do nada.*
 
 ---
 
@@ -760,10 +778,11 @@ forte que existe — proteger o que já conquistou.*
 | Etapa exigida | Status |
 | --- | --- |
 | 1 · Abertura com headline, selo, prova social, tempo e faixa etária na mesma tela | ✅ Tela 1 |
-| 2 · Gênero, classificação corporal com "falsa magra", onde mudou com emoji | ✅ Telas 2–4 |
-| 3 · Prova social intermediária curta com botão | ✅ Tela 5 |
-| 4 · Captura de nome no início | ✅ Tela 6 |
-| 5 · Bloco da canetinha: usa/parou · qual · quanto quer · quanto já perdeu | ✅ Telas 7–10 |
+| 2 · Gênero, classificação corporal com "falsa magra", onde mudou com emoji | ✅ Telas 2–5 |
+| 3 · Prova social intermediária curta com botão | ✅ Tela 6 |
+| 4 · Captura de nome no início | ✅ Tela 7 |
+| 5 · Bloco da canetinha: usa/parou · qual · quanto já perdeu | ✅ Telas 8–10 |
+| 5b · Quanto ainda quer eliminar | ✅ Tela 4 — subiu para a qualificação |
 | 6 · Quebra de crença + nome do mecanismo | ✅ Tela 11 |
 | 7 · 7 dores alternando seca e com fato | ✅ Telas 12–18 |
 | 8 · Depoimento no meio com foto, nome, idade e citação | ✅ Tela 19 |

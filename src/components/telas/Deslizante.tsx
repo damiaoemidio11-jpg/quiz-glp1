@@ -34,7 +34,7 @@ export function Deslizante({
       </h1>
 
       <div className="text-center">
-        <span className="text-6xl font-black leading-none text-marca">
+        <span className="text-6xl font-black leading-none text-marca-escura">
           {exibido}
         </span>
         <span className="ml-2 text-2xl font-black text-tinta-suave">

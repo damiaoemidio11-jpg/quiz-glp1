@@ -18,7 +18,7 @@ export function CartaoDepoimento({
       <div className="flex items-center gap-3">
         <div
           aria-hidden="true"
-          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-marca-clara text-xl font-black text-marca"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-marca-clara text-xl font-black text-marca-escura"
         >
           {depoimento.nome.charAt(0)}
         </div>

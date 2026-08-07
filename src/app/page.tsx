@@ -34,7 +34,7 @@ export default function Abertura() {
       <h1 className="text-center text-3xl font-black leading-tight tracking-tight">
         Você não emagreceu com a canetinha.
         <br />
-        <span className="text-marca">Você pegou emprestado.</span>
+        <span className="text-marca-escura">Você pegou emprestado.</span>
       </h1>
 
       <p className="text-center text-base font-medium leading-relaxed text-tinta-suave">
@@ -43,7 +43,7 @@ export default function Abertura() {
 
       <p className="text-center text-base font-bold leading-snug">
         Descubra em 2 minutos o tamanho da sua{" "}
-        <span className="text-marca">{INIMIGO}</span> — e o que fazer para
+        <span className="text-marca-escura">{INIMIGO}</span> — e o que fazer para
         quitar antes que a caneta acabe.
       </p>
 

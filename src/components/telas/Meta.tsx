@@ -69,7 +69,7 @@ export function Meta({
         </p>
 
         <p className="mt-2">
-          <span className="text-6xl font-black leading-none text-marca">
+          <span className="text-6xl font-black leading-none text-marca-escura">
             {meta.metaEstendida}
           </span>
           <span className="ml-2 text-2xl font-black text-tinta-suave">kg</span>

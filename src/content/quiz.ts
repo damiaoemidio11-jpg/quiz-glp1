@@ -32,6 +32,8 @@ export type Tela =
       opcoes: Opcao[];
       /** Fato educativo mostrado abaixo das opções. Alterna com telas "secas". */
       fato?: string;
+      /** Emoji grande logo abaixo do título. Só onde ele acrescenta alguma coisa. */
+      emojiTitulo?: string;
       /**
        * "imagem" mostra as opções como cartões com foto, em duas colunas.
        * Ausente ou "lista" mantém os botões empilhados do resto do quiz.
@@ -43,6 +45,8 @@ export type Tela =
       pergunta: string;
       opcoes: Opcao[];
       fato?: string;
+      /** Emoji grande logo abaixo do título. Só onde ele acrescenta alguma coisa. */
+      emojiTitulo?: string;
     })
   | (Base & {
       tipo: "prova-social";
@@ -119,6 +123,22 @@ export const TELAS: Tela[] = [
     ],
   },
   {
+    // Tela 4. Subiu do bloco da canetinha para cá a pedido do dono: perguntar
+    // cedo "quanto você quer eliminar" transforma o quiz na busca por um número
+    // que ela mesma escolheu — e é esse número que a tela 27 vai desafiar.
+    id: "quer_eliminar",
+    tipo: "escolha-unica",
+    pergunta: "Quantos quilos você **PRETENDE** eliminar?",
+    emojiTitulo: "😃",
+    opcoes: [
+      { emoji: "🍃", rotulo: "0 a 5 kg" },
+      { emoji: "🎯", rotulo: "6 a 10 kg" },
+      { emoji: "🔥", rotulo: "11 a 15 kg" },
+      { emoji: "💪", rotulo: "16 a 20 kg" },
+      { emoji: "🚀", rotulo: "21 kg ou mais" },
+    ],
+  },
+  {
     id: "onde_mudou",
     tipo: "multi-escolha",
     pergunta: "Onde você mais sente que o seu corpo mudou?",
@@ -171,20 +191,12 @@ export const TELAS: Tela[] = [
     ],
   },
   {
-    id: "quer_eliminar",
-    tipo: "escolha-unica",
-    pergunta: "Quantos quilos você ainda quer eliminar?",
-    opcoes: [
-      { emoji: "🎯", rotulo: "Até 5 kg" },
-      { emoji: "🎯", rotulo: "De 5 a 10 kg" },
-      { emoji: "🎯", rotulo: "De 10 a 20 kg" },
-      { emoji: "🎯", rotulo: "Mais de 20 kg" },
-    ],
-  },
-  {
     id: "ja_eliminou",
     tipo: "escolha-unica",
-    pergunta: "E quantos você já eliminou com a canetinha?",
+    // Antes era "E quantos você já eliminou...", encostado na pergunta do
+    // quanto ela quer. Aquela subiu para a tela 4, então esta perdeu o par e
+    // precisou virar frase inteira — senão o "E" abre do nada.
+    pergunta: "Quantos quilos você já eliminou com a canetinha?",
     opcoes: [
       { emoji: "🚫", rotulo: "Ainda nenhum" },
       { emoji: "✅", rotulo: "Até 5 kg" },
