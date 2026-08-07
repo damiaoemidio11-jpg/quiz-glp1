@@ -6,7 +6,7 @@
 > **Começa onde o quiz parou:** ela acabou de clicar em *"Ver meu plano personalizado"* na tela 31.
 
 **Variáveis vindas do quiz:** `{nome}` · `{caneta}` (princípio ativo) · `{peso_atual}` ·
-`{peso_desejado}` · `{ja_eliminou}` · `{status_caneta}` (usando / pausou / parou)
+`{peso_desejado}` · `{ja_eliminou}` · `{status_caneta}` (usando, foco em emagrecer / parou, foco em manter)
 
 ---
 

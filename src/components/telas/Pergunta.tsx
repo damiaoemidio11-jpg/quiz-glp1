@@ -28,6 +28,8 @@ export function Pergunta({
 }) {
   const multi = tela.tipo === "multi-escolha";
   const emCartoes = tela.tipo === "escolha-unica" && tela.layout === "imagem";
+  const emojiADireita =
+    tela.tipo === "escolha-unica" && tela.layout === "emoji-direita";
   // Não precisa zerar quando a tela troca: o funil remonta este componente a
   // cada pergunta (ver a `key` em components/quiz/Funil.tsx), então a seleção
   // já nasce do zero — ou das respostas dela, quando ela volta uma tela.
@@ -90,6 +92,7 @@ export function Pergunta({
               key={opcao.rotulo}
               emoji={opcao.emoji}
               imagem={opcao.imagem}
+              emojiADireita={emojiADireita}
               selecionado={
                 multi
                   ? marcadas.includes(opcao.rotulo)

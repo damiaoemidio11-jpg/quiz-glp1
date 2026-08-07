@@ -27,10 +27,10 @@ Justificativa completa e as alternativas B e C estão em `01-oferta.md`.
 | Etapa | Telas | O que faz |
 | --- | --- | --- |
 | 1 · Abertura | 1 | Nomeia o público e já captura a faixa etária |
-| 2 · Qualificação | 2–5 | Gênero, corpo, quanto pretende eliminar, onde mudou |
-| 3 · Prova social | 6 | Primeira quebra de ritmo |
-| 4 · Nome | 7 | Personaliza tudo daqui em diante |
-| 5 · Segmentação da caneta | 8–10 | **O bloco central deste ângulo** |
+| 2 · Qualificação | 2–5 | Gênero, corpo, quanto pretende eliminar, usa ou parou |
+| 4 · Nome | 6 | Personaliza tudo daqui em diante |
+| 5 · Segmentação da caneta | 7–9 | **O bloco central deste ângulo** |
+| 3 · Prova social | 10 | Quebra de ritmo, logo antes da virada |
 | 6 · Quebra de crença | 11 | Tira a culpa e nomeia o mecanismo |
 | 7 · Dor específica | 12–18 | Alterna pergunta seca e pergunta com fato |
 | 8 · Depoimento | 19 | Pausa emocional |
@@ -41,7 +41,7 @@ Justificativa completa e as alternativas B e C estão em `01-oferta.md`.
 | 13 · Loading | 30 | 4 sub-etapas de processamento |
 | 14 · Resultado | 31 | Índice, alertas, ponte e botão |
 
-**Convenções:** `{nome}` = nome digitado na tela 7 · `{caneta}` = princípio ativo da tela 9 ·
+**Convenções:** `{nome}` = nome digitado na tela 6 · `{caneta}` = princípio ativo da tela 7 ·
 `{meta}` = peso calculado na tela 27.
 
 ---
@@ -161,44 +161,40 @@ perder exatamente 5 não sabia onde clicar.
 
 ---
 
-## Tela 5 · Onde o corpo mudou mais · multi-seleção
+## Tela 5 · Usando ou já parou · **emoji à direita**
 
-> ## Onde você mais sente que o seu corpo mudou?
-> *Pode marcar mais de uma*
+> ## Atualmente você está fazendo uso da canetinha ou já parou?
 >
-> - 🫃 Barriga
-> - 🍑 Quadril e culote
-> - 🦵 Coxas
-> - 💪 Braços — principalmente atrás
-> - 🎽 Costas e a marca do sutiã
-> - 😔 Rosto e papada
-> - 🦶 Pernas inchadas
-> - 🙅‍♀️ Nenhum lugar específico, é o corpo todo
+> | | | |
+> | --- | --- | --- |
+> | ○ | Estou usando, meu foco é emagrecer mais | 😫 |
+> | ○ | Já parei, meu foco é manter | 😔 |
 
-*Braços, rosto e costas são os três que mais indicam **perda de músculo**, não de gordura. Marcar
-qualquer um deles acende o alerta de massa magra na tela 31.*
+*A resposta mais importante do quiz inteiro. Define o tom do resultado e da página de vendas:*
 
----
+| Resposta | Direção do texto daqui em diante |
+| --- | --- |
+| Estou usando — foco em emagrecer mais | **Potencializar** — quanto resultado está ficando na mesa |
+| Já parei — foco em manter | **Resgate** — sem culpa, o corpo fez o previsível |
 
-# ETAPA 3 — Prova social intermediária
+**Duas alternativas só**, por decisão do dono em 07/08/2026. E a vantagem não é só a tela mais curta:
+cada opção já declara o **objetivo** dela, não só a situação. "Meu foco é emagrecer mais" e "meu foco é
+manter" são duas promessas diferentes, e o resultado passa a devolver exatamente a que ela escolheu.
 
-## Tela 6 · Estatística de identificação
+**O que se perdeu:** as antigas "Dei uma pausa faz pouco tempo" e "Ainda não comecei, estou pesquisando"
+sumiram. Quem pausou agora se encaixa em "já parei". Quem ainda não começou não tem casa — mas esse
+público não é o alvo do anúncio, e a segmentação de verdade acontece lá.
 
-> ### 8 em cada 10 mulheres que usam canetinha relatam que o resultado desacelerou a partir do
-> ### terceiro mês. **[DADO A VALIDAR]**
->
-> E quase nenhuma foi avisada de que isso ia acontecer.
->
-> **[ Continuar ]**
+**Layout:** círculo de seleção à esquerda, frase no meio, emoji grande na ponta direita. Com duas
+opções e frase longa, o emoji à esquerda empurraria o texto sem ancorar nada.
 
-*Tela curta, sem pergunta. Serve de respiro entre dois blocos e planta a dúvida que a etapa 5 vai
-confirmar. Cabe inteira na tela do celular, sem rolagem.*
+**Subiu para antes do nome**, então perdeu o `{nome}` que tinha no título.
 
 ---
 
 # ETAPA 4 — Captura de nome
 
-## Tela 7 · Nome
+## Tela 6 · Nome
 
 > ## Antes de continuar — como você prefere que a gente te chame?
 >
@@ -217,27 +213,12 @@ sensação de que a análise é sobre ela, não sobre "mulheres que usam caneta"
 
 > **O bloco central deste ângulo.** É o que separa este funil de qualquer quiz genérico de emagrecimento.
 
-## Tela 8 · Usando ou parou
+> A tela que abre este bloco — **"usando ou já parou"** — foi para a posição 5, antes da captura do
+> nome. O que sobrou aqui é o detalhamento.
 
-> ## {nome}, onde você está hoje com a canetinha?
->
-> - 💉 Ainda estou aplicando
-> - ⏸️ Dei uma pausa faz pouco tempo
-> - 🚪 Parei de vez
-> - 🤔 Ainda não comecei, estou pesquisando
+## Tela 7 · Qual princípio ativo
 
-*A resposta mais importante do quiz inteiro. Define o tom do resultado e da página de vendas:*
-
-| Resposta | Direção do texto daqui em diante |
-| --- | --- |
-| Ainda aplica | **Potencializar** — quanto resultado está ficando na mesa |
-| Pausou | **Urgência** — a janela mais curta e mais decisiva |
-| Parou de vez | **Resgate** — sem culpa, o corpo fez o previsível |
-| Não começou | **Preparo** — começar com a base pronta rende mais |
-
-## Tela 9 · Qual princípio ativo
-
-> ## Qual você usa ou usou?
+> ## {nome}, qual você usa ou usou?
 >
 > - 💊 Semaglutida — Ozempic, Wegovy
 > - 💊 Tirzepatida — Mounjaro
@@ -247,7 +228,7 @@ sensação de que a análise é sobre ela, não sobre "mulheres que usam caneta"
 *A opção "não sei o nome" não é enfeite: muita gente conhece o remédio pela caixa, não pela substância.
 Sem ela, a pessoa trava e abandona o quiz. É a alternativa que mais salva conclusão.*
 
-## Tela 10 · Quanto já eliminou
+## Tela 8 · Quanto já eliminou
 
 > ## Quantos quilos você já eliminou com a canetinha?
 >
@@ -256,11 +237,49 @@ Sem ela, a pessoa trava e abandona o quiz. É a alternativa que mais salva concl
 > - ✅ De 5 a 10 kg
 > - ✅ Mais de 10 kg
 
-*Os dois números que a comunicação inteira usa: o que ela **tem a perder** (tela 10) e o que ela ainda
+*Os dois números que a comunicação inteira usa: o que ela **tem a perder** (tela 8) e o que ela ainda
 **quer** (tela 4). O bloco de escassez e a timeline da página de vendas se apoiam nos dois.*
 
 *A pergunta virou frase inteira. Antes era "**E** quantos você já eliminou...", encostada na pergunta
 do quanto ela quer — que agora é a tela 4. Sem o par ao lado, o "E" abria do nada.*
+
+## Tela 9 · Onde o corpo mudou mais · multi-seleção
+
+> ## Onde você mais sente que o seu corpo mudou?
+> *Pode marcar mais de uma*
+>
+> - 🫃 Barriga
+> - 🍑 Quadril e culote
+> - 🦵 Coxas
+> - 💪 Braços — principalmente atrás
+> - 🎽 Costas e a marca do sutiã
+> - 😔 Rosto e papada
+> - 🦶 Pernas inchadas
+> - 🙅‍♀️ Nenhum lugar específico, é o corpo todo
+
+*Braços, rosto e costas são os três que mais indicam **perda de músculo**, não de gordura. Marcar
+qualquer um deles acende o alerta de massa magra na tela 31.*
+
+*Desceu da qualificação para cá quando a tela do status subiu. Ganhou com a mudança: agora ela já
+disse que usa ou usou caneta, então "onde o seu corpo mudou" é lido como consequência do remédio, e
+não como uma pergunta genérica sobre o corpo dela.*
+
+---
+
+# ETAPA 3 — Prova social intermediária
+
+## Tela 10 · Estatística de identificação
+
+> ### 8 em cada 10 mulheres que usam canetinha relatam que o resultado desacelerou a partir do
+> ### terceiro mês. **[DADO A VALIDAR]**
+>
+> E quase nenhuma foi avisada de que isso ia acontecer.
+>
+> **[ Continuar ]**
+
+*Tela curta, sem pergunta. Desceu para logo antes da quebra de crença, e ficou no melhor lugar
+possível: ela planta exatamente a dúvida — "por que desacelerou, e por que ninguém me avisou?" — que
+a tela 11 vai explicar. Cabe inteira na tela do celular, sem rolagem.*
 
 ---
 
@@ -778,10 +797,10 @@ forte que existe — proteger o que já conquistou.*
 | Etapa exigida | Status |
 | --- | --- |
 | 1 · Abertura com headline, selo, prova social, tempo e faixa etária na mesma tela | ✅ Tela 1 |
-| 2 · Gênero, classificação corporal com "falsa magra", onde mudou com emoji | ✅ Telas 2–5 |
-| 3 · Prova social intermediária curta com botão | ✅ Tela 6 |
-| 4 · Captura de nome no início | ✅ Tela 7 |
-| 5 · Bloco da canetinha: usa/parou · qual · quanto já perdeu | ✅ Telas 8–10 |
+| 2 · Gênero, classificação corporal com "falsa magra", onde mudou com emoji | ✅ Telas 2, 3 e 9 |
+| 3 · Prova social intermediária curta com botão | ✅ Tela 10 |
+| 4 · Captura de nome no início | ✅ Tela 6 |
+| 5 · Bloco da canetinha: usa/parou · qual · quanto já perdeu | ✅ Telas 5, 7 e 8 |
 | 5b · Quanto ainda quer eliminar | ✅ Tela 4 — subiu para a qualificação |
 | 6 · Quebra de crença + nome do mecanismo | ✅ Tela 11 |
 | 7 · 7 dores alternando seca e com fato | ✅ Telas 12–18 |

@@ -36,9 +36,11 @@ export type Tela =
       emojiTitulo?: string;
       /**
        * "imagem" mostra as opções como cartões com foto, em duas colunas.
+       * "emoji-direita" empilha, com círculo de seleção à esquerda e o emoji
+       * grande na ponta direita — para poucas opções com frase longa.
        * Ausente ou "lista" mantém os botões empilhados do resto do quiz.
        */
-      layout?: "lista" | "imagem";
+      layout?: "lista" | "imagem" | "emoji-direita";
     })
   | (Base & {
       tipo: "multi-escolha";
@@ -139,29 +141,19 @@ export const TELAS: Tela[] = [
     ],
   },
   {
-    id: "onde_mudou",
-    tipo: "multi-escolha",
-    pergunta: "Onde você mais sente que o seu corpo mudou?",
+    // Tela 5. A resposta mais importante do quiz: define o tom do resultado e
+    // da página de vendas inteira. Subiu para cá e ficou com duas alternativas
+    // só, a pedido do dono — cada uma já declara o OBJETIVO dela, e é isso que
+    // a análise vai usar depois: emagrecer mais, ou não perder o que conquistou.
+    id: "status_caneta",
+    tipo: "escolha-unica",
+    layout: "emoji-direita",
+    // Sem {nome} aqui: esta tela agora vem ANTES da captura do nome.
+    pergunta: "Atualmente você está fazendo uso da canetinha ou já parou?",
     opcoes: [
-      { emoji: "🫃", rotulo: "Barriga" },
-      { emoji: "🍑", rotulo: "Quadril e culote" },
-      { emoji: "🦵", rotulo: "Coxas" },
-      { emoji: "💪", rotulo: "Braços — principalmente atrás" },
-      { emoji: "🎽", rotulo: "Costas e a marca do sutiã" },
-      { emoji: "😔", rotulo: "Rosto e papada" },
-      { emoji: "🦶", rotulo: "Pernas inchadas" },
-      { emoji: "🙅‍♀️", rotulo: "Nenhum lugar específico, é o corpo todo" },
+      { emoji: "😫", rotulo: "Estou usando, meu foco é emagrecer mais" },
+      { emoji: "😔", rotulo: "Já parei, meu foco é manter", divida: 8 },
     ],
-  },
-
-  /* --- ETAPA 3 · Prova social intermediária ------------------------------ */
-  {
-    id: "prova_social_1",
-    tipo: "prova-social",
-    titulo:
-      "8 em cada 10 mulheres que usam canetinha relatam que o resultado desacelerou a partir do terceiro mês.",
-    texto: "E quase nenhuma foi avisada de que isso ia acontecer.",
-    botao: "Continuar",
   },
 
   /* --- ETAPA 4 · Captura de nome ---------------------------------------- */
@@ -169,20 +161,10 @@ export const TELAS: Tela[] = [
 
   /* --- ETAPA 5 · Segmentação pela canetinha ------------------------------ */
   {
-    id: "status_caneta",
-    tipo: "escolha-unica",
-    pergunta: "{nome}, onde você está hoje com a canetinha?",
-    opcoes: [
-      { emoji: "💉", rotulo: "Ainda estou aplicando" },
-      { emoji: "⏸️", rotulo: "Dei uma pausa faz pouco tempo", divida: 8 },
-      { emoji: "🚪", rotulo: "Parei de vez", divida: 8 },
-      { emoji: "🤔", rotulo: "Ainda não comecei, estou pesquisando" },
-    ],
-  },
-  {
+    // Tela 7. Agora vem depois do nome, então pode chamar ela pelo nome.
     id: "qual_caneta",
     tipo: "escolha-unica",
-    pergunta: "Qual você usa ou usou?",
+    pergunta: "{nome}, qual você usa ou usou?",
     opcoes: [
       { emoji: "💊", rotulo: "Semaglutida — Ozempic, Wegovy" },
       { emoji: "💊", rotulo: "Tirzepatida — Mounjaro" },
@@ -203,6 +185,34 @@ export const TELAS: Tela[] = [
       { emoji: "✅", rotulo: "De 5 a 10 kg", divida: 6 },
       { emoji: "✅", rotulo: "Mais de 10 kg", divida: 6 },
     ],
+  },
+  {
+    id: "onde_mudou",
+    tipo: "multi-escolha",
+    pergunta: "Onde você mais sente que o seu corpo mudou?",
+    opcoes: [
+      { emoji: "🫃", rotulo: "Barriga" },
+      { emoji: "🍑", rotulo: "Quadril e culote" },
+      { emoji: "🦵", rotulo: "Coxas" },
+      { emoji: "💪", rotulo: "Braços — principalmente atrás" },
+      { emoji: "🎽", rotulo: "Costas e a marca do sutiã" },
+      { emoji: "😔", rotulo: "Rosto e papada" },
+      { emoji: "🦶", rotulo: "Pernas inchadas" },
+      { emoji: "🙅‍♀️", rotulo: "Nenhum lugar específico, é o corpo todo" },
+    ],
+  },
+
+  /* --- ETAPA 3 · Prova social intermediária ------------------------------ */
+  {
+    // Tela 10. Desceu para cá e ficou melhor: "o resultado desacelera a partir
+    // do terceiro mês, e quase ninguém foi avisada" é exatamente a dúvida que a
+    // quebra de crença da tela seguinte vai explicar.
+    id: "prova_social_1",
+    tipo: "prova-social",
+    titulo:
+      "8 em cada 10 mulheres que usam canetinha relatam que o resultado desacelerou a partir do terceiro mês.",
+    texto: "E quase nenhuma foi avisada de que isso ia acontecer.",
+    botao: "Continuar",
   },
 
   /* --- ETAPA 6 · Quebra de crença ---------------------------------------- */

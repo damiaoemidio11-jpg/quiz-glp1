@@ -81,21 +81,23 @@ especificidade; o terceiro mede a distância entre onde ela está e onde quer ch
 
 ### Corte 1 — Ainda usa ou já parou
 
-> **Onde você está hoje com a canetinha?**
+> **Atualmente você está fazendo uso da canetinha ou já parou?**
 >
-> - 💉 Ainda estou aplicando
-> - ⏸️ Dei uma pausa faz pouco tempo
-> - 🚪 Parei de vez
-> - 🤔 Ainda não comecei, estou pesquisando
+> - 😫 Estou usando, meu foco é emagrecer mais
+> - 😔 Já parei, meu foco é manter
 
 **O que cada resposta muda no tom:**
 
 | Resposta | Medo dela | Como falar com ela |
 | --- | --- | --- |
-| Ainda aplica | "Travei, não desce mais" | **Potencializar.** Ela já investiu — mostre quanto resultado está ficando na mesa |
-| Deu pausa | "E se voltar tudo?" | **Urgência.** É a janela mais curta e a mais decisiva. Falar agora, não depois |
-| Parou de vez | "Já está voltando" | **Resgate.** Sem culpa. O corpo fez o previsível, ninguém avisou |
-| Ainda não começou | "Será que vale?" | **Preparo.** Começar com a base pronta rende mais do que começar no escuro |
+| Estou usando — foco em emagrecer mais | "Travei, não desce mais" | **Potencializar.** Ela já investiu — mostre quanto resultado está ficando na mesa |
+| Já parei — foco em manter | "Já está voltando" | **Resgate.** Sem culpa. O corpo fez o previsível, ninguém avisou |
+
+**Reduzido de quatro para duas alternativas** em 07/08/2026, por decisão do dono. Cada opção agora
+declara o **objetivo** dela, não só a situação — e é o objetivo que a análise devolve no fim.
+
+Quem *pausou* se encaixa em "já parei". Quem *ainda não começou* deixou de ter casa: não é o alvo do
+anúncio, e a segmentação de verdade acontece lá, não no quiz.
 
 ### Corte 2 — Qual princípio ativo
 

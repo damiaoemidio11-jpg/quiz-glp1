@@ -16,6 +16,7 @@ import Image from "next/image";
 export function OpcaoBotao({
   emoji,
   imagem,
+  emojiADireita = false,
   children,
   selecionado = false,
   className = "",
@@ -28,9 +29,18 @@ export function OpcaoBotao({
    * exato que a foto vai ocupar. Ausente significa opção sem foto nenhuma.
    */
   imagem?: string | null;
+  /**
+   * Joga o emoji para a direita e põe um círculo de seleção à esquerda, sem
+   * foto nenhuma. Serve para tela de poucas opções e frases longas: com duas
+   * alternativas só, o emoji à esquerda empurra o texto e não ancora nada.
+   */
+  emojiADireita?: boolean;
   selecionado?: boolean;
 }) {
   const temFoto = imagem !== undefined;
+  // As duas formas compartilham a mesma linha: círculo à esquerda, rótulo no
+  // meio, e um bloco à direita — foto num caso, emoji no outro.
+  const comCirculo = temFoto || emojiADireita;
 
   return (
     <button
@@ -43,7 +53,7 @@ export function OpcaoBotao({
         transition-all duration-200
         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca
         active:scale-[0.99]
-        ${temFoto ? "min-h-24 py-0 pr-0 pl-4" : "min-h-14 px-4 py-3"}
+        ${temFoto ? "min-h-24 py-0 pr-0 pl-4" : emojiADireita ? "min-h-16 px-4 py-3" : "min-h-14 px-4 py-3"}
         ${
           selecionado
             ? "border-marca bg-marca-clara text-tinta shadow-md"
@@ -53,7 +63,7 @@ export function OpcaoBotao({
       `}
       {...props}
     >
-      {temFoto ? (
+      {comCirculo ? (
         <span
           aria-hidden="true"
           className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 ${
@@ -69,6 +79,12 @@ export function OpcaoBotao({
       )}
 
       <span className={`flex-1 ${temFoto ? "py-3" : ""}`}>{children}</span>
+
+      {emojiADireita && emoji && (
+        <span aria-hidden="true" className="shrink-0 pl-2 text-3xl">
+          {emoji}
+        </span>
+      )}
 
       {temFoto && (
         // `self-stretch` faz a miniatura acompanhar a altura da linha, que

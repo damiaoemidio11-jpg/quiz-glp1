@@ -171,8 +171,9 @@ export function montarAlertas(respostas: Respostas): Alerta[] {
   const jaEliminou = texto(respostas.ja_eliminou);
   let prova2: string;
 
-  if (status.startsWith("Dei uma pausa")) prova2 = "deu uma pausa recentemente";
-  else if (status.startsWith("Parei")) prova2 = "já parou de aplicar";
+  // A tela 5 tem duas respostas só, e cada uma já declara o objetivo dela.
+  // O alerta cita esse objetivo de volta, com as palavras que ela escolheu.
+  if (status.startsWith("Já parei")) prova2 = "já parou, e agora quer manter";
   else if (jaEliminou.startsWith("Mais de 10")) prova2 = "já eliminou mais de 10 kg";
   else if (jaEliminou.startsWith("De 5")) prova2 = "já eliminou entre 5 e 10 kg";
   else prova2 = "está aplicando hoje";
