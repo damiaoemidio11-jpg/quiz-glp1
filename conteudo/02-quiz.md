@@ -84,11 +84,24 @@ sozinha: em dois segundos ela entende que o resultado não é dela ainda.*
 >
 > | | |
 > | --- | --- |
-> | 👩 18 a 29 anos | 👩‍🦰 30 a 39 anos |
-> | 👩‍🦱 40 a 49 anos | 👩‍🦳 50 anos ou mais |
+> | `[ foto 3:4 ]`<br>**18 a 29 anos** | `[ foto 3:4 ]`<br>**30 a 39 anos** |
+> | `[ foto 3:4 ]`<br>**40 a 49 anos** | `[ foto 3:4 ]`<br>**50 anos ou mais** |
 
 *O clique na faixa etária **é** o botão de começar. Uma decisão a menos, e a primeira microdecisão já
 foi tomada — quem escolhe uma vez tende a continuar escolhendo.*
+
+**Layout: cartão com foto**, em grade de 2×2 — imagem em cima, rótulo embaixo, centralizado.
+
+**Com foto, o cartão deixa de ser uma faixa de idade e passa a ser uma pessoa.** Ela não escolhe mais
+"30 a 39 anos" — ela escolhe **aquela em que se reconhece**, e a partir dali o quiz é sobre ela. É a
+primeira microescolha do funil, e é o clique que começa tudo: vale o cuidado.
+
+**A proporção da imagem é fixa (3:4).** Isso reserva o espaço desde o primeiro quadro, então a tela não
+pula de altura quando a foto carrega — e ninguém clica na faixa errada porque o layout se mexeu embaixo
+do dedo.
+
+> ⏳ **Fotos pendentes** — ver `PENDENCIAS.md`, item 10, e `public/quiz/LEIAME.md`. Enquanto não
+> chegam, o cartão mostra o emoji no espaço exato que a foto vai ocupar.
 
 ---
 

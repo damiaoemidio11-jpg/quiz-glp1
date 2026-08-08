@@ -112,6 +112,41 @@ o que os checkouts exigem para liberar produto do nicho.
 
 ---
 
+### 10. As 4 fotos das faixas de idade — tela 1
+**Onde entra:** os quatro cartões do seletor de idade, na tela de abertura
+
+A tela 1 agora usa **cartão com foto**: imagem em cima, rótulo embaixo, em grade de 2×2. O clique
+nesses cartões **é** o botão de começar o quiz.
+
+**Por que vale a pena:** com foto, o cartão deixa de ser uma faixa de idade e passa a ser uma
+**pessoa**. Ela não escolhe mais "30 a 39 anos" — ela escolhe aquela em que se reconhece, e a partir
+dali o quiz é sobre ela.
+
+**Os 4 arquivos**, em `public/quiz/`: `idade-18-29.webp` · `idade-30-39.webp` · `idade-40-49.webp` ·
+`idade-50-mais.webp`
+
+| Item | Especificação |
+| --- | --- |
+| Quem aparece | Uma mulher da faixa de idade do cartão |
+| Enquadramento | Do peito para cima, olhando para a câmera |
+| Proporção | **3:4** (em pé), mínimo 600 × 800 px |
+| Formato | **WebP**, largura máxima 800 px, já otimizada |
+| ⚠️ Consistência | **Mesmo fundo, mesma luz, mesma distância e mesma roupa nas quatro.** Só a pessoa muda |
+
+**Se as quatro não combinarem entre si**, ela compara as fotos em vez de se reconhecer — e a primeira
+microescolha do funil, que é justamente o clique que começa tudo, fica mais lenta.
+
+**⚠️ Se forem pessoas reais, preciso da autorização de uso por escrito.** Evite banco de imagem
+genérico: em anúncio de emagrecimento é o tipo de coisa que o Meta olha.
+
+**Detalhes completos:** `public/quiz/LEIAME.md`
+
+**Status:** ⏳ aguardando
+**Enquanto isso:** o cartão mostra o emoji no espaço exato que a foto vai ocupar. Quando você salvar os
+arquivos, a tela não muda de altura.
+
+---
+
 ## ✅ Resolvido
 
 | Item | Decisão |

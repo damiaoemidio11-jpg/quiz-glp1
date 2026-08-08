@@ -2,7 +2,18 @@ import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    /**
+     * O otimizador de imagem do Next não roda no `workerd` da Cloudflare: lá,
+     * otimização de imagem só existe via Cloudflare Images, que é um produto
+     * pago à parte. Em vez de contratar isso para meia dúzia de fotos, elas
+     * entram já otimizadas em WebP.
+     *
+     * Consequência prática: toda imagem em /public precisa entrar pronta —
+     * WebP, largura máxima de 800px. O Next não vai redimensionar por nós.
+     */
+    unoptimized: true,
+  },
 };
 
 export default nextConfig;
