@@ -118,17 +118,44 @@ do dedo.
 *A oferta é para o público feminino. Homem segue no quiz normalmente — filtrar aqui joga fora tráfego
 que já foi pago. A segmentação de verdade acontece no anúncio.*
 
-## Tela 3 · Classificação corporal
+## Tela 3 · Classificação corporal · **cartões com silhueta**
 
-> ## Qual dessas frases mais parece com você hoje?
+> ## Como está o seu corpo hoje?
 >
-> - 🪞 **Falsa magra** — o número da balança até é bom, mas o espelho não acompanha
-> - 🙂 Estou pouca coisa acima do que eu queria
-> - 😕 Estou bastante acima
-> - 😣 Estou muito acima, e já faz tempo
+> | | |
+> | --- | --- |
+> | `[ silhueta ]`<br>**Falsa magra**<br><sub>a balança até é boa, o espelho não acompanha</sub> | `[ silhueta ]`<br>**Pouca coisa acima** |
+> | `[ silhueta ]`<br>**Bastante acima** | `[ silhueta ]`<br>**Muito acima, e já faz tempo** |
 
 *A opção "falsa magra" é obrigatória — é o perfil que mais sofre com perda de massa magra e o que menos
 se sente representado em conteúdo de emagrecimento. Quem se reconhece nela costuma ler tudo até o fim.*
+
+**Layout: grade de 2×2 com silhueta em cima e rótulo embaixo.** Aqui o desenho decide mais rápido que a
+frase — ela reconhece o próprio corpo antes de terminar de ler.
+
+**O rótulo encurtou, e a explicação desceu.** Em cartão o rótulo tem que caber em uma linha, então
+"falsa magra — o número da balança até é bom, mas o espelho não acompanha" virou **Falsa magra** com a
+linha de apoio *"a balança até é boa, o espelho não acompanha"*. Sem essa linha, "falsa magra" não diz
+nada para quem nunca ouviu o termo — e é justamente essa a opção que não pode falhar.
+
+### As silhuetas são desenho, não foto
+
+São 4 arquivos SVG em `public/quiz/`, gerados por código a partir de uma única função — muda só a
+medida da costela, da cintura, da barriga, do quadril e da coxa. Recorte de baixo do busto até a metade
+da coxa: **sem rosto, sem identidade**.
+
+**Por que desenho e não foto, aqui:**
+
+| Motivo | |
+| --- | --- |
+| **Combinam entre si** | O problema que nenhum banco de fotos resolve. Saem da mesma função: mesmo enquadramento, mesma luz, mesma pose. Só o corpo muda |
+| **Sem licença e sem autorização** | Não é foto de ninguém. Não existe direito de imagem a violar |
+| **Sem risco no Meta** | Corpo real em roupa justa, em anúncio de emagrecimento, é reprovação comum. Silhueta não |
+| **1 KB cada** | Uma foto boa pesa 80 vezes mais, e a tela 3 é onde ela ainda está decidindo se continua |
+| **Não parece IA** | Porque não é. É geometria |
+
+**Se um dia quiser trocar por foto**, é só substituir o caminho no `src/content/quiz.ts` — o
+componente é o mesmo. Mas aí valem as quatro regras de consistência do `public/quiz/LEIAME.md`.
 
 ## Tela 4 · Onde o corpo mudou mais · multi-seleção
 

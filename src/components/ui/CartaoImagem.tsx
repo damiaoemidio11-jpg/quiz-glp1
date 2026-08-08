@@ -16,6 +16,7 @@ import Image from "next/image";
 export function CartaoImagem({
   emoji,
   rotulo,
+  descricao,
   imagem,
   selecionado = false,
   className = "",
@@ -23,6 +24,8 @@ export function CartaoImagem({
 }: React.ComponentProps<"button"> & {
   emoji: string;
   rotulo: string;
+  /** Linha de apoio, em corpo menor, para o que o rótulo curto não diz. */
+  descricao?: string;
   /** Caminho em /public. Enquanto for null, mostramos o emoji no lugar. */
   imagem?: string | null;
   selecionado?: boolean;
@@ -68,6 +71,12 @@ export function CartaoImagem({
       <span className="mt-2 block text-center text-sm font-black leading-snug text-tinta">
         {rotulo}
       </span>
+
+      {descricao && (
+        <span className="mt-0.5 block text-center text-xs font-medium leading-snug text-tinta-suave">
+          {descricao}
+        </span>
+      )}
     </button>
   );
 }

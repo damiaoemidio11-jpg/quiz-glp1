@@ -13,6 +13,16 @@ export type Opcao = {
   rotulo: string;
   /** Quantos pontos de Dívida Metabólica esta resposta soma. Ver lib/calculos.ts */
   divida?: number;
+  /**
+   * Caminho da imagem em /public, só nas telas com `layout: "imagem"`.
+   * Enquanto for null, o cartão mostra o emoji no mesmo espaço.
+   */
+  imagem?: string | null;
+  /**
+   * Linha de apoio embaixo do rótulo, em corpo menor. Em cartão o rótulo
+   * precisa ser curto, e é aqui que entra o que ele não consegue dizer.
+   */
+  descricao?: string;
 };
 
 type Base = { id: string };
@@ -24,6 +34,11 @@ export type Tela =
       opcoes: Opcao[];
       /** Fato educativo mostrado abaixo das opções. Alterna com telas "secas". */
       fato?: string;
+      /**
+       * "imagem" mostra as opções como cartões em grade de 2×2 — imagem em
+       * cima, rótulo embaixo. Ausente mantém os botões empilhados.
+       */
+      layout?: "lista" | "imagem";
     })
   | (Base & {
       tipo: "multi-escolha";
@@ -74,16 +89,35 @@ export const TELAS: Tela[] = [
   {
     id: "corpo",
     tipo: "escolha-unica",
-    pergunta: "Qual dessas frases mais parece com você hoje?",
+    // Grade de 2×2 com as silhuetas. Aqui o desenho decide mais rápido que a
+    // frase: ela reconhece o próprio corpo antes de terminar de ler.
+    layout: "imagem",
+    pergunta: "Como está o seu corpo hoje?",
     opcoes: [
       {
         emoji: "🪞",
-        rotulo:
-          "Falsa magra — o número da balança até é bom, mas o espelho não acompanha",
+        rotulo: "Falsa magra",
+        // O roteiro trata esta opção como obrigatória. Em cartão o rótulo tem
+        // que ser curto, então o que a explica desceu para a linha de apoio —
+        // sem ela, "falsa magra" não diz nada para quem nunca ouviu o termo.
+        descricao: "a balança até é boa, o espelho não acompanha",
+        imagem: "/quiz/corpo-falsa-magra.svg",
       },
-      { emoji: "🙂", rotulo: "Estou pouca coisa acima do que eu queria" },
-      { emoji: "😕", rotulo: "Estou bastante acima" },
-      { emoji: "😣", rotulo: "Estou muito acima, e já faz tempo" },
+      {
+        emoji: "🙂",
+        rotulo: "Pouca coisa acima",
+        imagem: "/quiz/corpo-pouco-acima.svg",
+      },
+      {
+        emoji: "😕",
+        rotulo: "Bastante acima",
+        imagem: "/quiz/corpo-bastante-acima.svg",
+      },
+      {
+        emoji: "😣",
+        rotulo: "Muito acima, e já faz tempo",
+        imagem: "/quiz/corpo-muito-acima.svg",
+      },
     ],
   },
   {

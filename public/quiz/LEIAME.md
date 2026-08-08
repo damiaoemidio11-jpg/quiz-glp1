@@ -36,6 +36,27 @@ genérico: em anúncio de emagrecimento é o tipo de coisa que o Meta olha.
 
 ---
 
+## Tela 3 — as 4 silhuetas de tipo de corpo ✅ prontas
+
+`corpo-falsa-magra.svg` · `corpo-pouco-acima.svg` · `corpo-bastante-acima.svg` · `corpo-muito-acima.svg`
+
+**Não são fotos, são desenho** — SVG gerado por código, recorte de baixo do busto até a metade da coxa,
+sem rosto. As quatro saem da mesma função: muda só a medida da costela, cintura, barriga, quadril e
+coxa. É isso que garante que elas combinem entre si.
+
+O gerador está em `ferramentas/gerar-corpos.mjs`. Para mexer nas proporções, altere a tabela `CORPOS` no
+fim do arquivo e rode:
+
+```bash
+node ferramentas/gerar-corpos.mjs public/quiz
+```
+
+> A "falsa magra" é a única em que a **barriga é maior que o quadril** — corpo de peso normal com
+> gordura abdominal. Se ela sair parecida com a "pouca coisa acima", a opção perde a função, e o
+> roteiro trata essa opção como obrigatória.
+
+---
+
 ## Enquanto as fotos não chegam
 
 O cartão mostra o emoji (👩 👩‍🦰 👩‍🦱 👩‍🦳) **no espaço exato** que a foto vai ocupar. Quando você salvar
