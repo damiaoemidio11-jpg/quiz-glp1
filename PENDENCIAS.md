@@ -43,9 +43,20 @@ Vitória também. Isso torna cada cartão um **retrato real com identidade inven
 formato que o Meta trata como depoimento falso. Enquanto estiverem com `provisorio: true`, não rode
 tráfego pago em cima delas.
 
-**⚠️ Nenhuma das três menciona canetinha.** O funil promete *"você pegou emprestado da caneta"*.
-Depoimento que não fala de caneta não sustenta essa promessa. Se essas clientes usavam, é só a frase
-delas dizer isso — e aí viram os três melhores depoimentos do funil.
+**A ligação com a canetinha veio de você.** Em 07/08/2026 você me disse que o resultado veio do
+protocolo **junto com** a canetinha, e que foi assim que elas mantiveram o peso. Escrevi os cartões em
+cima disso, e a tela 7 ganhou a linha que faz esse contraste explícito:
+
+> *"Todas usaram canetinha, como você. A diferença é que não pararam nela — e por isso o peso não
+> voltou quando a caneta saiu."*
+
+Ainda preciso do **princípio ativo de cada uma** (Semaglutida, Tirzepatida ou Retatrutida) para trocar
+o genérico "canetinha + protocolo" pelo nome real — que converte mais.
+
+**Uma coisa que eu não fiz de propósito:** a Vitória tem uma frase real, e eu **não mexi nela**. A
+ligação com caneta e protocolo está no contexto ao lado, que é texto nosso, e não dentro das aspas.
+Frase entre aspas é fala da cliente. As frases da Aline e da Daniele fui eu que escrevi — **mostre
+para elas e peça confirmação por escrito antes de anunciar.**
 
 **⚠️ A "−3KG EM 3 DIAS" é a mais perigosa que você mandou.** Ela contradiz a nossa própria promessa
 (*"até 3 kg em 7 dias"*), 3 kg em 3 dias é água e não gordura — o que gera reembolso na primeira

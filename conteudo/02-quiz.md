@@ -220,9 +220,12 @@ sensação de que a análise é sobre ela, não sobre "mulheres que usam caneta"
 
 > ## Mais de <ins>**{pessoas} pessoas**</ins> tiraram o máximo de proveito das canetinhas com o nosso protocolo...
 >
-> `[ cartão ]` Juliana, 33 anos · usa Tirzepatida · −14 kg
-> `[ cartão ]` Sandra, 52 anos · usou Ozempic por 7 meses · −16 kg
-> `[ cartão ]` Patrícia, 41 anos · usa Mounjaro há 5 meses · −8 kg
+> > **Todas usaram canetinha, como você. A diferença é que não pararam nela — e por isso o peso não
+> > voltou quando a caneta saiu.**
+>
+> `[ cartão ]` Juliana, 33, Belo Horizonte MG · Tirzepatida + protocolo · corpo firme · −14 kg
+> `[ cartão ]` Sandra, 52, Niterói RJ · Ozempic + protocolo · 5 meses sem aplicar · −16 kg
+> `[ cartão ]` Patrícia, 41, Goiânia GO · Mounjaro + protocolo · destravou o platô · −8 kg
 >
 > > Na próxima etapa iremos identificar as melhores estratégias para o seu caso.
 >
@@ -230,6 +233,17 @@ sensação de que a análise é sobre ela, não sobre "mulheres que usam caneta"
 
 *O lugar é escolhido: ela acabou de entregar o nome e ainda não recebeu nada de volta. Três pessoas
 dizendo que deu certo é o que paga esse primeiro investimento e compra as próximas vinte telas.*
+
+**A linha destacada é a que faz o trabalho.** Ela não vende o protocolo — ela separa **quem usou a
+caneta sozinha** de **quem usou a caneta com protocolo**, e deixa claro qual das duas está na foto. A
+leitora está exatamente do lado errado dessa linha, e essa é a única coisa que ela precisa entender
+aqui. Cada cartão repete a mesma estrutura no contexto — *"canetinha + protocolo · o que ficou"* —
+para que a promessa da linha seja confirmada três vezes, e não só afirmada uma.
+
+**O que cada cartão prova, de propósito em ângulos diferentes:** a Juliana prova **corpo firme** (o
+medo de emagrecer e ficar com cara de doente), a Sandra prova **manutenção sem caneta** (o medo do
+rebote), a Patrícia prova **platô destravado** (a dor de quem está aplicando agora e não desce mais).
+São os três problemas centrais do `01-oferta.md`, um por cartão.
 
 **Cartões empilhados, não em três colunas.** A referência de onde isso veio é uma tela de computador.
 Em 390px de largura, três colunas dariam 110px cada e a citação viraria uma palavra por linha.

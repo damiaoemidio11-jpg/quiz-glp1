@@ -59,6 +59,8 @@ export type Tela =
   | (Base & {
       tipo: "prova-depoimentos";
       titulo: string;
+      /** A linha que liga os três depoimentos entre si, acima dos cartões. */
+      subtitulo: string;
       /** Caixa de transição, logo acima do botão. */
       nota: string;
       botao: string;
@@ -175,6 +177,11 @@ export const TELAS: Tela[] = [
     tipo: "prova-depoimentos",
     titulo:
       "Mais de **{pessoas} pessoas** tiraram o máximo de proveito das canetinhas com o nosso protocolo...",
+    // A linha que faz o trabalho. Ela não vende o protocolo: separa quem usou a
+    // caneta sozinha de quem usou a caneta COM protocolo, e deixa claro qual das
+    // duas está na foto. É essa distinção que a leitora quer para ela.
+    subtitulo:
+      "Todas usaram canetinha, como você. A diferença é que não pararam nela — e por isso o peso não voltou quando a caneta saiu.",
     nota: "Na próxima etapa iremos identificar as melhores estratégias para o seu caso.",
     botao: "Continuar",
   },

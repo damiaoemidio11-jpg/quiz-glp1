@@ -38,6 +38,10 @@ export function ProvaDepoimentos({
         </TextoRico>
       </h1>
 
+      <p className="rounded-cartao border-l-4 border-marca bg-marca-clara px-4 py-3 text-sm font-bold leading-relaxed">
+        {tela.subtitulo}
+      </p>
+
       <div className="flex flex-col gap-3">
         {DEPOIMENTOS_PROVA_SOCIAL.map((depoimento) => (
           <CartaoDepoimento

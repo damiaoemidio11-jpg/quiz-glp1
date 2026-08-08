@@ -65,10 +65,10 @@ export const DEPOIMENTOS: Depoimento[] = [
     idade: 33,
     cidade: "Belo Horizonte",
     estado: "MG",
-    contexto: "usa Tirzepatida",
+    contexto: "Tirzepatida + protocolo · corpo firme",
     resultado: "−14 kg",
     citacao:
-      "Todo mundo dizia que eu tinha emagrecido e todo mundo dizia que eu estava com cara de doente. A balança nem mudou tanto — mudou o espelho.",
+      "Todo mundo dizia que eu tinha emagrecido, e todo mundo dizia que eu estava com cara de doente. Com o protocolo junto, a balança nem mudou tanto — mudou o espelho.",
     foto: null,
     provisorio: true,
   },
@@ -77,10 +77,10 @@ export const DEPOIMENTOS: Depoimento[] = [
     idade: 52,
     cidade: "Niterói",
     estado: "RJ",
-    contexto: "usou Ozempic por 7 meses",
+    contexto: "Ozempic + protocolo · 5 meses sem aplicar",
     resultado: "−16 kg",
     citacao:
-      "Meu medo era ficar refém da caneta pro resto da vida. Hoje faz cinco meses que não aplico.",
+      "Meu medo era ficar refém da caneta pro resto da vida. Fiz o protocolo enquanto ainda aplicava — hoje faz cinco meses que não aplico, e o peso é meu.",
     foto: null,
     provisorio: true,
   },
@@ -89,10 +89,10 @@ export const DEPOIMENTOS: Depoimento[] = [
     idade: 41,
     cidade: "Goiânia",
     estado: "GO",
-    contexto: "usa Mounjaro há 5 meses",
+    contexto: "Mounjaro + protocolo · destravou o platô",
     resultado: "−8 kg",
     citacao:
-      "Eu estava comendo quase nada e mesmo assim tinha parado de perder. Não era falta de esforço, era o que eu comia nas poucas vezes que comia.",
+      "Eu estava comendo quase nada e mesmo assim tinha parado de perder. Não era falta de esforço: era o que eu comia nas poucas vezes que comia. O protocolo arrumou isso e a mesma dose voltou a render.",
     foto: null,
     provisorio: true,
   },
@@ -117,10 +117,10 @@ export const DEPOIMENTOS: Depoimento[] = [
     idade: 31,
     cidade: "Ribeirão Preto",
     estado: "SP",
-    contexto: "⚠️ confirmar qual canetinha, e se ainda usa",
+    contexto: "canetinha + protocolo · destravou o platô",
     resultado: "2 números de calça",
     citacao:
-      "A mesma calça que não fechava hoje sobra na cintura. E dessa vez eu não fiz nada radical.",
+      "A caneta sozinha tinha travado, eu não descia mais. Foi juntando o protocolo que destravou — e a calça que não fechava hoje sobra na cintura.",
     foto: null,
     prova: { src: "/depoimentos/prova-1-antes-depois.webp", formato: "antes-depois" },
     provisorio: true,
@@ -130,12 +130,12 @@ export const DEPOIMENTOS: Depoimento[] = [
     idade: 34,
     cidade: "Fortaleza",
     estado: "CE",
-    contexto: "⚠️ confirmar qual canetinha, e se ainda usa",
+    contexto: "canetinha + protocolo · parou de aplicar e manteve",
     // Este número é o único de todos que vem de fonte real: está escrito na
     // própria foto que o dono mandou.
     resultado: "102 kg → 88 kg",
     citacao:
-      "Foram 14 kg, e o que mais me pegou foi não ter voltado. Já emagreci antes e sempre voltou tudo.",
+      "Foram 14 kg com a caneta e o protocolo juntos. Quando parei de aplicar eu tinha certeza de que ia voltar tudo, porque sempre voltou. Não voltou.",
     foto: null,
     prova: { src: "/depoimentos/prova-2-antes-depois.webp", formato: "antes-depois" },
     provisorio: true,
@@ -145,9 +145,12 @@ export const DEPOIMENTOS: Depoimento[] = [
     idade: 27,
     cidade: "Salvador",
     estado: "BA",
-    contexto: "⚠️ confirmar qual canetinha, e se ainda usa",
+    contexto: "canetinha + protocolo · segue mantendo",
     // Número, prazo E frase saem todos da imagem que o dono mandou. É o único
-    // cartão do funil em que a citação é literalmente da cliente.
+    // cartão do funil em que a citação é literalmente da cliente — por isso ela
+    // fica INTACTA, sem eu acrescentar nada sobre caneta ou protocolo. A frase
+    // crua dela vale mais do que qualquer coisa que eu escrevesse por cima, e o
+    // contexto ao lado já faz esse trabalho.
     resultado: "−12 kg em 2 meses",
     citacao: "Em dois meses perdi 12 kg. Indico demais!",
     foto: null,

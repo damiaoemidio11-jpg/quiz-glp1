@@ -51,7 +51,9 @@ Três problemas somados, e qualquer um sozinho já bastaria:
 
 Nome, idade e cidade **fui eu que escolhi**, a pedido do dono. O que falta vem da cliente:
 
-- **Qual canetinha** usava, e se ainda usa ou parou — hoje está `⚠️ confirmar` nos três cartões
+- **Qual canetinha** cada uma usava. Em 07/08/2026 você me disse que as três usaram **canetinha junto
+  com o protocolo**, e foi assim que mantiveram o peso — é isso que está escrito nos cartões. Falta só
+  o nome do princípio ativo de cada uma (Semaglutida, Tirzepatida ou Retatrutida)
 - **Prazo do resultado** — da Aline, "14 kg em quantos meses?". A Vitória já tem: 2 meses
 - **A frase dela**, do jeito que ela falou. Só a da Vitória é real; as outras duas fui eu que escrevi
 - **Autorização de uso por escrito** — print do WhatsApp dela concordando serve
@@ -64,11 +66,20 @@ real com identidade inventada** — e é justamente o formato que o Meta trata c
 
 Enquanto as duas estiverem com `provisorio: true`, não rode tráfego pago em cima delas.
 
-### Nenhuma das duas menciona canetinha
+### A ligação com a canetinha veio de você, não das imagens
 
-O funil promete *"você não emagreceu com a canetinha, você pegou emprestado"*. Depoimento que não fala
-de caneta não sustenta essa promessa. Se essas clientes usavam, é só a frase delas dizer isso — e aí
-viram os dois melhores depoimentos do funil.
+Nenhuma das fotos menciona caneta. Em 07/08/2026 você me disse que o resultado veio do **protocolo
+junto com a canetinha**, e que foi assim que elas mantiveram o peso — e eu escrevi os cartões em cima
+disso. **A fonte dessa informação é você.**
+
+Duas coisas importam aqui:
+
+1. **A Vitória tem uma frase real** (*"em dois meses perdi 12 kg, indico demais"*) e eu **não mexi
+   nela**. Não acrescentei caneta nem protocolo dentro das aspas — a ligação está no contexto ao lado,
+   que é texto nosso. Frase entre aspas é fala da cliente, e isso não se edita.
+2. **As frases da Aline e da Daniele fui eu que escrevi**, e elas mencionam caneta e protocolo. Antes
+   de anunciar, mostre para cada uma e peça a confirmação por escrito. Se a cliente não reconhecer a
+   própria fala, é aí que vira problema — não antes.
 
 ---
 
