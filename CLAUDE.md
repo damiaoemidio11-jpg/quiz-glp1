@@ -139,6 +139,44 @@ Regras do dono do projeto. Valem em tudo.
 
 ---
 
+## As duas linhas do projeto
+
+Em 07/08/2026 o dono decidiu **voltar para a versão original do quiz** e recomeçar as mudanças a
+partir dela. As duas linhas existem, e nenhuma se perde.
+
+| Onde | O que é |
+| --- | --- |
+| **`main`** | ← **a linha de trabalho.** A versão original: **31 telas** |
+| `mudancas-de-hoje` · tag `v2-mudancas-07-08-2026` | Tudo o que foi feito em 07/08: **34 telas** |
+
+**O que está guardado em `mudancas-de-hoje`,** caso o dono queira alguma peça de volta. São 14
+commits separados por assunto, então dá para trazer um item sem levar o resto:
+
+| Commit | O que faz |
+| --- | --- |
+| `6ebb09d` | Tela 2 vira cartão com foto, em duas colunas. Sai "Prefiro não informar" |
+| `c62741c` | Tela 3 ganha miniatura do tipo de corpo em cada linha |
+| `562f4e1` | "Quantos quilos PRETENDE eliminar" vira a tela 4, com 5 faixas · token `--color-marca-escura`, que corrige o contraste AA do laranja como texto |
+| `75b9426` | Status da canetinha vira tela 5, com 2 opções · nome sobe para a 6 |
+| `7232b79` | Tela de prova social com três depoimentos |
+| `e5c45bb` | Depoimento aceita imagem de prova (antes e depois, ou print) |
+| `d2e4afb` | Três depoimentos com foto real, nome, cidade e estado |
+| `e300c03` | Depoimentos passam a dizer "canetinha + protocolo" |
+| `aa66884` | "Quanto já eliminou" troca de lugar com "qual princípio ativo" |
+| `732251f` | Tela de flacidez e perda de massa muscular, sim ou não |
+| `61511a7` | A estatística "8 em cada 10" vira pergunta |
+| `91dd1ed` | Metabolismo com 2 opções · efeitos colaterais de 10 para 5 |
+| `0267e57` | Tela de dificuldade com dieta antes da canetinha |
+
+**Para trazer uma peça:** `git cherry-pick <commit>`. **Para ver a versão de hoje inteira:**
+`git switch mudancas-de-hoje`, e `git switch main` para voltar.
+
+⚠️ **As 7 imagens de depoimento que o dono mandou** (dois antes e depois aproveitáveis, dois prints
+de outro produto, e três descartadas) estão descritas em `public/depoimentos/LEIAME.md` **na branch
+`mudancas-de-hoje`**. Os arquivos em si nunca chegaram ao disco — o dono ainda precisa salvá-los.
+
+---
+
 ## Estado atual
 
 - ✅ Projeto criado, adaptador da Cloudflare configurado, primeiro commit feito
