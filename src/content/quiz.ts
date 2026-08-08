@@ -114,7 +114,7 @@ export const TELAS: Tela[] = [
       {
         emoji: "😕",
         rotulo: "Bastante acima",
-        imagem: null, // → "/quiz/corpo-bastante-acima.webp"
+        imagem: "/quiz/corpo-bastante-acima.webp",
       },
       {
         emoji: "😣",

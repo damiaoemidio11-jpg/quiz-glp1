@@ -1,7 +1,27 @@
 # Imagens das telas do quiz
 
-Eu não consigo salvar imagem no disco a partir da conversa. Você salva os arquivos aqui, com
-**exatamente estes nomes**, e eu ligo — é uma linha por imagem.
+## Como o processo funciona
+
+**Imagem que você manda no chat eu vejo, mas não consigo gravar em disco.** Então o caminho é:
+
+1. Você salva o arquivo em `C:\Users\W10\Desktop\PROJETOS\imagens para usar no quiz\`
+2. Me avisa
+3. Eu rodo a ferramenta de preparo, que ajusta e converte:
+
+```bash
+node ferramentas/preparar-imagem.mjs "<caminho da imagem>" "public/quiz/<nome>.webp"
+```
+
+Ela descobre a cor de fundo da própria foto, **completa até 3:4 sem cortar nada** (foto de corpo
+inteiro cortada em 3:4 perde a cabeça ou os pés), reduz para 600 × 800 e salva em WebP. Uma foto de
+1,2 MB sai com cerca de 15 KB.
+
+> ⚠️ Detalhe que já me pegou: o `sharp` aplica `resize` **antes** de `extend`, não importa a ordem em
+> que você chama. Por isso a ferramenta faz duas passadas, gravando em buffer no meio. Sem isso, sai
+> 937 × 800 em vez de 600 × 800.
+
+**Formato de saída, sempre:** WebP, 600 × 800. Na Cloudflare o Next não redimensiona imagem sozinho, e
+por isso tudo precisa entrar pronto.
 
 ---
 
@@ -38,12 +58,18 @@ genérico: em anúncio de emagrecimento é o tipo de coisa que o Meta olha.
 
 ## Tela 3 — as 4 imagens de tipo de corpo
 
-| Cartão | Salve como |
-| --- | --- |
-| Falsa magra | `corpo-falsa-magra.webp` |
-| Pouca coisa acima | `corpo-pouco-acima.webp` |
-| Bastante acima | `corpo-bastante-acima.webp` |
-| Muito acima | `corpo-muito-acima.webp` |
+| Cartão | Arquivo | Situação |
+| --- | --- | --- |
+| Falsa magra | `corpo-falsa-magra.webp` | ⏳ falta |
+| Pouca coisa acima | `corpo-pouco-acima.webp` | ⏳ falta |
+| Bastante acima | `corpo-bastante-acima.webp` | ✅ **pronta** — a mulher de verde, 07/08/2026 |
+| Muito acima | `corpo-muito-acima.webp` | ⏳ falta |
+
+> A "bastante acima" que já está no ar veio de uma imagem **gerada por IA** pelo dono (Gemini), não de
+> foto de pessoa real. Por isso não há direito de imagem nem autorização a resolver nela.
+>
+> **As outras três precisam sair do mesmo lugar e no mesmo estilo:** corpo inteiro, de frente, fundo
+> creme liso, mesma distância. Se vierem de fonte diferente, os quatro cartões não conversam.
 
 Mesma especificação das fotos de idade: **3:4, mínimo 600 × 800 px, WebP até 800 px de largura**, e as
 quatro com **mesmo fundo, mesma luz, mesma distância e mesma roupa**. Só o corpo muda.
