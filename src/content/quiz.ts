@@ -89,8 +89,11 @@ export const TELAS: Tela[] = [
   {
     id: "corpo",
     tipo: "escolha-unica",
-    // Grade de 2×2 com as silhuetas. Aqui o desenho decide mais rápido que a
-    // frase: ela reconhece o próprio corpo antes de terminar de ler.
+    // Grade de 2×2 com foto. Aqui a imagem decide mais rápido que a frase:
+    // ela reconhece o próprio corpo antes de terminar de ler.
+    //
+    // ⏳ Fotos pendentes — ver PENDENCIAS.md, item 11. Enquanto forem null, o
+    // cartão mostra o emoji no espaço exato que a foto vai ocupar.
     layout: "imagem",
     pergunta: "Como está o seu corpo hoje?",
     opcoes: [
@@ -101,22 +104,22 @@ export const TELAS: Tela[] = [
         // que ser curto, então o que a explica desceu para a linha de apoio —
         // sem ela, "falsa magra" não diz nada para quem nunca ouviu o termo.
         descricao: "a balança até é boa, o espelho não acompanha",
-        imagem: "/quiz/corpo-falsa-magra.svg",
+        imagem: null, // → "/quiz/corpo-falsa-magra.webp"
       },
       {
         emoji: "🙂",
         rotulo: "Pouca coisa acima",
-        imagem: "/quiz/corpo-pouco-acima.svg",
+        imagem: null, // → "/quiz/corpo-pouco-acima.webp"
       },
       {
         emoji: "😕",
         rotulo: "Bastante acima",
-        imagem: "/quiz/corpo-bastante-acima.svg",
+        imagem: null, // → "/quiz/corpo-bastante-acima.webp"
       },
       {
         emoji: "😣",
         rotulo: "Muito acima, e já faz tempo",
-        imagem: "/quiz/corpo-muito-acima.svg",
+        imagem: null, // → "/quiz/corpo-muito-acima.webp"
       },
     ],
   },

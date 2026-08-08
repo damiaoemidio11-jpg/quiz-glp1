@@ -36,24 +36,32 @@ genérico: em anúncio de emagrecimento é o tipo de coisa que o Meta olha.
 
 ---
 
-## Tela 3 — as 4 silhuetas de tipo de corpo ✅ prontas
+## Tela 3 — as 4 imagens de tipo de corpo
 
-`corpo-falsa-magra.svg` · `corpo-pouco-acima.svg` · `corpo-bastante-acima.svg` · `corpo-muito-acima.svg`
+| Cartão | Salve como |
+| --- | --- |
+| Falsa magra | `corpo-falsa-magra.webp` |
+| Pouca coisa acima | `corpo-pouco-acima.webp` |
+| Bastante acima | `corpo-bastante-acima.webp` |
+| Muito acima | `corpo-muito-acima.webp` |
 
-**Não são fotos, são desenho** — SVG gerado por código, recorte de baixo do busto até a metade da coxa,
-sem rosto. As quatro saem da mesma função: muda só a medida da costela, cintura, barriga, quadril e
-coxa. É isso que garante que elas combinem entre si.
+Mesma especificação das fotos de idade: **3:4, mínimo 600 × 800 px, WebP até 800 px de largura**, e as
+quatro com **mesmo fundo, mesma luz, mesma distância e mesma roupa**. Só o corpo muda.
 
-O gerador está em `ferramentas/gerar-corpos.mjs`. Para mexer nas proporções, altere a tabela `CORPOS` no
-fim do arquivo e rode:
+⚠️ **Precisam ser 4 arquivos separados.** Um print da tela inteira não serve: eu não recorto imagem,
+só ligo arquivo que já existe. Se a sua ferramenta gerar tudo numa imagem só, recorte antes de salvar.
 
-```bash
-node ferramentas/gerar-corpos.mjs public/quiz
-```
+⚠️ **E os 4 corpos precisam ser diferentes de verdade.** Gerador de imagem costuma devolver quatro
+variações quase idênticas quando recebe um pedido só. Coloque lado a lado antes de me mandar: se você
+não distingue à primeira vista, a visitante também não vai.
 
-> A "falsa magra" é a única em que a **barriga é maior que o quadril** — corpo de peso normal com
-> gordura abdominal. Se ela sair parecida com a "pouca coisa acima", a opção perde a função, e o
-> roteiro trata essa opção como obrigatória.
+> **As silhuetas em SVG que eu tinha desenhado saíram do ar em 07/08/2026** — o dono reprovou, e com
+> razão: eu desenhei sem conseguir ver o resultado, e não chegou perto da referência. Estão no
+> histórico do git (commit `de11070`) se um dia servirem de base.
+
+**A "falsa magra" é a mais difícil e a mais importante:** peso normal, com gordura abdominal e pouca
+definição. Se ela sair parecida com a "pouca coisa acima", a opção perde a função — e o roteiro trata
+essa opção como obrigatória.
 
 ---
 
