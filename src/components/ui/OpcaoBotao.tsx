@@ -17,6 +17,7 @@ export function OpcaoBotao({
   emoji,
   imagem,
   emojiADireita = false,
+  emojiEcirculo = false,
   children,
   selecionado = false,
   className = "",
@@ -35,11 +36,17 @@ export function OpcaoBotao({
    * alternativas só, o emoji à esquerda empurra o texto e não ancora nada.
    */
   emojiADireita?: boolean;
+  /**
+   * Emoji à esquerda, círculo de seleção logo depois, e só então o rótulo.
+   * Para pergunta de sim ou não, em que o emoji já responde sozinho — o polegar
+   * para cima e para baixo dizem a resposta antes de a frase ser lida.
+   */
+  emojiEcirculo?: boolean;
   selecionado?: boolean;
 }) {
   const temFoto = imagem !== undefined;
-  // As duas formas compartilham a mesma linha: círculo à esquerda, rótulo no
-  // meio, e um bloco à direita — foto num caso, emoji no outro.
+  // As formas compartilham a mesma linha: círculo de seleção, rótulo no meio,
+  // e um bloco à direita — foto num caso, emoji no outro.
   const comCirculo = temFoto || emojiADireita;
 
   return (
@@ -53,7 +60,7 @@ export function OpcaoBotao({
         transition-all duration-200
         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca
         active:scale-[0.99]
-        ${temFoto ? "min-h-24 py-0 pr-0 pl-4" : emojiADireita ? "min-h-16 px-4 py-3" : "min-h-14 px-4 py-3"}
+        ${temFoto ? "min-h-24 py-0 pr-0 pl-4" : emojiADireita || emojiEcirculo ? "min-h-16 px-4 py-3" : "min-h-14 px-4 py-3"}
         ${
           selecionado
             ? "border-marca bg-marca-clara text-tinta shadow-md"
@@ -63,7 +70,13 @@ export function OpcaoBotao({
       `}
       {...props}
     >
-      {comCirculo ? (
+      {emojiEcirculo && emoji && (
+        <span aria-hidden="true" className="shrink-0 text-3xl">
+          {emoji}
+        </span>
+      )}
+
+      {comCirculo || emojiEcirculo ? (
         <span
           aria-hidden="true"
           className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 ${

@@ -38,9 +38,11 @@ export type Tela =
        * "imagem" mostra as opções como cartões com foto, em duas colunas.
        * "emoji-direita" empilha, com círculo de seleção à esquerda e o emoji
        * grande na ponta direita — para poucas opções com frase longa.
+       * "emoji-circulo" põe o emoji na frente do círculo — para sim ou não,
+       * em que o emoji já responde sozinho.
        * Ausente ou "lista" mantém os botões empilhados do resto do quiz.
        */
-      layout?: "lista" | "imagem" | "emoji-direita";
+      layout?: "lista" | "imagem" | "emoji-direita" | "emoji-circulo";
     })
   | (Base & {
       tipo: "multi-escolha";
@@ -204,7 +206,30 @@ export const TELAS: Tela[] = [
     ],
   },
   {
-    // Tela 9. Ficou seca: duas telas seguidas começando com o nome dela soa
+    /**
+     * Tela 9. Sim ou não sobre flacidez e perda de massa muscular.
+     *
+     * As DUAS respostas concedem que o problema existe — "sim, infelizmente" ou
+     * "não, mas já ouvi falar que acontece". Não há saída pelo "isso não é
+     * comigo", e é esse o trabalho da tela: plantar a ameaça antes da quebra de
+     * crença, não coletar dado.
+     *
+     * Não repete a tela 14: aqui é CRENÇA (você sabe que isso acontece), lá é
+     * EVIDÊNCIA (quais desses sinais você já viu em você). Uma prepara a outra.
+     */
+    id: "flacidez",
+    tipo: "escolha-unica",
+    layout: "emoji-circulo",
+    pergunta: "Percebeu sinais de flacidez ou diminuição da massa muscular?",
+    opcoes: [
+      { emoji: "👍", rotulo: "Sim, infelizmente", divida: 5 },
+      { emoji: "👎", rotulo: "Não, mas já ouvi falar que acontece" },
+    ],
+    fato:
+      "A caneta não escolhe de onde tira o peso. Sem proteína suficiente e sem estímulo de força, boa parte do que a balança mostra sai do músculo — e é o músculo que segura o seu gasto de energia lá em cima.",
+  },
+  {
+    // Tela 10. Ficou seca: duas telas seguidas começando com o nome dela soa
     // como vendedor que decorou o nome e repete em toda frase.
     id: "qual_caneta",
     tipo: "escolha-unica",
@@ -252,7 +277,10 @@ export const TELAS: Tela[] = [
   {
     id: "sinais_musculo",
     tipo: "multi-escolha",
-    pergunta: "Você tem notado algum desses sinais?",
+    // Reescrita para não repetir a tela 9. Lá ela disse SE percebeu; aqui ela
+    // diz QUAIS — e são esses itens, com as palavras dela, que voltam citados
+    // no alerta de massa muscular do resultado.
+    pergunta: "Quais desses sinais você já viu no seu corpo?",
     opcoes: [
       { emoji: "💪", rotulo: "Braço mole, principalmente atrás", divida: 5 },
       { emoji: "😮‍💨", rotulo: "Um cansaço que não passa nem dormindo bem", divida: 5 },

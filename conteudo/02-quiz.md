@@ -4,7 +4,7 @@
 > nenhuma removida. Texto 100% escrito do zero. **Termina no botão da tela de resultado** — sem preço,
 > sem oferta.
 
-**Total: 32 telas · 24 perguntas · ~2 minutos**
+**Total: 33 telas · 25 perguntas · ~2 minutos**
 
 ---
 
@@ -30,24 +30,28 @@ Justificativa completa e as alternativas B e C estão em `01-oferta.md`.
 | 2 · Qualificação | 2–5 | Gênero, corpo, quanto pretende eliminar, usa ou parou |
 | 4 · Nome | 6 | Personaliza tudo daqui em diante |
 | 3a · Prova social · gente | 7 | Três depoimentos, logo depois de ela dar o nome |
-| 5 · Segmentação da caneta | 8–10 | **O bloco central deste ângulo** |
-| 3b · Prova social · número | 11 | Quebra de ritmo, logo antes da virada |
-| 6 · Quebra de crença | 12 | Tira a culpa e nomeia o mecanismo |
-| 7 · Dor específica | 13–19 | Alterna pergunta seca e pergunta com fato |
-| 8 · Depoimento | 20 | Pausa emocional |
-| 9 · Desejo | 21–22 | Multi-seleção e future pacing |
-| 10 · Micro-compromisso | 23–24 | Todas as respostas afirmativas |
-| 11 · Números | 25–28 | Peso, altura, meta calculada |
-| 12 · Comprometimento | 29–30 | Último "sim" antes do resultado |
-| 13 · Loading | 31 | 4 sub-etapas de processamento |
-| 14 · Resultado | 32 | Índice, alertas, ponte e botão |
+| 5 · Segmentação da caneta | 8–11 | **O bloco central deste ângulo** |
+| 3b · Prova social · número | 12 | Quebra de ritmo, logo antes da virada |
+| 6 · Quebra de crença | 13 | Tira a culpa e nomeia o mecanismo |
+| 7 · Dor específica | 14–20 | Alterna pergunta seca e pergunta com fato |
+| 8 · Depoimento | 21 | Pausa emocional |
+| 9 · Desejo | 22–23 | Multi-seleção e future pacing |
+| 10 · Micro-compromisso | 24–25 | Todas as respostas afirmativas |
+| 11 · Números | 26–29 | Peso, altura, meta calculada |
+| 12 · Comprometimento | 30–31 | Último "sim" antes do resultado |
+| 13 · Loading | 32 | 4 sub-etapas de processamento |
+| 14 · Resultado | 33 | Índice, alertas, ponte e botão |
 
 **As duas provas sociais são de tipos diferentes, e é por isso que podem conviver:** a da tela 7 é
-**gente** (três depoimentos), a da tela 11 é **número** (uma estatística). Quatro telas de distância e
+**gente** (três depoimentos), a da tela 12 é **número** (uma estatística). Cinco telas de distância e
 formatos que não se parecem — ninguém tem a sensação de já ter visto aquilo.
 
-**Convenções:** `{nome}` = nome digitado na tela 6 · `{caneta}` = princípio ativo da tela 9 ·
-`{meta}` = peso calculado na tela 28.
+**As duas telas de massa muscular também não se repetem:** a tela 9 pergunta **se** ela percebeu
+(crença), a tela 14 pergunta **quais** sinais ela viu (evidência). A primeira planta a ameaça, a
+segunda colhe as palavras que voltam citadas no alerta do resultado.
+
+**Convenções:** `{nome}` = nome digitado na tela 6 · `{caneta}` = princípio ativo da tela 10 ·
+`{meta}` = peso calculado na tela 29.
 
 ---
 
@@ -155,7 +159,7 @@ se sente representado em conteúdo de emagrecimento. Quem se reconhece nela cost
 
 *Subiu do bloco da canetinha para cá, por decisão do dono em 07/08/2026. Perguntar o objetivo cedo
 transforma o resto do quiz na busca por um número que **ela mesma** escolheu — e é exatamente esse
-número que a tela 28 vai chamar de pequeno demais.*
+número que a tela 29 vai chamar de pequeno demais.*
 
 **"PRETENDE" vai destacado** — âmbar e sublinhado. É a palavra que separa esta pergunta da tela 8
 ("quantos você **já** eliminou"). Sem o destaque, os dois títulos se parecem e a pessoa responde um
@@ -251,8 +255,8 @@ Em 390px de largura, três colunas dariam 110px cada e a citação viraria uma p
 **A caixa de transição no fim não é enfeite:** ela troca o "continuar" genérico por uma promessa
 concreta do que vem a seguir, e é isso que segura quem já está cansada de responder.
 
-**Sem repetição de gente no funil.** Os três daqui não voltam a aparecer: a tela 20 usa a Renata e a
-tela 32 usa a Camila. Repetir a mesma pessoa em duas telas não é notado conscientemente, mas faz a
+**Sem repetição de gente no funil.** Os três daqui não voltam a aparecer: a tela 21 usa a Renata e a
+tela 33 usa a Camila. Repetir a mesma pessoa em duas telas não é notado conscientemente, mas faz a
 prova social inteira parecer menor do que é. O mapa está em `src/content/depoimentos.ts`.
 
 > ⚠️ **`{pessoas}` é um número que ainda não existe** — ver `PENDENCIAS.md`, item 12. A primeira turma
@@ -283,10 +287,48 @@ prova social inteira parecer menor do que é. O mapa está em `src/content/depoi
 *A pergunta virou frase inteira. Antes era "**E** quantos você já eliminou...", encostada na pergunta
 do quanto ela quer — que agora é a tela 4. Sem o par ao lado, o "E" abria do nada.*
 
-**O `{nome}` fica aqui**, e não na tela 9: esta é a primeira **pergunta** depois de ela dar o nome — a
+**O `{nome}` fica aqui**, e não na tela 10: esta é a primeira **pergunta** depois de ela dar o nome — a
 tela 7 no meio é prova social, não pergunta.
 
-## Tela 9 · Qual princípio ativo
+## Tela 9 · Flacidez e massa muscular · **emoji na frente do círculo**
+
+> ## Percebeu sinais de flacidez ou diminuição da massa muscular?
+>
+> | | | |
+> | --- | --- | --- |
+> | 👍 | ○ | Sim, infelizmente |
+> | 👎 | ○ | Não, mas já ouvi falar que acontece |
+>
+> ---
+> 💡 **A caneta não escolhe de onde tira o peso.** Sem proteína suficiente e sem estímulo de força, boa
+> parte do que a balança mostra sai do músculo — e é o músculo que segura o seu gasto de energia lá em
+> cima.
+
+***As duas respostas concedem que o problema existe.*** "Sim, infelizmente" ou "não, mas já ouvi falar
+que acontece" — não há saída pelo "isso não é comigo". É esse o trabalho da tela: plantar a ameaça
+antes da quebra de crença, e não coletar dado.
+
+**Não repete a tela 14, e a diferença é proposital:** aqui é **crença** (você sabe que isso acontece),
+lá é **evidência** (quais desses sinais você já viu em você). A primeira prepara a segunda, e a tela 14
+foi reescrita para "Quais desses sinais você já viu no seu corpo?", que não dá para confundir com esta.
+
+**Layout:** emoji na frente do círculo de seleção. Em pergunta de sim ou não o emoji já responde
+sozinho — o polegar para cima e para baixo dizem a resposta antes de a frase ser lida.
+
+**Se ela responder "sim" e não marcar nada na tela 14**, o alerta de massa muscular do resultado usa a
+admissão dela: *"você mesma percebeu a flacidez"*. Continua sendo uma coisa que ela disse, e isso pesa
+mais do que o texto genérico.
+
+**Sobre imagem ilustrativa nesta tela:** o dono ofereceu, e eu preferi o quadro de fato educativo. Foto
+de braço flácido ao lado de "você tem isso?" é acusação, não informação — e é o tipo de imagem que o
+Meta reprova em emagrecimento. O quadro explica **por que** acontece, o que tira a culpa dela e prepara
+a quebra de crença da tela 13, que é o mesmo movimento.
+
+Se ainda assim quiser imagem, o que funcionaria é um **diagrama**, não uma foto: dois corpos do mesmo
+peso, um com mais músculo e outro com menos, mostrando que a balança não distingue os dois. Mande o
+arquivo e eu ligo — o campo de imagem por opção já existe, é o mesmo da tela 3.
+
+## Tela 10 · Qual princípio ativo
 
 > ## Qual você usa ou usou?
 >
@@ -301,7 +343,7 @@ Sem ela, a pessoa trava e abandona o quiz. É a alternativa que mais salva concl
 **Esta ficou seca de propósito.** Duas telas seguidas começando com o nome dela soam como vendedor que
 decorou o nome e repete em toda frase — o efeito se gasta e vira o contrário do que queríamos.
 
-## Tela 10 · Onde o corpo mudou mais · multi-seleção
+## Tela 11 · Onde o corpo mudou mais · multi-seleção
 
 > ## Onde você mais sente que o seu corpo mudou?
 > *Pode marcar mais de uma*
@@ -316,7 +358,7 @@ decorou o nome e repete em toda frase — o efeito se gasta e vira o contrário 
 > - 🙅‍♀️ Nenhum lugar específico, é o corpo todo
 
 *Braços, rosto e costas são os três que mais indicam **perda de músculo**, não de gordura. Marcar
-qualquer um deles acende o alerta de massa magra na tela 32.*
+qualquer um deles acende o alerta de massa magra na tela 33.*
 
 *Desceu da qualificação para cá quando a tela do status subiu. Ganhou com a mudança: agora ela já
 disse que usa ou usou caneta, então "onde o seu corpo mudou" é lido como consequência do remédio, e
@@ -326,7 +368,7 @@ não como uma pergunta genérica sobre o corpo dela.*
 
 # ETAPA 3 — Prova social intermediária
 
-## Tela 11 · Estatística de identificação
+## Tela 12 · Estatística de identificação
 
 > ### 8 em cada 10 mulheres que usam canetinha relatam que o resultado desacelerou a partir do
 > ### terceiro mês. **[DADO A VALIDAR]**
@@ -337,13 +379,13 @@ não como uma pergunta genérica sobre o corpo dela.*
 
 *Tela curta, sem pergunta. Desceu para logo antes da quebra de crença, e ficou no melhor lugar
 possível: ela planta exatamente a dúvida — "por que desacelerou, e por que ninguém me avisou?" — que
-a tela 12 vai explicar. Cabe inteira na tela do celular, sem rolagem.*
+a tela 13 vai explicar. Cabe inteira na tela do celular, sem rolagem.*
 
 ---
 
 # ETAPA 6 — Quebra de crença
 
-## Tela 12 · Nomear a causa e introduzir o mecanismo
+## Tela 13 · Nomear a causa e introduzir o mecanismo
 
 > ## {nome}, não é falta de força de vontade.
 >
@@ -389,9 +431,9 @@ palavra é sua.*
 > opções → seca → fato, e assim por diante. A pergunta seca mantém o ritmo; a com fato educa e prepara
 > o alerta que vai aparecer no resultado.
 
-## Tela 13 · Sinais de perda de massa muscular — *seca*
+## Tela 14 · Sinais de perda de massa muscular — *seca*
 
-> ## Você tem notado algum desses sinais?
+> ## Quais desses sinais você já viu no seu corpo?
 >
 > - 💪 Braço mole, principalmente atrás
 > - 😮‍💨 Um cansaço que não passa nem dormindo bem
@@ -399,7 +441,7 @@ palavra é sua.*
 > - 😟 Ouvi que estou com a cara abatida
 > - ✅ Não notei nada disso
 
-## Tela 14 · Apetite — *com fato*
+## Tela 15 · Apetite — *com fato*
 
 > ## Como está a sua fome hoje?
 >
@@ -412,7 +454,7 @@ palavra é sua.*
 > 💡 **Comer muito pouco por muito tempo faz o corpo buscar energia no músculo.** E é o músculo que
 > mantém o seu gasto de energia lá em cima — perder ele é o que trava o resultado mais para a frente.
 
-## Tela 15 · Efeitos colaterais — *seca* · multi-seleção
+## Tela 16 · Efeitos colaterais — *seca* · multi-seleção
 
 > ## O que você tem sentido desde que começou?
 > *Pode marcar mais de uma*
@@ -431,7 +473,7 @@ palavra é sua.*
 *É a tela do "como é que eles sabem disso?". Todos os itens são efeitos documentados em bula e em estudo
 clínico — nada inventado, porque o público convive com isso e identifica exagero na hora.*
 
-## Tela 16 · Metabolismo antes da caneta — *com fato*
+## Tela 17 · Metabolismo antes da caneta — *com fato*
 
 > ## Antes da canetinha, como era o seu metabolismo?
 >
@@ -444,7 +486,7 @@ clínico — nada inventado, porque o público convive com isso e identifica exa
 > 💡 **Quem já vinha de metabolismo lento perde proporcionalmente mais massa magra durante o uso** — e é
 > justamente quem mais precisa de proteção. **[DADO A VALIDAR]**
 
-## Tela 17 · Exercício — *seca*
+## Tela 18 · Exercício — *seca*
 
 > ## Com que frequência você se exercita?
 >
@@ -453,7 +495,7 @@ clínico — nada inventado, porque o público convive com isso e identifica exa
 > - 🏃‍♀️ 3 a 4 vezes por semana
 > - 🏋️‍♀️ 5 vezes ou mais
 
-## Tela 18 · Tempo sentada — *com fato* (exigido pelo mapeamento)
+## Tela 19 · Tempo sentada — *com fato* (exigido pelo mapeamento)
 
 > ## Quantas horas por dia você passa sentada?
 >
@@ -466,7 +508,7 @@ clínico — nada inventado, porque o público convive com isso e identifica exa
 > 💡 **Longos períodos sentada reduzem o gasto de energia do corpo mesmo em repouso.** Somado à perda de
 > músculo, é a combinação que mais trava resultado em quem usa canetinha. **[DADO A VALIDAR]**
 
-## Tela 19 · Sono — *seca*
+## Tela 20 · Sono — *seca*
 
 > ## Quantas horas você costuma dormir por noite?
 >
@@ -479,7 +521,7 @@ clínico — nada inventado, porque o público convive com isso e identifica exa
 
 # ETAPA 8 — Depoimento no meio do quiz
 
-## Tela 20 · Pausa emocional
+## Tela 21 · Pausa emocional
 
 > ### Você está quase lá, {nome}.
 > *Olha quem já passou por onde você está agora:*
@@ -505,7 +547,7 @@ devolve emoção e mostra o destino.*
 
 # ETAPA 9 — Desejo e objetivo
 
-## Tela 21 · O que quer conquistar além do peso · multi-seleção
+## Tela 22 · O que quer conquistar além do peso · multi-seleção
 
 > ## Além do número na balança, o que você mais quer de volta?
 > *Pode marcar mais de uma*
@@ -518,10 +560,10 @@ devolve emoção e mostra o destino.*
 > - 📸 Voltar a aparecer nas fotos
 > - 😌 Parar de pensar em comida o tempo todo
 
-*As respostas daqui voltam **literalmente** na tela 30 e na lista de benefícios da tela 32. Ela vê as
+*As respostas daqui voltam **literalmente** na tela 31 e na lista de benefícios da tela 33. Ela vê as
 próprias palavras no resultado — é o que faz a análise parecer feita para ela.*
 
-## Tela 22 · Future pacing + prova social reforçada
+## Tela 23 · Future pacing + prova social reforçada
 
 > ## Imagine você daqui a 60 dias, {nome}.
 > *Mesma rotina, mesma correria — só que com o seu corpo trabalhando a favor.*
@@ -543,7 +585,7 @@ próprias palavras no resultado — é o que faz a análise parecer feita para e
 > **Regra da etapa: todas as alternativas são afirmativas.** Não existe "não". O que varia é a
 > intensidade do sim. Ela sai daqui tendo concordado duas vezes seguidas.
 
-## Tela 23 · Compromisso de tempo
+## Tela 24 · Compromisso de tempo
 
 > ## Se existisse um jeito de manter o resultado sem depender da caneta, você toparia dedicar 15
 > ## minutos do seu dia?
@@ -552,7 +594,7 @@ próprias palavras no resultado — é o que faz a análise parecer feita para e
 > - 👍 Sim, se for simples de seguir
 > - 🤝 Sim, eu tentaria
 
-## Tela 24 · Compromisso de rotina
+## Tela 25 · Compromisso de rotina
 
 > ## E se a comida fosse gostosa, prática e não parecesse dieta — você trocaria o delivery por ela?
 >
@@ -564,25 +606,25 @@ próprias palavras no resultado — é o que faz a análise parecer feita para e
 
 # ETAPA 11 — Números
 
-## Tela 25 · Peso atual · slider
+## Tela 26 · Peso atual · slider
 
 > ## Qual o seu peso hoje?
 >
 > `[ slider: 40 kg ——●—— 180 kg ]`  **{valor} kg**
 
-## Tela 26 · Altura · slider
+## Tela 27 · Altura · slider
 
 > ## E a sua altura?
 >
 > `[ slider: 1,40 m ——●—— 2,00 m ]`  **{valor} m**
 
-## Tela 27 · Peso desejado · slider
+## Tela 28 · Peso desejado · slider
 
 > ## Qual peso você quer alcançar?
 >
 > `[ slider: 40 kg ——●—— 180 kg ]`  **{valor} kg**
 
-## Tela 28 · Meta calculada + meta estendida
+## Tela 29 · Meta calculada + meta estendida
 
 > ## {nome}, a sua meta é pequena demais.
 >
@@ -626,7 +668,7 @@ ser um problema. É uma linha de código e evita o único cenário em que essa t
 
 # ETAPA 12 — Comprometimento final
 
-## Tela 29 · Compromisso com o processo
+## Tela 30 · Compromisso com o processo
 
 > ## Última coisa antes do seu resultado, {nome}.
 >
@@ -638,7 +680,7 @@ ser um problema. É uma linha de código e evita o único cenário em que essa t
 
 *Também só com alternativas afirmativas. É o compromisso público — dito para si mesma, mas registrado.*
 
-## Tela 30 · Qual resultado quer ver primeiro · multi-seleção
+## Tela 31 · Qual resultado quer ver primeiro · multi-seleção
 
 > ## O que você quer ver acontecer primeiro?
 > *Pode marcar mais de uma*
@@ -651,7 +693,7 @@ ser um problema. É uma linha de código e evita o único cenário em que essa t
 > - 📸 Voltar para as fotos
 > - 😌 A cabeça livre de comida
 
-*Reaproveita exatamente as opções da tela 21, como o mapeamento pede. Se ela marcar as mesmas, o
+*Reaproveita exatamente as opções da tela 22, como o mapeamento pede. Se ela marcar as mesmas, o
 resultado ganha uma frase de confirmação: **"você repetiu {opção} nas duas vezes — é isso que mais
 importa para você."***
 
@@ -659,7 +701,7 @@ importa para você."***
 
 # ETAPA 13 — Loading
 
-## Tela 31 · Preparando a análise
+## Tela 32 · Preparando a análise
 
 > ## {nome}, estamos preparando a sua análise
 > *Não feche esta página*
@@ -682,7 +724,7 @@ leva de 0,8 s a 1,2 s — total entre 4 e 5 segundos. Rápido demais parece fals
 
 # ETAPA 14 — Resultado
 
-## Tela 32 · Análise final
+## Tela 33 · Análise final
 
 ### Bloco A — Índice de Dívida Metabólica
 
@@ -738,18 +780,18 @@ leva de 0,8 s a 1,2 s — total entre 4 e 5 segundos. Rápido demais parece fals
 
 | Resposta | Pontos |
 | --- | --- |
-| Nenhum exercício (T17) | +12 |
-| 1 a 2× por semana (T17) | +6 |
-| "Quase não sinto fome" (T14) | +10 |
-| Come pouquíssimo e já enche (T14) | +6 |
-| Cada sinal muscular marcado (T13) | +5 *(máximo 20)* |
-| Mais de 9 h sentada (T18) | +8 |
-| De 6 a 9 h sentada (T18) | +4 |
-| Menos de 5 h de sono (T19) | +8 |
-| De 5 a 6 h de sono (T19) | +4 |
-| Metabolismo lento antes (T16) | +5 |
+| Nenhum exercício (T18) | +12 |
+| 1 a 2× por semana (T18) | +6 |
+| "Quase não sinto fome" (T15) | +10 |
+| Come pouquíssimo e já enche (T15) | +6 |
+| Cada sinal muscular marcado (T14) | +5 *(máximo 20)* |
+| Mais de 9 h sentada (T19) | +8 |
+| De 6 a 9 h sentada (T19) | +4 |
+| Menos de 5 h de sono (T20) | +8 |
+| De 5 a 6 h de sono (T20) | +4 |
+| Metabolismo lento antes (T17) | +5 |
 | "Já parei, meu foco é manter" (T5) | +8 |
-| 3 ou mais efeitos colaterais (T15) | +5 |
+| 3 ou mais efeitos colaterais (T16) | +5 |
 | Já eliminou 5 kg ou mais (T8) | +6 |
 
 ```
@@ -789,10 +831,10 @@ forte que existe — proteger o que já conquistou.*
 
 | Alerta | Dispara quando |
 | --- | --- |
-| 1 · Baixo aproveitamento | Exercício baixo (T17) **ou** apetite muito baixo (T14) **ou** muitas horas sentada (T18) |
+| 1 · Baixo aproveitamento | Exercício baixo (T18) **ou** apetite muito baixo (T15) **ou** muitas horas sentada (T19) |
 | 2 · Risco de reengordar | "Já parei, meu foco é manter" (T5) **ou** já eliminou 5 kg ou mais (T8) |
-| 3 · Perda de massa muscular | Qualquer sinal na T13 **ou** braços/rosto/costas na T10 |
-| 4 · Sono *(só se sobrar espaço)* | Menos de 6 horas na T19 |
+| 3 · Perda de massa muscular | Qualquer sinal na T14 **ou** braços/rosto/costas na T11 |
+| 4 · Sono *(só se sobrar espaço)* | Menos de 6 horas na T20 |
 
 *Cada alerta cita **literalmente** o que ela marcou. É isso que faz parecer análise, e não texto pronto.*
 
@@ -855,20 +897,21 @@ forte que existe — proteger o que já conquistou.*
 | Etapa exigida | Status |
 | --- | --- |
 | 1 · Abertura com headline, selo, prova social, tempo e faixa etária na mesma tela | ✅ Tela 1 |
-| 2 · Gênero, classificação corporal com "falsa magra", onde mudou com emoji | ✅ Telas 2, 3 e 10 |
+| 2 · Gênero, classificação corporal com "falsa magra", onde mudou com emoji | ✅ Telas 2, 3 e 11 |
 | 3 · Prova social intermediária curta com botão | ✅ Telas 7 e 11 — gente e número |
 | 4 · Captura de nome no início | ✅ Tela 6 |
-| 5 · Bloco da canetinha: usa/parou · qual · quanto já perdeu | ✅ Telas 5, 8 e 9 |
+| 5 · Bloco da canetinha: usa/parou · qual · quanto já perdeu | ✅ Telas 5, 8 e 10 |
+| 5c · Flacidez e perda de massa muscular · sim ou não | ✅ Tela 9 |
 | 5b · Quanto ainda quer eliminar | ✅ Tela 4 — subiu para a qualificação |
-| 6 · Quebra de crença + nome do mecanismo | ✅ Tela 12 |
-| 7 · 7 dores alternando seca e com fato | ✅ Telas 13–19 |
-| 8 · Depoimento no meio com foto, nome, idade e citação | ✅ Tela 20 |
-| 9 · Desejo em multi-seleção + future pacing com prova social | ✅ Telas 21–22 |
-| 10 · Ao menos 2 micro-compromissos, todas as respostas afirmativas | ✅ Telas 23–24 |
-| 11 · Peso, altura, peso desejado + meta calculada e estendida | ✅ Telas 25–28 |
-| 12 · Comprometimento + resultado que quer ver primeiro | ✅ Telas 29–30 |
-| 13 · Loading com nome e 4 sub-etapas com ícone e barra | ✅ Tela 31 |
-| 14 · Resultado: índice, 3–4 alertas, ponte, 5–6 benefícios, depoimento, botão | ✅ Tela 32 |
+| 6 · Quebra de crença + nome do mecanismo | ✅ Tela 13 |
+| 7 · 7 dores alternando seca e com fato | ✅ Telas 14–20 |
+| 8 · Depoimento no meio com foto, nome, idade e citação | ✅ Tela 21 |
+| 9 · Desejo em multi-seleção + future pacing com prova social | ✅ Telas 22–23 |
+| 10 · Ao menos 2 micro-compromissos, todas as respostas afirmativas | ✅ Telas 24–25 |
+| 11 · Peso, altura, peso desejado + meta calculada e estendida | ✅ Telas 26–29 |
+| 12 · Comprometimento + resultado que quer ver primeiro | ✅ Telas 30–31 |
+| 13 · Loading com nome e 4 sub-etapas com ícone e barra | ✅ Tela 32 |
+| 14 · Resultado: índice, 3–4 alertas, ponte, 5–6 benefícios, depoimento, botão | ✅ Tela 33 |
 | Ordem das etapas preservada | ✅ |
 | Para no botão, sem entrar em oferta | ✅ |
 | Emoji em cada opção | ✅ |

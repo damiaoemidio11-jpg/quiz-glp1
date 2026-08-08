@@ -195,11 +195,18 @@ export function montarAlertas(respostas: Respostas): Alerta[] {
     ? sinais.map((s) => s.split("—")[0].trim().toLowerCase())
     : regioes.map((r) => r.split("—")[0].trim().toLowerCase());
 
+  // A tela 9 é o sim ou não. Quando ela admitiu ali mas não detalhou nada na
+  // tela 14, o alerta usa a admissão dela — é mais forte do que o texto padrão,
+  // porque continua sendo uma coisa que ela mesma disse.
+  const admitiuFlacidez = texto(respostas.flacidez).startsWith("Sim");
+
   alertas.push({
     titulo: "Sinais de perda de massa muscular",
     texto: provas3.length
       ? `Você marcou ${listar(provas3)}. Isso raramente é perda de gordura — é músculo indo embora junto. E músculo é o que segura o seu gasto de energia lá em cima.`
-      : "Perder peso não é a mesma coisa que perder gordura. Com pouca proteína e sem estímulo de força, boa parte do que a balança mostra vem do músculo — e é ele que segura o seu gasto de energia.",
+      : admitiuFlacidez
+        ? "Você mesma percebeu a flacidez. Isso raramente é perda de gordura — é músculo indo embora junto, e é ele que segura o seu gasto de energia lá em cima."
+        : "Perder peso não é a mesma coisa que perder gordura. Com pouca proteína e sem estímulo de força, boa parte do que a balança mostra vem do músculo — e é ele que segura o seu gasto de energia.",
   });
 
   /* --- 4 · Sono, só se realmente estiver ruim -------------------------- */
