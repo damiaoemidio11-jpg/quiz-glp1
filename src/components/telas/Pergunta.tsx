@@ -52,6 +52,23 @@ export function Pergunta({
 
   return (
     <>
+      {/* O dado vem ANTES da pergunta: ela lê a estatística, e só então é
+          chamada a se posicionar diante dela. Invertendo, a pergunta chega
+          sem contexto e a resposta vira chute. */}
+      {tela.tipo === "escolha-unica" && tela.chamada && (
+        <div className="mb-5 rounded-cartao bg-suave p-5 text-center">
+          <p className="text-4xl" aria-hidden="true">
+            {tela.chamada.emoji}
+          </p>
+          <p className="mt-2 text-lg font-black leading-snug">
+            {tela.chamada.titulo}
+          </p>
+          <p className="mt-2 text-sm font-medium leading-relaxed text-tinta-suave">
+            {tela.chamada.texto}
+          </p>
+        </div>
+      )}
+
       <h1 className="mb-2 text-2xl font-black leading-tight tracking-tight">
         {/* O trecho entre ** vira âmbar sublinhado. Serve para a palavra que
             muda o sentido da pergunta — "PRETENDE" eliminar, e não "já

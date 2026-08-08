@@ -4,7 +4,7 @@
 > nenhuma removida. Texto 100% escrito do zero. **Termina no botão da tela de resultado** — sem preço,
 > sem oferta.
 
-**Total: 33 telas · 25 perguntas · ~2 minutos**
+**Total: 33 telas · 26 perguntas · ~2 minutos**
 
 ---
 
@@ -30,8 +30,8 @@ Justificativa completa e as alternativas B e C estão em `01-oferta.md`.
 | 2 · Qualificação | 2–5 | Gênero, corpo, quanto pretende eliminar, usa ou parou |
 | 4 · Nome | 6 | Personaliza tudo daqui em diante |
 | 3a · Prova social · gente | 7 | Três depoimentos, logo depois de ela dar o nome |
-| 5 · Segmentação da caneta | 8–11 | **O bloco central deste ângulo** |
-| 3b · Prova social · número | 12 | Quebra de ritmo, logo antes da virada |
+| 5 · Segmentação da caneta | 8, 9, 11, 12 | **O bloco central deste ângulo** |
+| 3b · Prova social · número | 10 | A estatística, agora como pergunta |
 | 6 · Quebra de crença | 13 | Tira a culpa e nomeia o mecanismo |
 | 7 · Dor específica | 14–20 | Alterna pergunta seca e pergunta com fato |
 | 8 · Depoimento | 21 | Pausa emocional |
@@ -43,14 +43,14 @@ Justificativa completa e as alternativas B e C estão em `01-oferta.md`.
 | 14 · Resultado | 33 | Índice, alertas, ponte e botão |
 
 **As duas provas sociais são de tipos diferentes, e é por isso que podem conviver:** a da tela 7 é
-**gente** (três depoimentos), a da tela 12 é **número** (uma estatística). Cinco telas de distância e
-formatos que não se parecem — ninguém tem a sensação de já ter visto aquilo.
+**gente** (três depoimentos, e ela só lê), a da tela 10 é **número** (uma estatística, e ela responde).
+Três telas de distância, mas formatos que não se parecem em nada.
 
 **As duas telas de massa muscular também não se repetem:** a tela 9 pergunta **se** ela percebeu
 (crença), a tela 14 pergunta **quais** sinais ela viu (evidência). A primeira planta a ameaça, a
 segunda colhe as palavras que voltam citadas no alerta do resultado.
 
-**Convenções:** `{nome}` = nome digitado na tela 6 · `{caneta}` = princípio ativo da tela 10 ·
+**Convenções:** `{nome}` = nome digitado na tela 6 · `{caneta}` = princípio ativo da tela 11 ·
 `{meta}` = peso calculado na tela 29.
 
 ---
@@ -287,7 +287,7 @@ prova social inteira parecer menor do que é. O mapa está em `src/content/depoi
 *A pergunta virou frase inteira. Antes era "**E** quantos você já eliminou...", encostada na pergunta
 do quanto ela quer — que agora é a tela 4. Sem o par ao lado, o "E" abria do nada.*
 
-**O `{nome}` fica aqui**, e não na tela 10: esta é a primeira **pergunta** depois de ela dar o nome — a
+**O `{nome}` fica aqui**, e não na tela 11: esta é a primeira **pergunta** depois de ela dar o nome — a
 tela 7 no meio é prova social, não pergunta.
 
 ## Tela 9 · Flacidez e massa muscular · **emoji na frente do círculo**
@@ -328,7 +328,47 @@ Se ainda assim quiser imagem, o que funcionaria é um **diagrama**, não uma fot
 peso, um com mais músculo e outro com menos, mostrando que a balança não distingue os dois. Mande o
 arquivo e eu ligo — o campo de imagem por opção já existe, é o mesmo da tela 3.
 
-## Tela 10 · Qual princípio ativo
+---
+
+# ETAPA 3 — Prova social intermediária
+
+## Tela 10 · Estatística de identificação · **agora é pergunta**
+
+> `📊`
+> ### 8 em cada 10 mulheres que usam canetinha relatam que o resultado desacelerou a partir do
+> ### terceiro mês. **[DADO A VALIDAR]**
+> E quase nenhuma foi avisada de que isso ia acontecer.
+>
+> ## Você já sabia disso?
+>
+> | | | |
+> | --- | --- | --- |
+> | ○ | Não fazia ideia | 😮 |
+> | ○ | Já desconfiava | 😔 |
+
+**Deixou de ser tela de respiro e virou pergunta**, por decisão do dono em 07/08/2026. Antes ela lia o
+dado e clicava em "Continuar" — leitura passiva, que o dedo atravessa sem registrar. Agora ela precisa
+se posicionar, e **quem se posiciona continua respondendo.**
+
+***As duas respostas concedem o problema***, como na tela 5 e na 9: ou ela **não sabia** — e acabou de
+descobrir — ou **já desconfiava** — e acabou de ter a desconfiança confirmada. Não existe "isso não
+acontece".
+
+**O dado vem ANTES da pergunta,** num bloco destacado. Invertendo, a pergunta chega sem contexto e a
+resposta vira chute.
+
+**Layout diferente do da tela 9,** que também tem duas opções e vem logo antes: lá o emoji fica na
+frente do círculo, aqui vai para a direita. Duas telas seguidas com a mesma forma dão a sensação de
+que o quiz travou e repetiu.
+
+*Continua no melhor lugar possível em relação à quebra de crença: planta exatamente a dúvida — "por
+que desacelerou, e por que ninguém me avisou?" — que a tela 13 vai explicar.*
+
+---
+
+# ETAPA 5 — Segmentação pela canetinha *(continuação)*
+
+## Tela 11 · Qual princípio ativo
 
 > ## Qual você usa ou usou?
 >
@@ -343,7 +383,7 @@ Sem ela, a pessoa trava e abandona o quiz. É a alternativa que mais salva concl
 **Esta ficou seca de propósito.** Duas telas seguidas começando com o nome dela soam como vendedor que
 decorou o nome e repete em toda frase — o efeito se gasta e vira o contrário do que queríamos.
 
-## Tela 11 · Onde o corpo mudou mais · multi-seleção
+## Tela 12 · Onde o corpo mudou mais · multi-seleção
 
 > ## Onde você mais sente que o seu corpo mudou?
 > *Pode marcar mais de uma*
@@ -363,23 +403,6 @@ qualquer um deles acende o alerta de massa magra na tela 33.*
 *Desceu da qualificação para cá quando a tela do status subiu. Ganhou com a mudança: agora ela já
 disse que usa ou usou caneta, então "onde o seu corpo mudou" é lido como consequência do remédio, e
 não como uma pergunta genérica sobre o corpo dela.*
-
----
-
-# ETAPA 3 — Prova social intermediária
-
-## Tela 12 · Estatística de identificação
-
-> ### 8 em cada 10 mulheres que usam canetinha relatam que o resultado desacelerou a partir do
-> ### terceiro mês. **[DADO A VALIDAR]**
->
-> E quase nenhuma foi avisada de que isso ia acontecer.
->
-> **[ Continuar ]**
-
-*Tela curta, sem pergunta. Desceu para logo antes da quebra de crença, e ficou no melhor lugar
-possível: ela planta exatamente a dúvida — "por que desacelerou, e por que ninguém me avisou?" — que
-a tela 13 vai explicar. Cabe inteira na tela do celular, sem rolagem.*
 
 ---
 
@@ -897,10 +920,10 @@ forte que existe — proteger o que já conquistou.*
 | Etapa exigida | Status |
 | --- | --- |
 | 1 · Abertura com headline, selo, prova social, tempo e faixa etária na mesma tela | ✅ Tela 1 |
-| 2 · Gênero, classificação corporal com "falsa magra", onde mudou com emoji | ✅ Telas 2, 3 e 11 |
-| 3 · Prova social intermediária curta com botão | ✅ Telas 7 e 11 — gente e número |
+| 2 · Gênero, classificação corporal com "falsa magra", onde mudou com emoji | ✅ Telas 2, 3 e 12 |
+| 3 · Prova social intermediária curta com botão | ✅ Telas 7 e 10 — gente e número |
 | 4 · Captura de nome no início | ✅ Tela 6 |
-| 5 · Bloco da canetinha: usa/parou · qual · quanto já perdeu | ✅ Telas 5, 8 e 10 |
+| 5 · Bloco da canetinha: usa/parou · qual · quanto já perdeu | ✅ Telas 5, 8 e 11 |
 | 5c · Flacidez e perda de massa muscular · sim ou não | ✅ Tela 9 |
 | 5b · Quanto ainda quer eliminar | ✅ Tela 4 — subiu para a qualificação |
 | 6 · Quebra de crença + nome do mecanismo | ✅ Tela 13 |

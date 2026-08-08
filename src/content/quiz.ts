@@ -35,6 +35,11 @@ export type Tela =
       /** Emoji grande logo abaixo do título. Só onde ele acrescenta alguma coisa. */
       emojiTitulo?: string;
       /**
+       * Bloco em destaque ACIMA da pergunta. Para o dado que a pergunta comenta:
+       * ela lê a estatística primeiro e só então é chamada a se posicionar.
+       */
+      chamada?: { emoji: string; titulo: string; texto: string };
+      /**
        * "imagem" mostra as opções como cartões com foto, em duas colunas.
        * "emoji-direita" empilha, com círculo de seleção à esquerda e o emoji
        * grande na ponta direita — para poucas opções com frase longa.
@@ -51,12 +56,6 @@ export type Tela =
       fato?: string;
       /** Emoji grande logo abaixo do título. Só onde ele acrescenta alguma coisa. */
       emojiTitulo?: string;
-    })
-  | (Base & {
-      tipo: "prova-social";
-      titulo: string;
-      texto: string;
-      botao: string;
     })
   | (Base & {
       tipo: "prova-depoimentos";
@@ -229,7 +228,37 @@ export const TELAS: Tela[] = [
       "A caneta não escolhe de onde tira o peso. Sem proteína suficiente e sem estímulo de força, boa parte do que a balança mostra sai do músculo — e é o músculo que segura o seu gasto de energia lá em cima.",
   },
   {
-    // Tela 10. Ficou seca: duas telas seguidas começando com o nome dela soa
+    /**
+     * Tela 10. A estatística deixou de ser tela de respiro e virou pergunta.
+     *
+     * Antes ela lia o dado e clicava em "Continuar" — leitura passiva, que o
+     * dedo atravessa sem registrar. Agora ela precisa se posicionar, e quem se
+     * posiciona continua respondendo.
+     *
+     * As duas respostas concedem o problema, como na tela 5 e na 9: ou ela não
+     * sabia (e acabou de descobrir), ou já desconfiava (e acabou de ter a
+     * desconfiança confirmada). Não existe "isso não acontece".
+     *
+     * Layout diferente do da tela 9, que também tem duas opções e vem logo
+     * antes: lá o emoji fica na frente do círculo, aqui vai para a direita.
+     */
+    id: "sabia_disso",
+    tipo: "escolha-unica",
+    layout: "emoji-direita",
+    chamada: {
+      emoji: "📊",
+      titulo:
+        "8 em cada 10 mulheres que usam canetinha relatam que o resultado desacelerou a partir do terceiro mês.",
+      texto: "E quase nenhuma foi avisada de que isso ia acontecer.",
+    },
+    pergunta: "Você já sabia disso?",
+    opcoes: [
+      { emoji: "😮", rotulo: "Não fazia ideia" },
+      { emoji: "😔", rotulo: "Já desconfiava" },
+    ],
+  },
+  {
+    // Tela 11. Ficou seca: duas telas seguidas começando com o nome dela soa
     // como vendedor que decorou o nome e repete em toda frase.
     id: "qual_caneta",
     tipo: "escolha-unica",
@@ -255,19 +284,6 @@ export const TELAS: Tela[] = [
       { emoji: "🦶", rotulo: "Pernas inchadas" },
       { emoji: "🙅‍♀️", rotulo: "Nenhum lugar específico, é o corpo todo" },
     ],
-  },
-
-  /* --- ETAPA 3 · Prova social intermediária ------------------------------ */
-  {
-    // Tela 10. Desceu para cá e ficou melhor: "o resultado desacelera a partir
-    // do terceiro mês, e quase ninguém foi avisada" é exatamente a dúvida que a
-    // quebra de crença da tela seguinte vai explicar.
-    id: "prova_social_1",
-    tipo: "prova-social",
-    titulo:
-      "8 em cada 10 mulheres que usam canetinha relatam que o resultado desacelerou a partir do terceiro mês.",
-    texto: "E quase nenhuma foi avisada de que isso ia acontecer.",
-    botao: "Continuar",
   },
 
   /* --- ETAPA 6 · Quebra de crença ---------------------------------------- */

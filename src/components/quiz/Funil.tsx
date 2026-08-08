@@ -9,7 +9,6 @@ import { Deslizante } from "@/components/telas/Deslizante";
 import { Meta } from "@/components/telas/Meta";
 import { Pergunta } from "@/components/telas/Pergunta";
 import { ProvaDepoimentos } from "@/components/telas/ProvaDepoimentos";
-import { ProvaSocial } from "@/components/telas/ProvaSocial";
 import { QuebraCrenca } from "@/components/telas/QuebraCrenca";
 import { Resultado } from "@/components/telas/Resultado";
 import { TelaDepoimento } from "@/components/telas/TelaDepoimento";
@@ -115,10 +114,6 @@ export function Funil() {
             valorInicial={respostas[tela.id] as string | string[] | undefined}
             onResponder={(valor) => responder(tela.id, valor)}
           />
-        )}
-
-        {tela.tipo === "prova-social" && (
-          <ProvaSocial tela={tela} onContinuar={avancar} />
         )}
 
         {tela.tipo === "prova-depoimentos" && (
