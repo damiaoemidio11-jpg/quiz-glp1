@@ -57,7 +57,7 @@ export function CartaoDepoimento({
             {depoimento.nome}, {depoimento.idade} anos
           </p>
           <p className="text-xs font-medium text-tinta-suave">
-            {depoimento.contexto}
+            {depoimento.cidade}, {depoimento.estado} · {depoimento.contexto}
             {compacto && ` · ${depoimento.resultado}`}
           </p>
         </figcaption>

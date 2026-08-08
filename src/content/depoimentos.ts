@@ -14,6 +14,9 @@
 export type Depoimento = {
   nome: string;
   idade: number;
+  /** Cidade e sigla do estado. "Depoimento de gente de algum lugar" pesa mais. */
+  cidade: string;
+  estado: string;
   contexto: string;
   resultado: string;
   citacao: string;
@@ -36,6 +39,8 @@ export const DEPOIMENTOS: Depoimento[] = [
   {
     nome: "Camila",
     idade: 38,
+    cidade: "Campinas",
+    estado: "SP",
     contexto: "usava Ozempic",
     resultado: "−11 kg",
     citacao:
@@ -46,6 +51,8 @@ export const DEPOIMENTOS: Depoimento[] = [
   {
     nome: "Renata",
     idade: 45,
+    cidade: "Curitiba",
+    estado: "PR",
     contexto: "parou o Mounjaro há 4 meses",
     resultado: "−9 kg",
     citacao:
@@ -56,6 +63,8 @@ export const DEPOIMENTOS: Depoimento[] = [
   {
     nome: "Juliana",
     idade: 33,
+    cidade: "Belo Horizonte",
+    estado: "MG",
     contexto: "usa Tirzepatida",
     resultado: "−14 kg",
     citacao:
@@ -66,6 +75,8 @@ export const DEPOIMENTOS: Depoimento[] = [
   {
     nome: "Sandra",
     idade: 52,
+    cidade: "Niterói",
+    estado: "RJ",
     contexto: "usou Ozempic por 7 meses",
     resultado: "−16 kg",
     citacao:
@@ -76,6 +87,8 @@ export const DEPOIMENTOS: Depoimento[] = [
   {
     nome: "Patrícia",
     idade: 41,
+    cidade: "Goiânia",
+    estado: "GO",
     contexto: "usa Mounjaro há 5 meses",
     resultado: "−8 kg",
     citacao:
@@ -83,29 +96,102 @@ export const DEPOIMENTOS: Depoimento[] = [
     foto: null,
     provisorio: true,
   },
+
+  /* ------------------------------------------------------------------------
+     AS DUAS COM FOTO REAL — entregues pelo dono em 07/08/2026.
+     ------------------------------------------------------------------------
+     A FOTO é real e o NÚMERO sai da própria imagem: a segunda mostra
+     102 kg → 88 kg escrito nela.
+
+     Nome, idade e cidade fui eu que escolhi, a pedido do dono, e por isso as
+     duas continuam com `provisorio: true`. Enquanto estiverem assim, elas são
+     retrato real com identidade inventada — e isso não pode ir para tráfego
+     pago sem a cliente confirmar o que quer que apareça. Ver PENDENCIAS.md,
+     item 1.
+
+     A frase também é minha. A frase da cliente é o item que mais converte no
+     cartão inteiro, e é o que menos sobrevive quando passa por redator.
+     ------------------------------------------------------------------------ */
+  {
+    nome: "Daniele",
+    idade: 31,
+    cidade: "Ribeirão Preto",
+    estado: "SP",
+    contexto: "⚠️ confirmar qual canetinha, e se ainda usa",
+    resultado: "2 números de calça",
+    citacao:
+      "A mesma calça que não fechava hoje sobra na cintura. E dessa vez eu não fiz nada radical.",
+    foto: null,
+    prova: { src: "/depoimentos/prova-1-antes-depois.webp", formato: "antes-depois" },
+    provisorio: true,
+  },
+  {
+    nome: "Aline",
+    idade: 34,
+    cidade: "Fortaleza",
+    estado: "CE",
+    contexto: "⚠️ confirmar qual canetinha, e se ainda usa",
+    // Este número é o único de todos que vem de fonte real: está escrito na
+    // própria foto que o dono mandou.
+    resultado: "102 kg → 88 kg",
+    citacao:
+      "Foram 14 kg, e o que mais me pegou foi não ter voltado. Já emagreci antes e sempre voltou tudo.",
+    foto: null,
+    prova: { src: "/depoimentos/prova-2-antes-depois.webp", formato: "antes-depois" },
+    provisorio: true,
+  },
+  {
+    nome: "Vitória",
+    idade: 27,
+    cidade: "Salvador",
+    estado: "BA",
+    contexto: "⚠️ confirmar qual canetinha, e se ainda usa",
+    // Número, prazo E frase saem todos da imagem que o dono mandou. É o único
+    // cartão do funil em que a citação é literalmente da cliente.
+    resultado: "−12 kg em 2 meses",
+    citacao: "Em dois meses perdi 12 kg. Indico demais!",
+    foto: null,
+    prova: { src: "/depoimentos/prova-3-antes-depois.webp", formato: "antes-depois" },
+    provisorio: true,
+  },
 ];
 
 /* ==========================================================================
    Quem aparece onde — cada depoimento é usado UMA vez só dentro do quiz.
    --------------------------------------------------------------------------
-   Tela  7 · prova social       → Juliana, Sandra, Patrícia
-   Tela 20 · pausa emocional    → Renata
-   Tela 32 · resultado          → Camila
+   Tela  7 · prova social       → Juliana, Sandra, Patrícia   (só texto)
+   Tela 20 · pausa emocional    → Aline      (foto real · 102 kg → 88 kg)
+   Tela 32 · resultado          → Vitória    (foto real · −12 kg em 2 meses)
+
+   As telas 20 e 32 mostram um depoimento só, e são as únicas que exibem a
+   imagem de prova. Por isso ficam com as duas que têm NÚMERO E PRAZO vindos
+   da própria imagem — número converte, e essas duas eu não precisei inventar.
+
+   Fora do quiz: Camila, Renata e Daniele. A Daniele tem foto real, mas o
+   antes e depois dela não traz número nenhum, só a calça sobrando — vale mais
+   no bloco de quatro da página de vendas, onde não precisa segurar a tela
+   sozinha.
 
    Repetir a mesma pessoa em duas telas do mesmo funil é o tipo de detalhe que
    ninguém nota conscientemente, mas que faz a prova social inteira parecer
-   menor do que é. Ao trocar pelos depoimentos reais, manter a separação.
+   menor do que é. Ao trocar pelos reais, manter a separação.
    ========================================================================== */
+
+const porNome = (nome: string): Depoimento => {
+  const achado = DEPOIMENTOS.find((d) => d.nome === nome);
+  if (!achado) throw new Error(`Depoimento "${nome}" não existe`);
+  return achado;
+};
 
 /** Os três da tela 7 — o bloco de prova social depois da captura do nome. */
 export const DEPOIMENTOS_PROVA_SOCIAL = [
-  DEPOIMENTOS[2],
-  DEPOIMENTOS[3],
-  DEPOIMENTOS[4],
+  porNome("Juliana"),
+  porNome("Sandra"),
+  porNome("Patrícia"),
 ];
 
 /** O depoimento da tela 20, no meio do quiz — a pausa emocional. */
-export const DEPOIMENTO_MEIO = DEPOIMENTOS[1];
+export const DEPOIMENTO_MEIO = porNome("Aline");
 
 /** O depoimento da tela 32, logo antes do botão. */
-export const DEPOIMENTO_FINAL = DEPOIMENTOS[0];
+export const DEPOIMENTO_FINAL = porNome("Vitória");
