@@ -47,7 +47,7 @@ Justificativa completa e as alternativas B e C estão em `01-oferta.md`.
 Três telas de distância, mas formatos que não se parecem em nada.
 
 **As duas telas de massa muscular também não se repetem:** a tela 9 pergunta **se** ela percebeu
-(crença), a tela 14 pergunta **quais** sinais ela viu (evidência). A primeira planta a ameaça, a
+(crença), a tela 17 pergunta **quais** sinais ela viu (evidência). A primeira planta a ameaça, a
 segunda colhe as palavras que voltam citadas no alerta do resultado.
 
 **Convenções:** `{nome}` = nome digitado na tela 6 · `{caneta}` = princípio ativo da tela 11 ·
@@ -308,14 +308,14 @@ tela 7 no meio é prova social, não pergunta.
 que acontece" — não há saída pelo "isso não é comigo". É esse o trabalho da tela: plantar a ameaça
 antes da quebra de crença, e não coletar dado.
 
-**Não repete a tela 14, e a diferença é proposital:** aqui é **crença** (você sabe que isso acontece),
-lá é **evidência** (quais desses sinais você já viu em você). A primeira prepara a segunda, e a tela 14
+**Não repete a tela 17, e a diferença é proposital:** aqui é **crença** (você sabe que isso acontece),
+lá é **evidência** (quais desses sinais você já viu em você). A primeira prepara a segunda, e a tela 17
 foi reescrita para "Quais desses sinais você já viu no seu corpo?", que não dá para confundir com esta.
 
 **Layout:** emoji na frente do círculo de seleção. Em pergunta de sim ou não o emoji já responde
 sozinho — o polegar para cima e para baixo dizem a resposta antes de a frase ser lida.
 
-**Se ela responder "sim" e não marcar nada na tela 14**, o alerta de massa muscular do resultado usa a
+**Se ela responder "sim" e não marcar nada na tela 17**, o alerta de massa muscular do resultado usa a
 admissão dela: *"você mesma percebeu a flacidez"*. Continua sendo uma coisa que ela disse, e isso pesa
 mais do que o texto genérico.
 
@@ -454,7 +454,65 @@ palavra é sua.*
 > opções → seca → fato, e assim por diante. A pergunta seca mantém o ritmo; a com fato educa e prepara
 > o alerta que vai aparecer no resultado.
 
-## Tela 14 · Sinais de perda de massa muscular — *seca*
+## Tela 14 · Metabolismo antes da caneta — *com fato* · **emoji na frente do círculo**
+
+> ## Como era o seu metabolismo antes da canetinha?
+>
+> | | | |
+> | --- | --- | --- |
+> | 🐢 | ○ | **Lento** — difícil para perder e fácil para ganhar peso |
+> | 🔥 | ○ | **Acelerado** — fácil de perder e difícil para ganhar peso |
+>
+> ---
+> 💡 **Quem já vinha de metabolismo lento perde proporcionalmente mais massa magra durante o uso** — e é
+> justamente quem mais precisa de proteção. **[DADO A VALIDAR]**
+
+**Abriu a etapa e ficou com duas alternativas**, por decisão do dono em 07/08/2026.
+
+**O que se perdeu:** as antigas "Normal" e "Nunca soube dizer". Quem nunca pensou no assunto agora
+precisa escolher um lado, e isso é uma perda real — a alternativa de fuga é o que salva conclusão em
+pergunta que exige memória. **Em troca**, some a saída neutra: os dois caminhos levam a uma leitura
+útil no resultado, e "lento" ainda soma 5 na Dívida.
+
+## Tela 15 · Exercício — *seca*
+
+> ## Com que frequência você se exercita?
+>
+> - 🛋️ Não faço nada no momento
+> - 🚶‍♀️ 1 a 2 vezes por semana
+> - 🏃‍♀️ 3 a 4 vezes por semana
+> - 🏋️‍♀️ 5 vezes ou mais
+
+## Tela 16 · Efeitos colaterais — *com fato* · multi-seleção
+
+> ## O que você tem sentido desde que começou?
+> *Pode marcar mais de uma*
+>
+> - 🤢 Enjoo
+> - 🚽 Intestino desregulado — preso ou solto demais
+> - 😴 Cansaço e fadiga
+> - 🍽️ Comida que fica parada no estômago
+> - ✅ Nenhum desses
+>
+> ---
+> 💡 **Nada disso é sinal de que a caneta está errada.** É o estômago esvaziando mais devagar — e é por
+> isso que **o que** você come nas poucas vezes que come muda tanto como você passa o dia.
+
+*É a tela do "como é que eles sabem disso?". Todos os itens são efeitos documentados em bula e em estudo
+clínico — nada inventado, porque o público convive com isso e identifica exagero na hora.*
+
+**De 10 alternativas para 5**, por decisão do dono em 07/08/2026. As quatro que sobraram são as mais
+relatadas **e** as que o protocolo resolve com comida, que é exatamente o que a oferta promete.
+
+**Saíram** vômito, azia, dor de cabeça, tontura e aversão a comida: menos frequentes, e três delas são
+caso de procurar médico, não de mudar cardápio — prometer resolver isso com cardápio seria promessa
+que não se cumpre.
+
+**Ganhou um fato educativo** para não deixar três telas secas seguidas. Ele também faz um trabalho que
+faltava: tira a ideia de que o efeito colateral é culpa da dose, e joga a explicação para a comida —
+que é onde o produto atua.
+
+## Tela 17 · Sinais de perda de massa muscular — *seca*
 
 > ## Quais desses sinais você já viu no seu corpo?
 >
@@ -464,7 +522,7 @@ palavra é sua.*
 > - 😟 Ouvi que estou com a cara abatida
 > - ✅ Não notei nada disso
 
-## Tela 15 · Apetite — *com fato*
+## Tela 18 · Apetite — *com fato*
 
 > ## Como está a sua fome hoje?
 >
@@ -476,47 +534,6 @@ palavra é sua.*
 > ---
 > 💡 **Comer muito pouco por muito tempo faz o corpo buscar energia no músculo.** E é o músculo que
 > mantém o seu gasto de energia lá em cima — perder ele é o que trava o resultado mais para a frente.
-
-## Tela 16 · Efeitos colaterais — *seca* · multi-seleção
-
-> ## O que você tem sentido desde que começou?
-> *Pode marcar mais de uma*
->
-> - 🤢 Enjoo
-> - 🚽 Intestino desregulado — preso ou solto demais
-> - 😴 Cansaço e fadiga
-> - 🍽️ Comida que fica parada no estômago
-> - 🤮 Vômito
-> - 🔥 Azia ou queimação
-> - 🤕 Dor de cabeça
-> - 💫 Tontura ou fraqueza
-> - 😐 Aversão a comidas que eu amava
-> - ✅ Nenhum desses
-
-*É a tela do "como é que eles sabem disso?". Todos os itens são efeitos documentados em bula e em estudo
-clínico — nada inventado, porque o público convive com isso e identifica exagero na hora.*
-
-## Tela 17 · Metabolismo antes da caneta — *com fato*
-
-> ## Antes da canetinha, como era o seu metabolismo?
->
-> - 🐢 Lento — eu engordava só de olhar para a comida
-> - ⚖️ Normal
-> - 🐇 Acelerado — eu comia de tudo e não engordava
-> - 🤔 Nunca soube dizer
->
-> ---
-> 💡 **Quem já vinha de metabolismo lento perde proporcionalmente mais massa magra durante o uso** — e é
-> justamente quem mais precisa de proteção. **[DADO A VALIDAR]**
-
-## Tela 18 · Exercício — *seca*
-
-> ## Com que frequência você se exercita?
->
-> - 🛋️ Não faço nada no momento
-> - 🚶‍♀️ 1 a 2 vezes por semana
-> - 🏃‍♀️ 3 a 4 vezes por semana
-> - 🏋️‍♀️ 5 vezes ou mais
 
 ## Tela 19 · Tempo sentada — *com fato* (exigido pelo mapeamento)
 
@@ -803,16 +820,16 @@ leva de 0,8 s a 1,2 s — total entre 4 e 5 segundos. Rápido demais parece fals
 
 | Resposta | Pontos |
 | --- | --- |
-| Nenhum exercício (T18) | +12 |
-| 1 a 2× por semana (T18) | +6 |
-| "Quase não sinto fome" (T15) | +10 |
-| Come pouquíssimo e já enche (T15) | +6 |
-| Cada sinal muscular marcado (T14) | +5 *(máximo 20)* |
+| Nenhum exercício (T15) | +12 |
+| 1 a 2× por semana (T15) | +6 |
+| "Quase não sinto fome" (T18) | +10 |
+| Come pouquíssimo e já enche (T18) | +6 |
+| Cada sinal muscular marcado (T17) | +5 *(máximo 20)* |
 | Mais de 9 h sentada (T19) | +8 |
 | De 6 a 9 h sentada (T19) | +4 |
 | Menos de 5 h de sono (T20) | +8 |
 | De 5 a 6 h de sono (T20) | +4 |
-| Metabolismo lento antes (T17) | +5 |
+| Metabolismo lento antes (T14) | +5 |
 | "Já parei, meu foco é manter" (T5) | +8 |
 | 3 ou mais efeitos colaterais (T16) | +5 |
 | Já eliminou 5 kg ou mais (T8) | +6 |
@@ -854,9 +871,9 @@ forte que existe — proteger o que já conquistou.*
 
 | Alerta | Dispara quando |
 | --- | --- |
-| 1 · Baixo aproveitamento | Exercício baixo (T18) **ou** apetite muito baixo (T15) **ou** muitas horas sentada (T19) |
+| 1 · Baixo aproveitamento | Exercício baixo (T15) **ou** apetite muito baixo (T18) **ou** muitas horas sentada (T19) |
 | 2 · Risco de reengordar | "Já parei, meu foco é manter" (T5) **ou** já eliminou 5 kg ou mais (T8) |
-| 3 · Perda de massa muscular | Qualquer sinal na T14 **ou** braços/rosto/costas na T11 |
+| 3 · Perda de massa muscular | Qualquer sinal na T17 **ou** braços/rosto/costas na T12 |
 | 4 · Sono *(só se sobrar espaço)* | Menos de 6 horas na T20 |
 
 *Cada alerta cita **literalmente** o que ela marcou. É isso que faz parecer análise, e não texto pronto.*

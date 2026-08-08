@@ -291,6 +291,68 @@ export const TELAS: Tela[] = [
 
   /* --- ETAPA 7 · Dor específica (alterna seca / com fato) ---------------- */
   {
+    /**
+     * Tela 14. Subiu para abrir a etapa, a pedido do dono, e ficou com duas
+     * alternativas: lento ou acelerado.
+     *
+     * As antigas "Normal" e "Nunca soube dizer" saíram. É uma perda real —
+     * quem nunca pensou no assunto agora precisa escolher um lado. Em troca, a
+     * tela deixa de ter saída neutra: os dois caminhos levam a uma leitura
+     * útil, e "lento" ainda soma na Dívida.
+     */
+    id: "metabolismo",
+    tipo: "escolha-unica",
+    layout: "emoji-circulo",
+    pergunta: "Como era o seu metabolismo antes da canetinha?",
+    opcoes: [
+      {
+        emoji: "🐢",
+        rotulo: "Lento — difícil para perder e fácil para ganhar peso",
+        divida: 5,
+      },
+      {
+        emoji: "🔥",
+        rotulo: "Acelerado — fácil de perder e difícil para ganhar peso",
+      },
+    ],
+    fato:
+      "Quem já vinha de metabolismo lento perde proporcionalmente mais massa magra durante o uso — e é justamente quem mais precisa de proteção.",
+  },
+  {
+    // Tela 15. Subiu junto com a do metabolismo, a pedido do dono.
+    id: "exercicio",
+    tipo: "escolha-unica",
+    pergunta: "Com que frequência você se exercita?",
+    opcoes: [
+      { emoji: "🛋️", rotulo: "Não faço nada no momento", divida: 12 },
+      { emoji: "🚶‍♀️", rotulo: "1 a 2 vezes por semana", divida: 6 },
+      { emoji: "🏃‍♀️", rotulo: "3 a 4 vezes por semana" },
+      { emoji: "🏋️‍♀️", rotulo: "5 vezes ou mais" },
+    ],
+  },
+  {
+    /**
+     * Tela 16. Ficou no lugar, e foi de 10 alternativas para 5.
+     *
+     * As quatro que sobraram são as mais relatadas E as que o protocolo
+     * resolve com comida — que é o que a oferta promete. Saíram vômito, azia,
+     * dor de cabeça, tontura e aversão a comida: menos frequentes, e três
+     * delas são caso de procurar médico, não de mudar cardápio.
+     */
+    id: "efeitos",
+    tipo: "multi-escolha",
+    pergunta: "O que você tem sentido desde que começou?",
+    opcoes: [
+      { emoji: "🤢", rotulo: "Enjoo" },
+      { emoji: "🚽", rotulo: "Intestino desregulado — preso ou solto demais" },
+      { emoji: "😴", rotulo: "Cansaço e fadiga" },
+      { emoji: "🍽️", rotulo: "Comida que fica parada no estômago" },
+      { emoji: "✅", rotulo: "Nenhum desses" },
+    ],
+    fato:
+      "Nada disso é sinal de que a caneta está errada. É o estômago esvaziando mais devagar — e é por isso que o QUE você come nas poucas vezes que come muda tanto como você passa o dia.",
+  },
+  {
     id: "sinais_musculo",
     tipo: "multi-escolha",
     // Reescrita para não repetir a tela 9. Lá ela disse SE percebeu; aqui ela
@@ -317,47 +379,6 @@ export const TELAS: Tela[] = [
     ],
     fato:
       "Comer muito pouco por muito tempo faz o corpo buscar energia no músculo. E é o músculo que mantém o seu gasto de energia lá em cima — perder ele é o que trava o resultado mais para a frente.",
-  },
-  {
-    id: "efeitos",
-    tipo: "multi-escolha",
-    pergunta: "O que você tem sentido desde que começou?",
-    opcoes: [
-      { emoji: "🤢", rotulo: "Enjoo" },
-      { emoji: "🚽", rotulo: "Intestino desregulado — preso ou solto demais" },
-      { emoji: "😴", rotulo: "Cansaço e fadiga" },
-      { emoji: "🍽️", rotulo: "Comida que fica parada no estômago" },
-      { emoji: "🤮", rotulo: "Vômito" },
-      { emoji: "🔥", rotulo: "Azia ou queimação" },
-      { emoji: "🤕", rotulo: "Dor de cabeça" },
-      { emoji: "💫", rotulo: "Tontura ou fraqueza" },
-      { emoji: "😐", rotulo: "Aversão a comidas que eu amava" },
-      { emoji: "✅", rotulo: "Nenhum desses" },
-    ],
-  },
-  {
-    id: "metabolismo",
-    tipo: "escolha-unica",
-    pergunta: "Antes da canetinha, como era o seu metabolismo?",
-    opcoes: [
-      { emoji: "🐢", rotulo: "Lento — eu engordava só de olhar para a comida", divida: 5 },
-      { emoji: "⚖️", rotulo: "Normal" },
-      { emoji: "🐇", rotulo: "Acelerado — eu comia de tudo e não engordava" },
-      { emoji: "🤔", rotulo: "Nunca soube dizer" },
-    ],
-    fato:
-      "Quem já vinha de metabolismo lento perde proporcionalmente mais massa magra durante o uso — e é justamente quem mais precisa de proteção.",
-  },
-  {
-    id: "exercicio",
-    tipo: "escolha-unica",
-    pergunta: "Com que frequência você se exercita?",
-    opcoes: [
-      { emoji: "🛋️", rotulo: "Não faço nada no momento", divida: 12 },
-      { emoji: "🚶‍♀️", rotulo: "1 a 2 vezes por semana", divida: 6 },
-      { emoji: "🏃‍♀️", rotulo: "3 a 4 vezes por semana" },
-      { emoji: "🏋️‍♀️", rotulo: "5 vezes ou mais" },
-    ],
   },
   {
     id: "sentada",
