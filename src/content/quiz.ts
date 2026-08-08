@@ -319,7 +319,33 @@ export const TELAS: Tela[] = [
       "Quem já vinha de metabolismo lento perde proporcionalmente mais massa magra durante o uso — e é justamente quem mais precisa de proteção.",
   },
   {
-    // Tela 15. Subiu junto com a do metabolismo, a pedido do dono.
+    /**
+     * Tela 15. Histórico de dieta antes da caneta.
+     *
+     * Fica colada na do metabolismo porque as duas perguntam a mesma coisa: como
+     * era o corpo dela ANTES. Juntas viram um bloco, e o "antes" fica montado na
+     * cabeça dela bem na hora em que a quebra de crença acabou de dizer que o
+     * resultado de agora é emprestado.
+     *
+     * As duas respostas servem, como sempre:
+     *   "Sim, sem sucesso"   → o rebote não é medo, é o histórico dela
+     *   "Não, sempre consegui" → ela fez tudo certo e mesmo assim chegou aqui,
+     *                            o que tira a culpa e reforça a tese
+     *
+     * Sem pontos de Dívida de propósito: histórico de dieta não é o que mede
+     * quanto do resultado está apoiado na caneta, e o índice já satura fácil.
+     */
+    id: "dificuldade_dieta",
+    tipo: "escolha-unica",
+    layout: "emoji-direita",
+    pergunta: "Você tinha dificuldades para fazer dietas **ANTES** das canetinhas?",
+    opcoes: [
+      { emoji: "💪", rotulo: "Não, sempre fiz dieta com facilidade" },
+      { emoji: "😩", rotulo: "Sim, tentei algumas, sem sucesso" },
+    ],
+  },
+  {
+    // Tela 16. Subiu junto com a do metabolismo, a pedido do dono.
     id: "exercicio",
     tipo: "escolha-unica",
     pergunta: "Com que frequência você se exercita?",
