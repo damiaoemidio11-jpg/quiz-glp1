@@ -46,7 +46,7 @@ Justificativa completa e as alternativas B e C estão em `01-oferta.md`.
 **gente** (três depoimentos), a da tela 11 é **número** (uma estatística). Quatro telas de distância e
 formatos que não se parecem — ninguém tem a sensação de já ter visto aquilo.
 
-**Convenções:** `{nome}` = nome digitado na tela 6 · `{caneta}` = princípio ativo da tela 8 ·
+**Convenções:** `{nome}` = nome digitado na tela 6 · `{caneta}` = princípio ativo da tela 9 ·
 `{meta}` = peso calculado na tela 28.
 
 ---
@@ -157,7 +157,7 @@ se sente representado em conteúdo de emagrecimento. Quem se reconhece nela cost
 transforma o resto do quiz na busca por um número que **ela mesma** escolheu — e é exatamente esse
 número que a tela 28 vai chamar de pequeno demais.*
 
-**"PRETENDE" vai destacado** — âmbar e sublinhado. É a palavra que separa esta pergunta da tela 9
+**"PRETENDE" vai destacado** — âmbar e sublinhado. É a palavra que separa esta pergunta da tela 8
 ("quantos você **já** eliminou"). Sem o destaque, os dois títulos se parecem e a pessoa responde um
 pelo outro.
 
@@ -268,9 +268,27 @@ prova social inteira parecer menor do que é. O mapa está em `src/content/depoi
 > A tela que abre este bloco — **"usando ou já parou"** — foi para a posição 5, antes da captura do
 > nome. O que sobrou aqui é o detalhamento.
 
-## Tela 8 · Qual princípio ativo
+## Tela 8 · Quanto já eliminou
 
-> ## {nome}, qual você usa ou usou?
+> ## {nome}, quantos quilos você já eliminou com a canetinha?
+>
+> - 🚫 Ainda nenhum
+> - ✅ Até 5 kg
+> - ✅ De 5 a 10 kg
+> - ✅ Mais de 10 kg
+
+*Os dois números que a comunicação inteira usa: o que ela **tem a perder** (tela 8) e o que ela ainda
+**quer** (tela 4). O bloco de escassez e a timeline da página de vendas se apoiam nos dois.*
+
+*A pergunta virou frase inteira. Antes era "**E** quantos você já eliminou...", encostada na pergunta
+do quanto ela quer — que agora é a tela 4. Sem o par ao lado, o "E" abria do nada.*
+
+**O `{nome}` fica aqui**, e não na tela 9: esta é a primeira **pergunta** depois de ela dar o nome — a
+tela 7 no meio é prova social, não pergunta.
+
+## Tela 9 · Qual princípio ativo
+
+> ## Qual você usa ou usou?
 >
 > - 💊 Semaglutida — Ozempic, Wegovy
 > - 💊 Tirzepatida — Mounjaro
@@ -280,20 +298,8 @@ prova social inteira parecer menor do que é. O mapa está em `src/content/depoi
 *A opção "não sei o nome" não é enfeite: muita gente conhece o remédio pela caixa, não pela substância.
 Sem ela, a pessoa trava e abandona o quiz. É a alternativa que mais salva conclusão.*
 
-## Tela 9 · Quanto já eliminou
-
-> ## Quantos quilos você já eliminou com a canetinha?
->
-> - 🚫 Ainda nenhum
-> - ✅ Até 5 kg
-> - ✅ De 5 a 10 kg
-> - ✅ Mais de 10 kg
-
-*Os dois números que a comunicação inteira usa: o que ela **tem a perder** (tela 9) e o que ela ainda
-**quer** (tela 4). O bloco de escassez e a timeline da página de vendas se apoiam nos dois.*
-
-*A pergunta virou frase inteira. Antes era "**E** quantos você já eliminou...", encostada na pergunta
-do quanto ela quer — que agora é a tela 4. Sem o par ao lado, o "E" abria do nada.*
+**Esta ficou seca de propósito.** Duas telas seguidas começando com o nome dela soam como vendedor que
+decorou o nome e repete em toda frase — o efeito se gasta e vira o contrário do que queríamos.
 
 ## Tela 10 · Onde o corpo mudou mais · multi-seleção
 
@@ -732,19 +738,19 @@ leva de 0,8 s a 1,2 s — total entre 4 e 5 segundos. Rápido demais parece fals
 
 | Resposta | Pontos |
 | --- | --- |
-| Nenhum exercício (T16) | +12 |
-| 1 a 2× por semana (T16) | +6 |
-| "Quase não sinto fome" (T13) | +10 |
-| Come pouquíssimo e já enche (T13) | +6 |
-| Cada sinal muscular marcado (T12) | +5 *(máximo 20)* |
-| Mais de 9 h sentada (T17) | +8 |
-| De 6 a 9 h sentada (T17) | +4 |
-| Menos de 5 h de sono (T18) | +8 |
-| De 5 a 6 h de sono (T18) | +4 |
-| Metabolismo lento antes (T15) | +5 |
-| Pausou ou parou de vez (T7) | +8 |
-| 3 ou mais efeitos colaterais (T14) | +5 |
-| Já eliminou 5 kg ou mais (T10) | +6 |
+| Nenhum exercício (T17) | +12 |
+| 1 a 2× por semana (T17) | +6 |
+| "Quase não sinto fome" (T14) | +10 |
+| Come pouquíssimo e já enche (T14) | +6 |
+| Cada sinal muscular marcado (T13) | +5 *(máximo 20)* |
+| Mais de 9 h sentada (T18) | +8 |
+| De 6 a 9 h sentada (T18) | +4 |
+| Menos de 5 h de sono (T19) | +8 |
+| De 5 a 6 h de sono (T19) | +4 |
+| Metabolismo lento antes (T16) | +5 |
+| "Já parei, meu foco é manter" (T5) | +8 |
+| 3 ou mais efeitos colaterais (T15) | +5 |
+| Já eliminou 5 kg ou mais (T8) | +6 |
 
 ```
 divida = min(88, 55 + Σ pontos)
@@ -783,10 +789,10 @@ forte que existe — proteger o que já conquistou.*
 
 | Alerta | Dispara quando |
 | --- | --- |
-| 1 · Baixo aproveitamento | Exercício baixo **ou** apetite muito baixo **ou** muitas horas sentada |
-| 2 · Risco de reengordar | Pausou ou parou (T7) **ou** já eliminou 5 kg ou mais (T10) |
-| 3 · Perda de massa muscular | Qualquer sinal na T12 **ou** braços/rosto/costas na T4 |
-| 4 · Sono *(só se sobrar espaço)* | Menos de 6 horas na T18 |
+| 1 · Baixo aproveitamento | Exercício baixo (T17) **ou** apetite muito baixo (T14) **ou** muitas horas sentada (T18) |
+| 2 · Risco de reengordar | "Já parei, meu foco é manter" (T5) **ou** já eliminou 5 kg ou mais (T8) |
+| 3 · Perda de massa muscular | Qualquer sinal na T13 **ou** braços/rosto/costas na T10 |
+| 4 · Sono *(só se sobrar espaço)* | Menos de 6 horas na T19 |
 
 *Cada alerta cita **literalmente** o que ela marcou. É isso que faz parecer análise, e não texto pronto.*
 

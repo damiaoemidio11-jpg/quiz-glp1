@@ -188,29 +188,32 @@ export const TELAS: Tela[] = [
 
   /* --- ETAPA 5 · Segmentação pela canetinha ------------------------------ */
   {
-    // Tela 8. Vem depois do nome, então pode chamar ela pelo nome.
-    id: "qual_caneta",
-    tipo: "escolha-unica",
-    pergunta: "{nome}, qual você usa ou usou?",
-    opcoes: [
-      { emoji: "💊", rotulo: "Semaglutida — Ozempic, Wegovy" },
-      { emoji: "💊", rotulo: "Tirzepatida — Mounjaro" },
-      { emoji: "💊", rotulo: "Retatrutida" },
-      { emoji: "🤷‍♀️", rotulo: "Sinceramente, não sei o nome" },
-    ],
-  },
-  {
+    // Tela 8. É a primeira PERGUNTA depois de ela dar o nome, então é aqui que
+    // o {nome} entra — a tela 7 no meio é prova social, não pergunta.
     id: "ja_eliminou",
     tipo: "escolha-unica",
     // Antes era "E quantos você já eliminou...", encostado na pergunta do
     // quanto ela quer. Aquela subiu para a tela 4, então esta perdeu o par e
     // precisou virar frase inteira — senão o "E" abre do nada.
-    pergunta: "Quantos quilos você já eliminou com a canetinha?",
+    pergunta: "{nome}, quantos quilos você já eliminou com a canetinha?",
     opcoes: [
       { emoji: "🚫", rotulo: "Ainda nenhum" },
       { emoji: "✅", rotulo: "Até 5 kg" },
       { emoji: "✅", rotulo: "De 5 a 10 kg", divida: 6 },
       { emoji: "✅", rotulo: "Mais de 10 kg", divida: 6 },
+    ],
+  },
+  {
+    // Tela 9. Ficou seca: duas telas seguidas começando com o nome dela soa
+    // como vendedor que decorou o nome e repete em toda frase.
+    id: "qual_caneta",
+    tipo: "escolha-unica",
+    pergunta: "Qual você usa ou usou?",
+    opcoes: [
+      { emoji: "💊", rotulo: "Semaglutida — Ozempic, Wegovy" },
+      { emoji: "💊", rotulo: "Tirzepatida — Mounjaro" },
+      { emoji: "💊", rotulo: "Retatrutida" },
+      { emoji: "🤷‍♀️", rotulo: "Sinceramente, não sei o nome" },
     ],
   },
   {
