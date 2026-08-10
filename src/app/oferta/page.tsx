@@ -1,25 +1,19 @@
-import { Tela } from "@/components/ui/Tela";
+"use client";
+
+import dynamic from "next/dynamic";
 
 /**
- * PÁGINA DE VENDAS — os 10 blocos de conteudo/03-pagina-vendas.md.
+ * A PÁGINA DE VENDAS — os 10 blocos de conteudo/03-pagina-vendas.md.
  *
- * ⚠️ Ainda não construída. Isto aqui existe só para o botão do resultado ter
- * para onde ir enquanto o quiz é testado de ponta a ponta. Vem na próxima
- * fatia, e este arquivo é substituído inteiro.
+ * Sem renderização no servidor, pelo mesmo motivo do quiz: a página inteira é
+ * personalizada com as respostas que estão no navegador dela — o nome, o índice
+ * de dívida, a meta, o total de quilos. O servidor não tem acesso a nada disso.
  */
+const PaginaOferta = dynamic(
+  () => import("@/components/oferta/PaginaOferta").then((m) => m.PaginaOferta),
+  { ssr: false },
+);
+
 export default function Oferta() {
-  return (
-    <Tela className="justify-center gap-4 text-center">
-      <p className="text-5xl" aria-hidden="true">
-        🚧
-      </p>
-      <h1 className="text-2xl font-black leading-tight">
-        A página de vendas entra aqui
-      </h1>
-      <p className="text-base leading-relaxed text-tinta-suave">
-        O quiz já está completo. Os 10 blocos da oferta são a próxima etapa da
-        construção.
-      </p>
-    </Tela>
-  );
+  return <PaginaOferta />;
 }

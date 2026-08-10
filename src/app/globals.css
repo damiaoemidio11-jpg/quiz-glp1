@@ -30,6 +30,11 @@
   --color-marca: #ff6a00; /* laranja — destaque, ícone, progresso */
   --color-marca-clara: #ffe3b8; /* pêssego — fundo de opção selecionada */
   --color-destaque: #ffc94d; /* dourado — estrelas, selo, fim do gradiente */
+  /* Âmbar escuro — a versão do laranja que pode virar TEXTO sobre o creme.
+     O --color-marca dá 2,7:1 sobre o fundo e reprova no AA até como texto
+     grande; este dá 4,7:1 e passa. Usar sempre que a cor de marca precisar
+     ser LIDA como palavra, e não vista como bloco. */
+  --color-marca-escura: #b45309;
 
   /* ---- conversão (só botão de compra) ---- */
   --color-cta: #1fa75c;

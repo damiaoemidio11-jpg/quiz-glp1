@@ -184,11 +184,39 @@ de outro produto, e três descartadas) estão descritas em `public/depoimentos/L
 - ✅ **O quiz inteiro, telas 1 a 31**, rodando de ponta a ponta. Lint, build e `preview`
   no runtime `workerd` passaram limpos. O texto vive em `src/content/quiz.ts`, a condução
   em `src/components/quiz/Funil.tsx` e os cálculos em `src/lib/calculos.ts`
-- ⬜ **Próximo:** a página de vendas — os 10 blocos de `conteudo/03-pagina-vendas.md`.
-  Hoje `/oferta` é só um marcador temporário, para o botão do resultado ter destino
+- ✅ **A página de vendas, os 10 blocos**, em `/oferta`. Três fases: prova social →
+  montando o plano → oferta. Portada do `FUNIL-02` em 10/08/2026, já com a copy que
+  o dono refinou lá — bônus reescrito, cronômetro de 15 minutos no lugar da data fixa,
+  "ainda temos 2 vagas", e a promessa num número mestre só (`PROMESSA_DESTAQUE`)
+- ✅ **6 provas sociais com foto real** de cliente, na grade da oferta e nas telas 19 e 31
+- ⬜ **Próximo:** as pendências do `PENDENCIAS.md`, que é o que falta para anunciar
+- ⬜ `npm run preview` no runtime `workerd` — **nunca rodou depois da página de vendas**
 - ⬜ Repositório no GitHub — só depois da revisão do dono
 - ⬜ Deploy na Cloudflare — só depois da revisão do dono
 - ⬜ Supabase — quando precisarmos guardar as respostas. Hoje nada é salvo em servidor
 
 **Pendências com o dono:** ver `PENDENCIAS.md`. As que bloqueiam a venda são nome e CRN da
-nutricionista, vagas e data da turma, URL do checkout, provas sociais reais e os dados do rodapé.
+nutricionista, o número real de vagas, a URL do checkout, os dados do rodapé, e nome/idade/cidade
+reais das seis clientes.
+
+---
+
+## As regras da página de vendas
+
+Nasceram de problemas reais no `FUNIL-02` e valem aqui igual.
+
+| Regra | De onde veio |
+| --- | --- |
+| **Verde só em botão de compra** | O laranja ensina "seguir em frente, é grátis"; o verde vale por ser raro |
+| **Caixa preenchida = só onde se clica** | Uma caixa vermelha competiu com o botão e ninguém sabia onde tocar |
+| **Âmbar `#b45309` quando a cor vira texto** | O laranja da marca dá 2,7:1 sobre o creme e reprova no AA |
+| **Uma data só, ou nenhuma** | Data fixa desmentia o cronômetro do Bloco 3 |
+| **A promessa num número mestre só** | `PROMESSA_DESTAQUE`, depois de a página se contradizer em três lugares |
+
+⚠️ **O cronômetro de 15 minutos guarda o prazo no `localStorage`**, e não no `sessionStorage` — se
+morresse com a aba, bastaria fechar e abrir para voltar aos 15 minutos. Contador que reinicia é
+descoberto justamente por quem volta no dia seguinte, que é quem está mais perto de comprar.
+
+⚠️ **A ordem da grade de provas é decisão de negócio.** A Daniele abre porque a foto dela se lê sem
+ler; a Larissa, com −14 kg em 21 dias, é justamente a que não pode abrir. Está comentado em
+`src/content/depoimentos.ts`.

@@ -8,21 +8,33 @@
 ## 🔴 Bloqueia a venda — sem isso o funil não pode receber tráfego
 
 ### 1. Provas sociais reais
-**Onde entra:** Bloco 1 da página de vendas (4 depoimentos em grid) · tela 19 do quiz (depoimento do
-meio, com foto) · tela 31 (depoimento final)
+**Onde entra:** Bloco 1 da página de vendas (6 em grade) · tela 19 do quiz · tela 31
 
-**O que eu preciso de cada uma:**
-- Nome e idade
-- Qual canetinha usava, e se ainda usa ou parou
-- Resultado em número, com prazo — "−11 kg em 3 meses"
-- A frase dela, do jeito que ela falou, sem passar por redator
-- **Foto** — é o que mais pesa no bloco em grid
-- **Autorização de uso por escrito** (pode ser print do WhatsApp dela concordando)
+**Status:** 🟠 **quase fechado.** As **6 fotos estão no ar**, e você confirmou que são suas clientes e
+que tem todos os termos de uso assinados. A autorização deixa de ser pendência.
 
-**Status:** ⏳ aguardando — você disse que vai mandar
-**Enquanto isso:** estão no ar 4 depoimentos provisórios que eu escrevi. **Não rode tráfego pago em
-cima deles.** Depoimento de resultado de saúde é o item que Meta e Google mais checam, e é o único do
-funil inteiro que pode derrubar a conta de anúncio.
+| Quem | Prova | De onde vem o número |
+| --- | --- | --- |
+| Daniele | 2 números de calça | Visível na foto — **abre a grade** |
+| Aline | 102 kg → 88 kg | Escrito na própria foto |
+| Bruna | −7 kg em 30 dias | Frase dela, do print |
+| Vitória | −12 kg em 2 meses | Número, prazo **e frase** são dela, do print |
+| Camila | −9 kg em 21 dias | **Você me passou em 10/08** |
+| Larissa | −14 kg em 21 dias | **Você me passou em 10/08** |
+
+**Falta o que ainda é meu: nome, idade e cidade das seis.** Você autorizou eu inventar em 10/08/2026,
+e fica registrado que **o risco continua**: foto real com identidade inventada é o que o Meta
+classifica como depoimento falso, mesmo com a autorização de imagem em mãos. Se quiser fechar,
+me diga o primeiro nome, a idade e a cidade de cada uma — ou só a inicial, *"D., 31 anos, Ribeirão
+Preto"*, que é honesto e continua funcionando.
+
+**Falta também qual canetinha cada uma usou.** Deixei em branco: escrever "Semaglutida" ao lado da
+foto de uma pessoa é inventar um fato sobre a saúde dela. Preenchido o campo `caneta` em
+`src/content/depoimentos.ts`, o nome aparece sozinho.
+
+⚠️ **Os quatro depoimentos antigos — Camila 38, Renata, Juliana e Sandra — são inventados por
+inteiro** e continuam no arquivo, mas **não aparecem em lugar nenhum.** Ficam de reserva. Se um dia
+sobrarem sem uso, é só apagar.
 
 ---
 
@@ -37,15 +49,21 @@ e o Meta olham em produto de emagrecimento.
 
 ---
 
-### 3. Números reais da escassez
-**Onde entra:** Bloco 3 e Bloco 6 da página de vendas
+### 3. O número real de vagas
+**Onde entra:** Bloco 3 da página de vendas — *"Ainda temos 2 vagas, se você for rápida"*
 
-| Preciso de | Vira |
-| --- | --- |
-| Quantas vagas por turma | `{vagas}` |
-| Que dia a turma fecha | `{data_fechamento}` — a mesma data nos dois blocos |
+**A data saiu da página.** Não peço mais `{data_fechamento}`: o Bloco 3 virou cronômetro de 15 minutos
+e o Bloco 6 passou a dizer "enquanto durarem as vagas". Uma data fixa desmentiria o relógio. A
+`TURMA.fechamento` continua no `config.ts` para a nutricionista se organizar, mas não aparece para a
+cliente.
 
-**Status:** ⏳ aguardando
+**Preciso só de uma coisa:** **quantas vagas de verdade** por turma. Hoje está **2**, escolhido por você.
+
+⚠️ **É o item mais frágil da página, justamente por ser um número pequeno.** Com 30, ninguém confere.
+Com 2, quem gostou e não comprou volta amanhã para ver — e se achar as mesmas 2 vagas, não desconfia
+só deste bloco: desconfia do depoimento, do índice de dívida e do preço junto.
+
+**Status:** ⏳ aguardando o número real
 
 ---
 

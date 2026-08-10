@@ -73,13 +73,37 @@ total. A citação de `{caneta}` na segunda linha é o detalhe que faz o plano p
 > fechar esta página, **ele não fica salvo em lugar nenhum.** Para ter de volta, seria refazer a análise
 > inteira do começo.
 
-**Configuração — me passe os números reais e eu ligo tudo**
+**⏱️ O cronômetro de 15 minutos — implementado em 08/08/2026, a pedido do dono**
 
-| Variável | O que preciso de você |
+Substituiu a data fixa neste bloco. Formato `MM:SS`, começando em **14:59**.
+
+| Comportamento | Como está feito |
 | --- | --- |
-| `{vagas}` | Quantas vagas por turma, de verdade? Quantas pessoas a nutricionista consegue acompanhar bem |
-| `{data_fechamento}` | Que dia a turma fecha |
-| Contador | Ligo ao **fechamento real da turma**, não a um relógio que reinicia sozinho a cada visita |
+| Começa ao chegar na tela | Primeira visita cria o prazo; as seguintes leem o que já existe |
+| **Não reinicia** ao sair e voltar | O que fica guardado é o **instante do fim**, não quanto falta — então o relógio corre mesmo com a página fechada |
+| Onde fica guardado | `localStorage`, e não `sessionStorage` como o resto do funil. O `sessionStorage` morre ao fechar a aba, e aí bastaria fechar e reabrir para ganhar 15 minutos de novo |
+| Ao chegar em `00:00` | A frase troca. **O botão de compra continua funcionando**, como pedido |
+
+⚠️ **Uma contradição que ficou de pé, e a decisão é do dono.**
+
+O parágrafo diz *"quando o tempo acabar ou as vagas esgotarem — o que vier primeiro — a turma fecha"*.
+Mas o botão continua vendendo depois do `00:00`. **Quem esperar o contador zerar vê a página desmentir
+a própria frase no clique seguinte** — e quem faz isso costuma ser exatamente quem estava considerando
+comprar.
+
+A mensagem do estado zerado foi escrita para **não piorar**: ela diz *"o seu tempo reservado acabou,
+daqui em diante vale só o que restar de vaga"*, sem afirmar que a turma fechou. Mas o parágrafo acima
+continua afirmando.
+
+**Três saídas:**
+
+1. **Fechar de verdade no zero** — troca o botão por "as vagas desta turma acabaram" e um campo de
+   e-mail para a próxima. Honesto, e cria lista.
+2. **Reescrever o parágrafo** para o tempo ser da *reserva dela*, não do fechamento da turma: *"a sua
+   vaga fica reservada por 15 minutos"*. Uma frase, e a contradição some.
+3. **Deixar como está** — decisão do dono, e o risco é dele.
+
+**Ainda pendente:** `{vagas}` (hoje 30, chutado) e `{data_fechamento}`, que continua no Bloco 6.
 
 *Escassez verdadeira converte igual à inventada e não tem downside nenhum: não reprova anúncio, não dá
 processo, e — o detalhe que mais importa para você — **funciona de novo na próxima turma.** Contador
@@ -96,35 +120,57 @@ turma que fecha em data marcada, próxima turma só depois do ciclo e o plano qu
 
 > ## {nome}, é isso que vai acontecer com você
 >
+**Antes da timeline, a faixa de destaque:**
+
+> ### EM 21 DIAS
+> # Perda de até 12 kg
+
 > ---
-> ### 🌱 Primeiros 7 dias — **até 3 kg**
+> ### 🌱 Primeiros 7 dias — **até 4 kg**
 > O inchaço baixa e a balança se mexe já na primeira semana. O enjoo e o peso no estômago diminuem,
 > porque o pouco que você come passa a ser o certo. **A disposição volta antes mesmo do número.**
 >
 > ---
-> ### 🔥 Até o 30º dia — **de 6 a 8 kg**
-> Com proteína suficiente e o estímulo certo, o corpo para de economizar energia e a mesma dose volta a
-> render. É aqui que quem estava travada destrava. **A roupa que estava guardada volta a servir.**
+> ### 🔥 Até o 14º dia — **até 8 kg**
+> Com proteína suficiente e o estímulo certo, o corpo para de economizar e **a mesma dose volta a
+> render.** É aqui que quem estava travada destrava — e a roupa que estava guardada volta a servir.
 >
 > ---
-> ### 🏁 Até o 90º dia — **{meta_estendida} kg**
-> A sua meta batida, e mais 5 kg além dela. **{diferença + 5} kg no total.**
->
-> Mas o que realmente muda é outra coisa: neste ponto a sua Dívida Metabólica está **quitada.** O
+> ### 🏁 Até o 21º dia — **até 12 kg**
+> Mas o que muda de verdade é outra coisa: neste ponto a sua Dívida Metabólica está **quitada.** O
 > resultado passa a se sustentar sozinho — **com ou sem a canetinha.** É a única coisa que a caneta,
 > por mais que você aplique, nunca vai conseguir te dar.
 >
 > ---
 > ### ✅ E dessa vez não volta.
 
+## A promessa mudou em 08/08/2026
+
+Era **7 / 30 / 90 dias**, terminando na meta personalizada dela. Virou o arco de **21 dias**, que é a
+duração do protocolo, a pedido do dono.
+
+**O motivo da mudança:** ele pediu a faixa "Em 21 dias · Perda de até 12 kg" em destaque. A timeline
+antiga prometia 6 a 8 kg em 30 dias — **menos peso, em mais tempo, três blocos abaixo do destaque.**
+Quem comparasse via a página se contradizer.
+
+**Agora existe um número mestre**, em `src/lib/config.ts` → `PROMESSA_DESTAQUE`. A faixa, os três
+marcos e a pergunta 2 do FAQ contam a mesma história. Mexeu num, mexe nos três.
+
 **Notas de execução**
 
-- Os marcos de 7 e 30 dias são números fixos; o de 90 dias usa **os números dela**, calculados na tela
-  27 do quiz. Meta personalizada no fechamento converte muito acima de número genérico.
-- Mantenha em algum lugar do rodapé a linha **"resultados variam de pessoa para pessoa"**. Não enfraquece
-  a promessa e é o que os checkouts exigem para liberar produto de emagrecimento.
-- **Guarde os prints dos resultados dos seus clientes desde a primeira turma.** É o que sustenta esses
-  números se o Meta pedir comprovação, e é o que vira o Bloco 1 desta mesma página na próxima campanha.
+- Mantenha em algum lugar do rodapé a linha **"resultados variam de pessoa para pessoa"**. Não
+  enfraquece a promessa e é o que os checkouts exigem para liberar produto de emagrecimento.
+- **Guarde os prints dos resultados das suas clientes desde a primeira turma.** É o que sustenta esses
+  números se o Meta pedir comprovação, e é o que alimenta o Bloco 1 na próxima campanha.
+
+⚠️ **12 kg em 21 dias é alegação de perda rápida** — a categoria que o Meta mais reprova em
+emagrecimento. A decisão é do dono e está tomada; ela só precisa estar sustentada se for cobrada.
+
+⚠️ **A meta personalizada saiu da timeline.** Ela continua viva no quiz — tela 21 (o gráfico da
+previsão) e tela 25 (o benefício "você chega aos {meta} kg até {data}") — calculada com
+`META.prazoDias = 90`. Não é contradição direta: são horizontes diferentes, o resultado do protocolo em
+21 dias e o objetivo completo dela em 90. Mas convivem na mesma jornada, e se um dia isso incomodar, o
+ajuste é no cálculo da meta e nas duas telas do quiz.
 
 ---
 
@@ -146,13 +192,22 @@ turma que fecha em data marcada, próxima turma só depois do ciclo e o plano qu
 > *Valor: R$ 27*
 >
 > ---
-> ### 🥩 Bônus 3 — Proteína de Verdade
-> **Para o almoço de três garfadas,** quando você para e não sabe se aquilo bastou. As combinações que
-> entregam proteína suficiente em porção pequena, feitas para estômago que enche rápido.
+> ### 🥩 Bônus 3 — Rendimento Máximo
+> **Cada mês de canetinha sem o ajuste certo é dinheiro sendo queimado pela metade.** Você está pagando
+> o preço cheio por um resultado pela metade. O checklist com os ajustes que fazem cada real que você
+> investe valer o dobro.
 > *Valor: R$ 27*
 
-*São os mesmos três definidos no `01-oferta.md` — doce, tempo e proteína, as três desistências mais
-comuns, cada uma cobrindo um dos três problemas centrais.*
+**O Bônus 3 mudou em 08/08/2026.** Era "Proteína de Verdade", sobre porção e saciedade.
+
+**O que se ganhou:** é o único dos três que fala de **dinheiro**, e ele vem imediatamente antes do
+bloco de preço. Ela chega no R$ 37 pensando em quanto está **desperdiçando por mês**, e não em quanto
+vai gastar. Nenhum outro argumento da página faz isso nessa posição.
+
+**O que se perdeu, e vale saber:** os três bônus originais cobriam um problema central cada — doce,
+tempo e músculo. Sem o de proteína, **o problema de massa muscular fica sem bônus próprio**. Ele
+continua coberto pelo protocolo em si (está na lista de entregáveis do Bloco 6), mas deixa de ter uma
+peça com nome só dele. Se um dia quiser os dois, o caminho é um quarto bônus, não trocar de volta.
 
 ---
 
@@ -173,10 +228,21 @@ comuns, cada uma cobrindo um dos três problemas centrais.*
 > - ✅ **Acesso vitalício** — pagou uma vez, é seu para sempre, com as atualizações incluídas
 > - ✅ **Liberação imediata** — cai no seu e-mail assim que o pagamento aprovar
 >
-> ### 📅 Condição garantida até **{data_fechamento}** — quando esta turma fecha
+> ### 🔥 Condição garantida **enquanto durarem as vagas**
 
-*`{data_fechamento}` é a mesma variável do Bloco 3. Uma data só na página inteira: a que a turma fecha.
-Duas datas diferentes é o tipo de detalhe que a cliente nota e que faz ela desconfiar do resto.*
+**A data saiu daqui em 08/08/2026**, quando o Bloco 3 virou cronômetro.
+
+**O motivo:** data fixa neste rodapé **desmentia o relógio lá em cima.** Se a condição vale até o fim do
+mês, um contador de 15 minutos não vale nada — e a cliente que percebe isso não desconfia só do
+contador, desconfia da página inteira.
+
+**Agora a página conta uma história só:** acaba quando as vagas acabarem. Cronômetro, "ainda temos 2
+vagas" e este rodapé dizem exatamente a mesma coisa, e nenhum desmente o outro.
+
+⚠️ **Não existe mais nenhuma data visível para a cliente na página.** A `TURMA.fechamento` continua no
+`config.ts` porque a nutricionista precisa dela para organizar a turma — mas ela não aparece em lugar
+nenhum. Se um dia voltar a aparecer, tem que aparecer **em todos os blocos ao mesmo tempo**, ou a
+contradição volta junto.
 
 ---
 
@@ -196,7 +262,7 @@ Duas datas diferentes é o tipo de detalhe que a cliente nota e que faz ela desc
 > | Grupo de WhatsApp com especialista | R$ 97 |
 > | 🎁 Bônus 1 — Doce Sem Culpa | R$ 27 |
 > | 🎁 Bônus 2 — Semana Resolvida | R$ 27 |
-> | 🎁 Bônus 3 — Proteína de Verdade | R$ 27 |
+> | 🎁 Bônus 3 — Rendimento Máximo | R$ 27 |
 > | **Total** | **~~R$ 557~~** |
 >
 > ---

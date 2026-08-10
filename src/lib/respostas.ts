@@ -18,6 +18,40 @@ export type Respostas = Record<string, ValorResposta>;
 
 const CHAVE = "quiz-glp1";
 const CHAVE_POSICAO = "quiz-glp1-posicao";
+const CHAVE_PRAZO = "quiz-glp1-prazo-oferta";
+
+/** 14:59 no primeiro segundo, e não 15:00 — combina com o texto do bloco. */
+const DURACAO_OFERTA_MS = (14 * 60 + 59) * 1000;
+
+/**
+ * O instante em que o prazo da oferta termina, como timestamp absoluto.
+ *
+ * Na primeira visita ele é criado; nas seguintes, devolvido como está. Guardar
+ * o FIM, e não quanto falta, é o que faz o relógio continuar correndo enquanto
+ * ela está fora da página.
+ *
+ * **`localStorage` e não `sessionStorage`**, que é o que o resto do funil usa.
+ * O `sessionStorage` morre quando a aba fecha — e aí bastaria fechar e abrir de
+ * novo para o contador voltar aos 15 minutos. Um contador que reinicia é
+ * descoberto justamente por quem volta na página no dia seguinte, e essas são
+ * as pessoas mais perto de comprar.
+ */
+export function prazoDaOferta(): number {
+  if (typeof window === "undefined") return Date.now() + DURACAO_OFERTA_MS;
+
+  try {
+    const guardado = Number(window.localStorage.getItem(CHAVE_PRAZO));
+    if (Number.isFinite(guardado) && guardado > 0) return guardado;
+
+    const fim = Date.now() + DURACAO_OFERTA_MS;
+    window.localStorage.setItem(CHAVE_PRAZO, String(fim));
+    return fim;
+  } catch {
+    // Aba anônima ou cookies bloqueados: o contador funciona, só não sobrevive
+    // a um recarregamento. Melhor isso do que a página quebrar.
+    return Date.now() + DURACAO_OFERTA_MS;
+  }
+}
 
 /** Lê tudo que já foi respondido. Retorna objeto vazio no servidor. */
 export function lerRespostas(): Respostas {
