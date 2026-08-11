@@ -173,3 +173,25 @@ arquivos, a tela não muda de altura.
 | Escassez | ✅ Entra, ancorada em vagas e data reais |
 | Selo de autoridade | ✅ Entra, falta nome e CRN |
 | Depoimentos | ✅ Os provisórios ficam até você mandar os reais |
+
+---
+
+### 📌 Decisão registrada — repositório PÚBLICO no GitHub
+
+**Tomada pelo dono em 11/08/2026**, depois de eu levantar o ponto.
+
+O repositório vai para o GitHub **público**. Fica registrado o que isso significa, porque não dá para
+desfazer de verdade:
+
+- **As fotos de antes e depois das clientes ficam baixáveis por qualquer um**, indexadas em buscador e
+  arquivadas. Um fork feito hoje sobrevive mesmo se o repositório for apagado amanhã.
+- As clientes autorizaram o uso **no funil**. Repositório de código aberto é outro canal de
+  distribuição, e a autorização delas não foi pedida pensando nisso.
+- A copy inteira do funil fica disponível antes de a campanha rodar.
+
+**Se um dia quiser reverter:** tornar o repositório privado NÃO apaga forks nem caches já existentes.
+O caminho seria criar um repositório novo, privado, e apagar o público — e ainda assim o que já foi
+clonado continua por aí.
+
+**O caminho do meio, se mudar de ideia:** manter o repositório público e mover só
+`public/depoimentos/` para o `.gitignore`. O código fica aberto, as fotos das clientes não.
